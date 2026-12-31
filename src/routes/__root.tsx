@@ -94,8 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Home of Glory Orphanage (HOGA) — A Home of Hope, Love and a Brighter Future" },
       { name: "twitter:description", content: "A home of hope, love and a brighter future for orphaned and vulnerable children and youths." },
-      { property: "og:image", content: "https://homeofglory.vercel.app/images/director.jpg" },
-      { name: "twitter:image", content: "https://homeofglory.vercel.app/images/director.jpg" },
+      { property: "og:image", content: "https://homeofgloryalone.vercel.app/images/director.jpg" },
+      { name: "twitter:image", content: "https://homeofgloryalone.vercel.app/images/director.jpg" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

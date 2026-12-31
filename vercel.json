@@ -40,10 +40,10 @@
       "has": [
         {
           "type": "host",
-          "value": "homeofgloryalone.vercel.app"
+          "value": "homeofglory.vercel.app"
         }
       ],
-      "destination": "https://homeofglory.vercel.app/:path*",
+      "destination": "https://homeofgloryalone.vercel.app/:path*",
       "permanent": true
     }
   ]

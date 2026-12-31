@@ -9,9 +9,9 @@ export const Route = createFileRoute("/")({
       { title: "Home of Glory Orphanage (HOGA) — A Home of Hope, Love and a Brighter Future" },
       { name: "description", content: "Home of Glory Orphanage (HOGA), a registered CBO in East Reru, West Seme, Kisumu County, rescuing and caring for 150 orphaned and vulnerable children and empowering 100 youths." },
       { property: "og:title", content: "Home of Glory Orphanage (HOGA)" },
-      { property: "og:url", content: "https://homeofglory.vercel.app/" },
+      { property: "og:url", content: "https://homeofgloryalone.vercel.app/" },
     ],
-    links: [{ rel: "canonical", href: "https://homeofglory.vercel.app/" }],
+    links: [{ rel: "canonical", href: "https://homeofgloryalone.vercel.app/" }],
   }),
   component: Home,
 });

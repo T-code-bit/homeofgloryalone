@@ -7,7 +7,7 @@ export const Route = createFileRoute("/support")({
   head: () => ({ meta: [
     { title: "Support a Child — Home of Glory Orphanage (HOGA)" },
     { name: "description", content: "Support a child at Home of Glory Orphanage (HOGA) in Kisumu County: sponsor, volunteer, partner or enquire. We reply on WhatsApp and email." },
-  ], links: [{ rel: "canonical", href: "https://homeofglory.vercel.app/support" }] }),
+  ], links: [{ rel: "canonical", href: "https://homeofgloryalone.vercel.app/support" }] }),
   component: Support,
 });
 const ways=[

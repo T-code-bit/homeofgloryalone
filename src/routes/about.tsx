@@ -6,7 +6,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({ meta: [
     { title: "About — Home of Glory Orphanage (HOGA)" },
     { name: "description", content: "About Home of Glory Orphanage (HOGA), a registered CBO in East Reru, West Seme, Kisumu County caring for orphaned and vulnerable children since 2021." },
-  ], links: [{ rel: "canonical", href: "https://homeofglory.vercel.app/about" }] }),
+  ], links: [{ rel: "canonical", href: "https://homeofgloryalone.vercel.app/about" }] }),
   component: About,
 });
 function About() {
