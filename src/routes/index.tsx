@@ -23,10 +23,10 @@ function Home() {
         <img src="/images/director.jpg" alt="Apostle George Owino with children at Home of Glory Orphanage" className="absolute inset-0 h-full w-full object-cover" width={800} height={600} fetchPriority="high" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/40 to-ink/95" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent" />
-        <div className="relative container-page pb-16 md:pb-24 pt-40 text-paper w-full">
+        <div className="relative container-page pb-16 md:pb-24 pt-32 sm:pt-40 [@media(max-height:500px)]:pt-28 [@media(max-height:500px)]:pb-10 text-paper w-full">
           <div className="flex items-center gap-3 text-paper/80 mb-8"><span className="h-px w-10 bg-gold" />
             <span className="font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase">Registered CBO · East Reru, Kisumu County</span></div>
-          <h1 className="font-display text-[clamp(3.2rem,10vw,7rem)] leading-[0.92] text-balance max-w-5xl">A home of hope,<br /><span className="text-gold">love &amp; a brighter future.</span></h1>
+          <h1 className="font-display text-[clamp(2.9rem,11vw,7rem)] [@media(max-height:500px)]:text-5xl leading-[0.92] text-balance max-w-5xl">A home of hope,<br /><span className="text-gold">love &amp; a brighter future.</span></h1>
           <p className="mt-8 max-w-xl text-lg md:text-xl text-paper/85 font-serif italic leading-relaxed">Rescuing, protecting and caring for orphaned and vulnerable children — and empowering vulnerable youths through education, mentorship and vocational training.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/support" className="group inline-flex items-center gap-3 rounded-full bg-paper text-ink px-7 py-4 text-sm hover:bg-gold transition">Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" /></Link>

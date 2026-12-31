@@ -36,11 +36,11 @@ function Header() {
   useEffect(() => { setOpen(false); }, [location.pathname]);
   const solid = scrolled || !isHome || open;
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink" : "bg-transparent text-paper"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink" : "bg-gradient-to-b from-black/60 via-black/30 to-transparent text-paper"}`}>
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 h-20 md:h-24">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
           <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-11 md:h-14 w-auto shrink-0 object-contain transition-[filter] duration-500 ${solid ? "" : "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"}`} width={820} height={204} />
-          <span className="min-w-0 leading-tight hidden sm:block">
+          <span className="min-w-0 leading-tight hidden lg:block">
             <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase ${solid ? "text-muted-foreground" : "text-paper/70"}`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
           </span>
@@ -120,7 +120,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page py-6 md:py-8 md:pr-40 flex flex-col md:flex-row items-center justify-between gap-2 text-sm text-paper/70">
+        <div className="container-page pt-6 pb-24 md:py-8 md:pr-40 flex flex-col md:flex-row items-center justify-between gap-2 text-sm text-paper/70">
           <span>© {new Date().getFullYear()} {ORG.org}. All rights reserved.</span>
           <Link to="/privacy" className="inline-flex min-h-[44px] items-center font-medium text-paper hover:text-gold transition md:mr-36">Privacy Policy</Link>
         </div>
@@ -133,7 +133,7 @@ function WhatsAppFab() {
   const text = encodeURIComponent("Hello Home of Glory, I visited your website and would like to support a child.");
   return (
     <a href={`https://wa.me/254718464449?text=${text}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-4 py-3 shadow-2xl hover:scale-[1.03] transition">
+      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-4 py-3 shadow-2xl hover:scale-[1.03] transition">
       <MessageCircle className="h-5 w-5" /><span className="hidden sm:inline text-sm font-medium">WhatsApp</span>
     </a>
   );
