@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://homeofgloryalone.vercel.app/sitemap.xml
