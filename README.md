@@ -1,7 +1,7 @@
 # Home of Glory Orphanage (HOGA)
 
 **Live (working link): https://homeofglory.vercel.app**
-Also live: https://homeofgloryalone.vercel.app
+(homeofgloryalone.vercel.app permanently redirects here — one canonical link.)
 
 Premium full-stack PBO website for Home of Glory Alone Community Based
 Organization — East Reru, West Seme, Kisumu County, Kenya. Director:
