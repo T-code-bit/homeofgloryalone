@@ -39,9 +39,7 @@ function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink" : "bg-transparent text-paper"}`}>
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 h-20 md:h-24">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
-          <span className="grid h-12 md:h-14 shrink-0 place-items-center rounded-full bg-[#fff8ea] px-3 shadow-lg ring-1 ring-white/40">
-            <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className="h-9 md:h-11 w-auto object-contain" width={820} height={204} />
-          </span>
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-11 md:h-14 w-auto shrink-0 object-contain transition-[filter] duration-500 ${solid ? "" : "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"}`} width={820} height={204} />
           <span className="min-w-0 leading-tight hidden sm:block">
             <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase ${solid ? "text-muted-foreground" : "text-paper/70"}`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
@@ -80,9 +78,7 @@ function Footer() {
     <footer className="bg-ink text-paper">
       <div className="container-page py-20 md:py-28 grid gap-14 md:grid-cols-12">
         <div className="md:col-span-5 flex flex-col gap-6">
-          <span className="inline-grid w-fit place-items-center rounded-full bg-[#fff8ea] px-5 py-2 shadow-xl">
-            <img src="/images/logo.png" alt="Home of Glory Alone (HOGA)" className="h-12 w-auto object-contain" width={820} height={204} loading="lazy" />
-          </span>
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA)" className="h-14 md:h-16 w-auto max-w-full object-contain object-left brightness-0 invert" width={820} height={204} loading="lazy" />
           <p className="text-paper/70 leading-relaxed max-w-md">
             A home of hope, love and a brighter future — rescuing, protecting and caring for orphaned and
             vulnerable children, and empowering vulnerable youths in Kisumu County, Kenya.
