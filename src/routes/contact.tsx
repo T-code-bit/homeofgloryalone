@@ -25,7 +25,10 @@ function Contact(){
           return c.href ? <a key={c.title} href={c.href} className="rounded-3xl bg-paper-2 p-7 hover:bg-white ring-1 ring-transparent hover:ring-hairline transition">{inner}</a>
                         : <div key={c.title} className="rounded-3xl bg-paper-2 p-7">{inner}</div>;})}
       </div>
-      <div className="mt-14 overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/hero.jpg" alt="Life at Home of Glory Orphanage" className="h-72 md:h-96 w-full object-cover" width={720} height={405} loading="lazy" decoding="async" /></div>
+      <div className="mt-14 grid gap-6 sm:grid-cols-2">
+        <figure><div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/swimming.svg" alt="Children enjoying time together in the pool at Home of Glory" className="h-80 md:h-96 w-full object-cover" width={675} height={900} loading="lazy" decoding="async" /></div><figcaption className="mt-3 text-sm text-muted-foreground">Joy and play are part of life at the home.</figcaption></figure>
+        <figure><div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/watermelon.svg" alt="Children sharing watermelon together outdoors at Home of Glory" className="h-80 md:h-96 w-full object-cover" width={675} height={900} loading="lazy" decoding="async" /></div><figcaption className="mt-3 text-sm text-muted-foreground">Sharing food and friendship in East Reru.</figcaption></figure>
+      </div>
       <Link to="/support" className="mt-10 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-7 py-4 text-sm hover:bg-royal transition">Send a Support Enquiry <ArrowUpRight className="h-4 w-4" /></Link>
     </section>
   </Layout>);

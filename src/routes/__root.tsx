@@ -168,7 +168,16 @@ function RootComponent() {
       scan();
       const mo = new MutationObserver(scan);
       mo.observe(document.body, { childList: true, subtree: true });
-      return () => { mo.disconnect(); io.disconnect(); };
+      // Safety net: content must never stay hidden if the observer misses
+      // an element (fast scroll, headless, route change). Reveal anything
+      // in or near the viewport on a short interval.
+      const fallback = window.setInterval(() => {
+        document.querySelectorAll<HTMLElement>(".reveal:not(.in)").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.15 && r.bottom > -80) el.classList.add("in");
+        });
+      }, 500);
+      return () => { mo.disconnect(); io.disconnect(); window.clearInterval(fallback); };
     } catch {
       document.documentElement.classList.remove("anim-ready");
       document.querySelectorAll(".reveal").forEach((el) => el.classList.remove("reveal"));

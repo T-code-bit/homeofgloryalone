@@ -24,7 +24,7 @@ function About() {
       </div>
     </section>
     <section className="bg-paper-2"><div className="container-page py-16 md:py-24 grid gap-12 md:grid-cols-2 items-center">
-      <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/director.jpg" alt="Apostle George Owino with children" className="h-full w-full object-cover" width={800} height={600} loading="lazy" decoding="async" /></div>
+      <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/home.svg" alt="Children and caregivers outside the Home of Glory building with donated supplies" className="h-full w-full object-cover" width={800} height={600} loading="lazy" decoding="async" /></div>
       <div>
         <p className="eyebrow mb-4">Leadership &amp; registration</p>
         <h2 className="font-display text-4xl md:text-5xl text-balance">Led with faith, registered with transparency.</h2>
@@ -38,5 +38,9 @@ function About() {
         <Link to="/support" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3.5 text-sm hover:bg-royal transition">Support Our Work <ArrowUpRight className="h-4 w-4" /></Link>
       </div>
     </div></section>
+    <section className="container-page py-16 md:py-24">
+      <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/learning.svg" alt="Children at Home of Glory concentrating on their schoolwork" className="h-80 md:h-[28rem] w-full object-cover" width={960} height={720} loading="lazy" decoding="async" /></div>
+      <p className="mt-4 text-sm text-muted-foreground">Learning together at Home of Glory — education is at the heart of every child's brighter future.</p>
+    </section>
   </Layout>);
 }

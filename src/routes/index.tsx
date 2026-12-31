@@ -57,8 +57,7 @@ function Home() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROGRAMMES.map((p, i) => { const Icon = icons[i]; return (
             <article key={p.title} className="group overflow-hidden rounded-3xl bg-white shadow-sm">
-              <div className="overflow-hidden"><img src={p.img} alt={p.alt} className="h-48 w-full object-cover" loading="lazy" decoding="async" /></div>
-              <div className="p-6"><Icon className="h-6 w-6 text-royal mb-3" /><h3 className="font-serif text-2xl">{p.title}</h3><p className="mt-2 text-muted-foreground leading-relaxed">{p.text}</p></div>
+              <div className="p-7"><Icon className="h-8 w-8 text-royal mb-4" /><h3 className="font-serif text-2xl">{p.title}</h3><p className="mt-2 text-muted-foreground leading-relaxed">{p.text}</p></div>
             </article>); })}
         </div>
       </div></section>

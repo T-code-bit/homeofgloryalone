@@ -11,9 +11,9 @@ export const Route = createFileRoute("/support")({
   component: Support,
 });
 const ways=[
-  {icon:Heart,title:"Sponsor a Child",text:"Help cover food, clothing, shelter, education and healthcare for a child in our care."},
-  {icon:Users,title:"Volunteer",text:"Share your time and skills — teaching, mentorship, vocational training and care."},
-  {icon:HandHeart,title:"Partner With Us",text:"Churches, organisations and well-wishers partnering to transform communities."},
+  {icon:Heart,title:"Sponsor a Child",text:"Help cover food, clothing, shelter, education and healthcare for a child in our care.",img:"/images/girl.svg",alt:"A young girl in a yellow dress at Home of Glory"},
+  {icon:Users,title:"Volunteer",text:"Share your time and skills — teaching, mentorship, vocational training and care.",img:"/images/lunch.svg",alt:"A child at Home of Glory with a plate of food at lunch"},
+  {icon:HandHeart,title:"Partner With Us",text:"Churches, organisations and well-wishers partnering to transform communities.",img:"/images/chickens.svg",alt:"Chickens kept at Home of Glory as part of its livelihood work"},
 ];
 function Support(){
   const [state,setState]=useState<"idle"|"sending"|"done"|"error">("idle");
@@ -37,7 +37,7 @@ function Support(){
       <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">Support a child. <span className="text-royal">Restore hope.</span></h1>
       <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support keeps 150 children fed, sheltered, educated and protected, and empowers 100 youths toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. No payment is taken on this website.</p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {ways.map((w)=>(<article key={w.title} className="rounded-3xl bg-paper-2 p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></article>))}
+        {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="h-52 w-full object-cover" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
       </div>
       <div className="mt-14 grid gap-12 lg:grid-cols-5">
         <div className="lg:col-span-2">
