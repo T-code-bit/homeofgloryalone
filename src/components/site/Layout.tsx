@@ -102,20 +102,20 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-gold/30 bg-black/25">
-        <div className="container-page py-10 md:py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-          <div className="flex flex-col items-center md:items-start gap-3">
-            <p className="font-mono text-[11px] md:text-xs font-semibold tracking-[0.3em] uppercase text-gold">
+        <div className="container-page py-6 md:py-7 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          <div className="flex flex-col items-center sm:items-start gap-1.5">
+            <p className="font-mono text-[9px] md:text-[10px] font-semibold tracking-[0.28em] uppercase text-gold">
               Website designed &amp; built by
             </p>
             <a href="https://www.tribaltechnexus.co.ke" target="_blank" rel="noopener noreferrer" aria-label="Tribal Tech Nexus — visit tribaltechnexus.co.ke" className="block">
-              <img src="/images/tribal-nexus-logo.svg" alt="Tribal Nexus — Home of Technology" className="h-24 md:h-28 w-auto max-w-[86vw] object-contain" width={920} height={415} loading="lazy" />
+              <img src="/images/tribal-nexus-logo.svg" alt="Tribal Nexus — Home of Technology" className="h-10 md:h-12 w-auto max-w-[70vw] object-contain" width={920} height={415} loading="lazy" />
             </a>
-            <p className="text-lg md:text-xl font-semibold text-paper">
+            <p className="text-sm md:text-base font-semibold text-paper">
               Tribal Tech Nexus <span className="font-normal text-paper/70">— the home of Technology</span>
             </p>
           </div>
-          <a href="https://www.tribaltechnexus.co.ke" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] shrink-0 items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-base font-bold text-ink shadow-lg transition hover:bg-paper">
-            tribaltechnexus.co.ke <ArrowUpRight className="h-5 w-5" />
+          <a href="https://www.tribaltechnexus.co.ke" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm md:text-base font-bold text-ink shadow-lg transition hover:bg-paper">
+            tribaltechnexus.co.ke <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />
           </a>
         </div>
       </div>
