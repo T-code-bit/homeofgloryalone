@@ -122,7 +122,7 @@ function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page py-6 md:py-8 md:pr-40 flex flex-col md:flex-row items-center justify-between gap-2 text-sm text-paper/70">
           <span>© {new Date().getFullYear()} {ORG.org}. All rights reserved.</span>
-          <Link to="/privacy" className="inline-flex min-h-[44px] items-center font-medium text-paper hover:text-gold transition">Privacy Policy</Link>
+          <Link to="/privacy" className="inline-flex min-h-[44px] items-center font-medium text-paper hover:text-gold transition md:mr-36">Privacy Policy</Link>
         </div>
       </div>
     </footer>
