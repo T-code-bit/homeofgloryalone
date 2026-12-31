@@ -101,15 +101,28 @@ function Footer() {
           <p className="mt-6 text-sm text-paper/60">Registered CBO · Serial CBO 0025731 · Reg. DSD/42/241/02/210510 · {ORG.registered}</p>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-page py-8 md:py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-paper/70">
-          <span>© {new Date().getFullYear()} {ORG.org}. All rights reserved.{" "}<Link to="/privacy" className="inline-flex min-h-[44px] items-center font-medium text-paper hover:text-gold transition">Privacy Policy</Link></span>
-          <span className="flex items-center gap-2">
-            <span className="hidden sm:inline">This website is built by</span>
-            <a href="https://www.tribaltechnexus.co.ke" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-paper hover:text-gold transition">
-              Tribal Tech Nexus <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
+      <div className="border-t border-gold/30 bg-black/25">
+        <div className="container-page py-10 md:py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start gap-3">
+            <p className="font-mono text-[11px] md:text-xs font-semibold tracking-[0.3em] uppercase text-gold">
+              Website designed &amp; built by
+            </p>
+            <a href="https://www.tribaltechnexus.co.ke" target="_blank" rel="noopener noreferrer" aria-label="Tribal Tech Nexus — visit tribaltechnexus.co.ke" className="block">
+              <img src="/images/tribal-nexus-logo.svg" alt="Tribal Nexus — Home of Technology" className="h-24 md:h-28 w-auto max-w-[86vw] object-contain" width={920} height={415} loading="lazy" />
             </a>
-          </span>
+            <p className="text-lg md:text-xl font-semibold text-paper">
+              Tribal Tech Nexus <span className="font-normal text-paper/70">— the home of Technology</span>
+            </p>
+          </div>
+          <a href="https://www.tribaltechnexus.co.ke" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] shrink-0 items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-base font-bold text-ink shadow-lg transition hover:bg-paper">
+            tribaltechnexus.co.ke <ArrowUpRight className="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="container-page py-6 md:py-8 md:pr-40 flex flex-col md:flex-row items-center justify-between gap-2 text-sm text-paper/70">
+          <span>© {new Date().getFullYear()} {ORG.org}. All rights reserved.</span>
+          <Link to="/privacy" className="inline-flex min-h-[44px] items-center font-medium text-paper hover:text-gold transition">Privacy Policy</Link>
         </div>
       </div>
     </footer>
