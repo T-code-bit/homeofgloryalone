@@ -13,25 +13,12 @@ document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
 // Gallery
 const photos=[
  ['hero.jpg','Children holding up their meal plates and smiling'],
- ['education.jpg','Learning together in class'],
- ['meals.jpg','Gathered for a meal'],
- ['play.jpg','Joyful play time'],
  ['director.jpg','Apostle George Owino with the HOGA family'],
- ['home.jpg','Home of Glory with donated supplies'],
- ['learning.jpg','Focused on schoolwork'],
- ['fruit.jpg','Sharing watermelon'],
- ['children.jpg','Smiles and waves from the children'],
- ['poultry.jpg','Chicks being raised at the home'],
- ['girl.jpg','A quiet moment outdoors'],
- ['classroom.jpg','Children writing in class'],
- ['lunch.jpg','Lunch time'],
- ['chickens.jpg','Poultry at Home of Glory'],
- ['watermelon.jpg','Watermelon for everyone'],
- ['swimming.jpg','Splashing and laughing together']];
+ ['children.jpg','Smiles and waves from the children']];
 const grid=document.getElementById('galleryGrid');
 photos.forEach(([src,cap],i)=>{
   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','View photo: '+cap);
-  b.innerHTML=`<img src="/images/${src}" alt="${cap}" loading="lazy">`;
+  b.innerHTML=`<img src="/images/${src}" alt="${cap}" loading="lazy" decoding="async">`;
   b.addEventListener('click',()=>openLb(i));grid.appendChild(b);
 });
 const dlg=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
