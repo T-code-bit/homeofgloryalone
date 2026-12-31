@@ -1,0 +1,42 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Calendar, MapPin, ShieldCheck, Users } from "lucide-react";
+import Layout, { ORG } from "@/components/site/Layout";
+import { IMPACT, VISION, MISSION } from "@/lib/hoga";
+export const Route = createFileRoute("/about")({
+  head: () => ({ meta: [
+    { title: "About — Home of Glory Orphanage (HOGA)" },
+    { name: "description", content: "About Home of Glory Orphanage (HOGA), a registered CBO in East Reru, West Seme, Kisumu County caring for orphaned and vulnerable children since 2021." },
+  ], links: [{ rel: "canonical", href: "https://homeofglory.vercel.app/about" }] }),
+  component: About,
+});
+function About() {
+  return (<Layout>
+    <section className="container-page py-16 md:py-24">
+      <p className="eyebrow mb-4">About HOGA</p>
+      <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">A home of hope, <span className="text-royal">love</span> and a brighter future.</h1>
+      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Home of Glory Orphanage (HOGA) operates under the <strong>Home of Glory Alone Community Based Organization</strong>, a Government of Kenya registered CBO based in East Reru, West Seme, Kisumu County. We are dedicated to rescuing, protecting, caring for and supporting orphaned and vulnerable children, while empowering vulnerable youths through education, mentorship, vocational training and life skills.</p>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="rounded-3xl bg-paper-2 p-8"><h2 className="font-serif text-3xl mb-3">Our Vision</h2><p className="text-lg text-muted-foreground">{VISION}</p></div>
+        <div className="rounded-3xl bg-paper-2 p-8"><h2 className="font-serif text-3xl mb-3">Our Mission</h2><p className="text-lg text-muted-foreground">{MISSION}</p></div>
+      </div>
+      <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8 border-y border-hairline py-10">
+        {IMPACT.map((s)=>(<div key={s.label}><div className="font-display text-4xl md:text-5xl text-royal">{s.value}</div><div className="mt-1 text-sm text-muted-foreground">{s.label}</div></div>))}
+      </div>
+    </section>
+    <section className="bg-paper-2"><div className="container-page py-16 md:py-24 grid gap-12 md:grid-cols-2 items-center">
+      <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/director.jpg" alt="Apostle George Owino with children" className="h-full w-full object-cover" width={800} height={600} loading="lazy" decoding="async" /></div>
+      <div>
+        <p className="eyebrow mb-4">Leadership &amp; registration</p>
+        <h2 className="font-display text-4xl md:text-5xl text-balance">Led with faith, registered with transparency.</h2>
+        <ul className="mt-8 space-y-4 text-lg text-muted-foreground">
+          <li className="flex gap-3"><Users className="h-5 w-5 mt-1 text-royal shrink-0" /><span>Director: <strong className="text-ink">{ORG.director}</strong>, with 15 dedicated staff and 50 caregivers.</span></li>
+          <li className="flex gap-3"><ShieldCheck className="h-5 w-5 mt-1 text-royal shrink-0" /><span>Serial Number <strong className="text-ink">CBO 0025731</strong> · Registration Number <strong className="text-ink">DSD/42/241/02/210510</strong></span></li>
+          <li className="flex gap-3"><Calendar className="h-5 w-5 mt-1 text-royal shrink-0" /><span>Registered <strong className="text-ink">{ORG.registered}</strong></span></li>
+          <li className="flex gap-3"><MapPin className="h-5 w-5 mt-1 text-royal shrink-0" /><span>{ORG.address}</span></li>
+        </ul>
+        <blockquote className="mt-8 font-serif text-2xl leading-snug">“Together, we can change lives and build a generation filled with hope.”</blockquote>
+        <Link to="/support" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3.5 text-sm hover:bg-royal transition">Support Our Work <ArrowUpRight className="h-4 w-4" /></Link>
+      </div>
+    </div></section>
+  </Layout>);
+}

@@ -1,0 +1,32 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Layout, { ORG } from "@/components/site/Layout";
+export const Route = createFileRoute("/contact")({
+  head: () => ({ meta: [
+    { title: "Contact — Home of Glory Orphanage (HOGA)" },
+    { name: "description", content: "Contact Home of Glory Orphanage (HOGA), East Reru, West Seme, Kisumu County: +254 718 464 449, homeofgloryalone@gmail.com." },
+  ], links: [{ rel: "canonical", href: "https://homeofglory.vercel.app/contact" }] }),
+  component: Contact,
+});
+function Contact(){
+  const cards=[
+    {icon:Phone,title:"Call us",lines:[ORG.phone,ORG.phone2],href:"tel:+254718464449"},
+    {icon:MessageCircle,title:"WhatsApp",lines:[ORG.phone,"Fastest reply"],href:"https://wa.me/254718464449"},
+    {icon:Mail,title:"Email",lines:[ORG.email],href:`mailto:${ORG.email}`},
+    {icon:MapPin,title:"Visit",lines:["East Reru, West Seme","Kisumu County, Kenya","P.O. Box 13-40139, Akala"],href:undefined},
+  ];
+  return (<Layout>
+    <section className="container-page py-16 md:py-24">
+      <p className="eyebrow mb-4">Contact</p>
+      <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">Talk to <span className="text-royal">Home of Glory.</span></h1>
+      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Director: {ORG.director}. For sponsorship, volunteering, partnership or a visit, reach us on any channel below — or send the support enquiry form.</p>
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((c)=>{const inner=(<><c.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{c.title}</h2>{c.lines.map((l)=>(<p key={l} className="mt-1 text-muted-foreground break-all">{l}</p>))}</>);
+          return c.href ? <a key={c.title} href={c.href} className="rounded-3xl bg-paper-2 p-7 hover:bg-white ring-1 ring-transparent hover:ring-hairline transition">{inner}</a>
+                        : <div key={c.title} className="rounded-3xl bg-paper-2 p-7">{inner}</div>;})}
+      </div>
+      <div className="mt-14 overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/hero.jpg" alt="Life at Home of Glory Orphanage" className="h-72 md:h-96 w-full object-cover" width={720} height={405} loading="lazy" decoding="async" /></div>
+      <Link to="/support" className="mt-10 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-7 py-4 text-sm hover:bg-royal transition">Send a Support Enquiry <ArrowUpRight className="h-4 w-4" /></Link>
+    </section>
+  </Layout>);
+}

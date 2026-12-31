@@ -1,0 +1,78 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { ArrowUpRight, CheckCircle2, Heart, HandHeart, Users } from "lucide-react";
+import Layout, { ORG } from "@/components/site/Layout";
+import { submitEnquiry } from "@/lib/enquiry";
+export const Route = createFileRoute("/support")({
+  head: () => ({ meta: [
+    { title: "Support a Child — Home of Glory Orphanage (HOGA)" },
+    { name: "description", content: "Support a child at Home of Glory Orphanage (HOGA) in Kisumu County: sponsor, volunteer, partner or enquire. We reply on WhatsApp and email." },
+  ], links: [{ rel: "canonical", href: "https://homeofglory.vercel.app/support" }] }),
+  component: Support,
+});
+const ways=[
+  {icon:Heart,title:"Sponsor a Child",text:"Help cover food, clothing, shelter, education and healthcare for a child in our care."},
+  {icon:Users,title:"Volunteer",text:"Share your time and skills — teaching, mentorship, vocational training and care."},
+  {icon:HandHeart,title:"Partner With Us",text:"Churches, organisations and well-wishers partnering to transform communities."},
+];
+function Support(){
+  const [state,setState]=useState<"idle"|"sending"|"done"|"error">("idle");
+  const [reference,setReference]=useState("");
+  const [error,setError]=useState("");
+  async function onSubmit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault(); setState("sending"); setError("");
+    const fd=new FormData(e.currentTarget);
+    const data={name:String(fd.get("name")||""),phone:String(fd.get("phone")||""),email:String(fd.get("email")||""),interest:String(fd.get("interest")||""),message:String(fd.get("message")||""),consent:true as const};
+    try{
+      const res=await submitEnquiry({data});
+      setReference(res.reference); setState("done");
+      const text=encodeURIComponent(`Hello Home of Glory, I am ${data.name}. I would like to: ${data.interest}. ${data.message} (Ref: ${res.reference})`);
+      window.open(`https://wa.me/254718464449?text=${text}`,"_blank","noopener");
+    }catch(err){ setState("error"); setError(err instanceof Error?err.message:"Something went wrong. Please WhatsApp us instead."); }
+  }
+  const input="w-full rounded-xl border border-hairline bg-white px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-royal";
+  return (<Layout>
+    <section className="container-page py-16 md:py-24">
+      <p className="eyebrow mb-4">Support HOGA</p>
+      <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">Support a child. <span className="text-royal">Restore hope.</span></h1>
+      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support keeps 150 children fed, sheltered, educated and protected, and empowers 100 youths toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. No payment is taken on this website.</p>
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {ways.map((w)=>(<article key={w.title} className="rounded-3xl bg-paper-2 p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></article>))}
+      </div>
+      <div className="mt-14 grid gap-12 lg:grid-cols-5">
+        <div className="lg:col-span-2">
+          <h2 className="font-display text-3xl md:text-4xl">Send an enquiry</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">Director: {ORG.director}<br />{ORG.address}<br /><a className="underline" href="tel:+254718464449">{ORG.phone}</a> · <a className="underline" href="tel:+254707119399">{ORG.phone2}</a><br /><a className="underline break-all" href={`mailto:${ORG.email}`}>{ORG.email}</a></p>
+          <p className="mt-6 text-sm text-muted-foreground">Registered CBO · Serial CBO 0025731 · Reg. DSD/42/241/02/210510 · {ORG.registered}</p>
+        </div>
+        <div className="lg:col-span-3">
+          {state==="done" ? (
+            <div className="rounded-3xl bg-paper-2 p-8 text-center">
+              <CheckCircle2 className="h-12 w-12 text-royal mx-auto mb-4" />
+              <h2 className="font-serif text-3xl">Thank you — enquiry received.</h2>
+              <p className="mt-3 text-muted-foreground">Your reference is <strong className="text-ink">{reference}</strong>. We have opened WhatsApp so you can complete your message to {ORG.phone}.</p>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl bg-paper-2 p-6 md:p-8">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm font-medium">Your name<input name="name" required minLength={2} className={input} autoComplete="name" /></label>
+                <label className="grid gap-2 text-sm font-medium">Phone / WhatsApp<input name="phone" required minLength={7} className={input} autoComplete="tel" inputMode="tel" /></label>
+              </div>
+              <label className="grid gap-2 text-sm font-medium">Email (optional)<input name="email" type="email" className={input} autoComplete="email" /></label>
+              <label className="grid gap-2 text-sm font-medium">I would like to
+                <select name="interest" required className={input} defaultValue="Sponsor a child">
+                  <option>Sponsor a child</option><option>Volunteer</option><option>Partner with HOGA</option><option>Donate supplies</option><option>Visit the home</option><option>Other enquiry</option>
+                </select></label>
+              <label className="grid gap-2 text-sm font-medium">Message<textarea name="message" rows={4} className={input} placeholder="Tell us how you would like to help…" /></label>
+              <label className="flex items-start gap-3 text-sm text-muted-foreground"><input type="checkbox" required className="mt-1 h-4 w-4" /><span>I consent to Home of Glory Alone CBO contacting me about this enquiry.</span></label>
+              {state==="error" && <p className="text-sm text-red-700" role="alert">{error}</p>}
+              <button type="submit" disabled={state==="sending"} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-paper px-7 py-4 text-sm hover:bg-royal transition disabled:opacity-60">
+                {state==="sending"?"Sending…":"Send Enquiry"} <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  </Layout>);
+}

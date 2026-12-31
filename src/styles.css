@@ -1,0 +1,194 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-cobalt: var(--cobalt);
+  --color-royal: var(--royal);
+  --color-gold: var(--gold);
+  --color-hairline: var(--hairline);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Premium royal blue palette */
+  --ink: oklch(0.18 0.05 258);
+  --ink-2: oklch(0.26 0.08 258);
+  --royal: oklch(0.38 0.19 262);       /* HOGA royal blue */
+  --cobalt: oklch(0.52 0.22 260);      /* brighter accent */
+  --gold: oklch(0.78 0.14 82);         /* warm gold accent */
+  --paper: oklch(0.985 0.005 85);
+  --paper-2: oklch(0.955 0.01 85);
+  --hairline: oklch(0.18 0.05 258 / 0.14);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--royal);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: oklch(0.44 0.04 258);
+  --accent: var(--cobalt);
+  --accent-foreground: var(--paper);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: var(--paper);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--royal);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .font-serif { font-family: var(--font-serif); }
+  .font-mono, code { font-family: var(--font-mono); }
+  ::selection { background: var(--royal); color: var(--paper); }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-page { padding-inline: 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .container-page { padding-inline: 4rem; }
+}
+
+@utility text-balance { text-wrap: balance; }
+@utility text-pretty { text-wrap: pretty; }
+
+@utility hairline {
+  height: 1px;
+  background: var(--hairline);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility num-index {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--royal);
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 50s linear infinite;
+}
+
+@keyframes marquee-gallery {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+@utility animate-marquee-gallery {
+  animation: marquee-gallery 90s linear infinite;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility fade-up {
+  animation: fadeUp 0.9s ease-out both;
+}
+
+/* premium-animations-2026-12-29: subtle hero entrance, scroll reveal, hover lift, micro-interactions */
+@media (prefers-reduced-motion: no-preference) {
+  main > section:first-of-type h1,
+  main > section:first-of-type p,
+  main > section:first-of-type a { animation: premium-hero .85s cubic-bezier(.22,1,.36,1) both; }
+  main > section:first-of-type h1 { animation-delay: .12s; }
+  main > section:first-of-type p { animation-delay: .22s; }
+  main > section:first-of-type a { animation-delay: .32s; }
+  @keyframes premium-hero { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .anim-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease var(--d,0ms), transform .7s cubic-bezier(.22,1,.36,1) var(--d,0ms); }
+  .anim-ready .reveal.in { opacity: 1; transform: none; }
+  main a, button { transition: transform .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .premium-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, background-color .5s ease, color .5s ease; }
+  main img:not(.absolute) { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+  @media (hover: hover) and (pointer: fine) {
+    main a:hover, button:hover { transform: translateY(-2px); }
+    main a:active, button:active { transform: scale(.98); }
+    .premium-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px -18px rgba(0,0,0,.38); }
+    main div:hover > img:not(.absolute) { transform: scale(1.04); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  main > section:first-of-type h1, main > section:first-of-type p, main > section:first-of-type a { animation: none !important; }
+  .animate-marquee, .animate-marquee-gallery { animation: none !important; }
+}
