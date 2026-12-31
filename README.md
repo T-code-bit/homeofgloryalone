@@ -1,8 +1,9 @@
 # Home of Glory Orphanage (HOGA) — PBO Website
 
-Live: https://homeofgloryalone.vercel.app
-Vercel project: `homeofgloryalone` (TRIBAL's projects)
-Planned GitHub repo: `T-code-bit/homeofgloryalone` (creation blocked by Muse GitHub App selection — create in GitHub web UI, select for the app, then push this folder)
+Live (working link): https://homeofglory.vercel.app
+Also live: https://homeofgloryalone.vercel.app
+Vercel project: `homeofgloryalone` (TRIBAL's projects), Git-linked to this repo — pushes to `main` auto-deploy
+GitHub repo: https://github.com/T-code-bit/homeofgloryalone
 
 Full-stack static site + Vercel serverless API:
 - `index.html` — hero, impact (150 children / 100 youths / 15 staff / 50 caregivers), about, vision/mission, programmes, director, gallery (16 real photos supplied by George), support/volunteer enquiry, registration transparency, FAQ, contact
