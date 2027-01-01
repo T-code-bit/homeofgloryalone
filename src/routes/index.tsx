@@ -23,21 +23,24 @@ const icons = [Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart];
 function Home() {
   return (
     <Layout>
-      <section className="relative min-h-[100svh] w-full flex items-end overflow-hidden bg-[#fff8e8]">
-        <img src="/images/director.jpg" alt="Apostle George Owino with children at Home of Glory Orphanage" className="absolute inset-0 h-full w-full object-cover object-[72%_35%] opacity-95" width={800} height={600} fetchPriority="high" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#fff8e8] via-[#fff8e8]/92 to-transparent md:via-[#fff8e8]/78" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#e9fff4]/85 via-transparent to-white/25" />
-        <div className="relative container-page pb-16 md:pb-24 pt-32 sm:pt-40 [@media(max-height:500px)]:pt-28 [@media(max-height:500px)]:pb-10 text-ink w-full">
-          <div className="flex items-center gap-3 text-royal mb-8"><span className="h-px w-10 bg-gold" />
-            <span className="font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase">Registered CBO · East Reru, Kisumu County</span></div>
-          <h1 className="font-display text-[clamp(2.9rem,11vw,7rem)] [@media(max-height:500px)]:text-5xl leading-[0.92] text-balance max-w-5xl">A home of hope,<br /><span className="text-[#e85d2a]">love &amp; a brighter future.</span></h1>
-          <p className="mt-8 max-w-xl text-lg md:text-xl text-ink/75 font-serif italic leading-relaxed">Rescuing, protecting and caring for orphaned and vulnerable children — and empowering vulnerable youths through education, mentorship and vocational training.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/support" className="group inline-flex items-center gap-3 rounded-full bg-royal text-white px-7 py-4 text-sm font-semibold shadow-xl shadow-teal-600/25 hover:bg-[#e85d2a] transition">Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" /></Link>
-            <Link to="/programmes" className="inline-flex items-center gap-3 rounded-full border-2 border-ink/15 bg-white/80 backdrop-blur px-7 py-4 text-sm font-semibold hover:bg-gold hover:text-ink transition">Our Programmes</Link>
-          </div>
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-ink/15 pt-8">
-            {IMPACT.map((s) => (<div key={s.label}><div className="font-display text-4xl md:text-5xl text-[#e85d2a]">{s.value}</div><div className="mt-1 text-sm font-medium text-ink/70">{s.label}</div></div>))}
+      <section className="relative min-h-[100svh] w-full flex items-end overflow-hidden bg-[#07332e]">
+        {/* Background photo shown clearly — no wash over the faces */}
+        <img src="/images/director.jpg" alt="Apostle George Owino smiling with the children and caregivers at Home of Glory Orphanage" className="absolute inset-0 h-full w-full object-cover object-[50%_28%] saturate-[1.08] contrast-[1.03]" width={800} height={600} fetchPriority="high" />
+        {/* Only a gentle shade at the very bottom so the welcome panel sits well */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true" />
+        <div className="relative container-page w-full pb-6 pt-[38svh] sm:pt-72 md:pb-12 md:pt-80 [@media(max-height:500px)]:pt-36 [@media(max-height:500px)]:pb-6">
+          <div className="max-w-3xl rounded-[2rem] border border-white/25 bg-[#07332e]/78 p-5 text-white shadow-2xl backdrop-blur-md sm:p-8 md:p-10">
+            <div className="flex items-center gap-3 text-gold mb-5"><span className="h-px w-10 bg-gold" />
+              <span className="font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase">Welcome to Home of Glory · East Reru, Kisumu County</span></div>
+            <h1 className="font-display text-[clamp(2.3rem,10vw,5.2rem)] [@media(max-height:500px)]:text-4xl leading-[0.95] text-balance">A home of hope,<br /><span className="text-gold">love &amp; a brighter future.</span></h1>
+            <p className="mt-4 max-w-xl text-[15px] md:text-base md:text-lg text-white/90 font-serif italic leading-relaxed">Rescuing, protecting and caring for orphaned and vulnerable children — and empowering vulnerable youths through education, mentorship and vocational training. You are welcome here.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/support" className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-[#e85d2a] text-white px-7 py-3.5 text-sm font-semibold shadow-xl hover:bg-gold hover:text-ink transition">Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" /></Link>
+              <Link to="/programmes" className="inline-flex min-h-[52px] items-center gap-3 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur px-7 py-3.5 text-sm font-semibold text-white hover:bg-white hover:text-ink transition">Our Programmes</Link>
+            </div>
+            <div className="mt-7 grid grid-cols-4 gap-3 md:gap-5 border-t border-white/20 pt-6">
+              {IMPACT.map((s) => (<div key={s.label}><div className="font-display text-2xl md:text-4xl text-gold">{s.value}</div><div className="mt-1 text-[10px] leading-tight md:text-sm font-medium text-white/80">{s.label}</div></div>))}
+            </div>
           </div>
         </div>
       </section>
