@@ -33,17 +33,39 @@ export const TEAM = [
 ];
 
 export const DONATION = {
-  mobileName: "George Otieno Owino",
-  mobile: "+254 718 464 449",
-  mpesaLocal: "0718 464 449",
-  mpesaRaw: "0718464449",
+  // Lipa na M-PESA Paybill (old-site donation page, confirmed by screenshot)
+  paybill: "607409",
+  paybillDisplay: "607 409",
+  accountName: "HOME OF GLORY ALONE CBO",
+  // Wire transfer / give through bank
   bankName: "HOME OF GLORY ALONE CBO",
   bank: "Co-operative Bank of Kenya",
   account: "01134871032700",
   swift: "KCOOKENA",
   bankCode: "11000",
-  district: "Kisumu, Kenya",
+  country: "KENYA",
+  district: "KISUMU",
+  // WorldRemit
+  worldRemitName: "George Otieno Owino",
+  worldRemitPhone: "(+254) 718 464 449",
+  mobileName: "George Otieno Owino",
+  mobile: "+254 718 464 449",
+  // Confirmation contacts from the old-site donation page
+  confirmEmail: "info@homeofgloryalone.org",
+  paypalEmail: "homeofgloryalonorganisation@gmail.com",
+  confirmPhone: "(+254) 718 464 449",
 };
+
+export const DONATION_PROVIDES_INTRO =
+  "Children will receive educational, physical, spiritual and emotional support they need to ensure growth in Jesus name. Your donation is vital to meet the basic necessities which includes:";
+
+export const DONATION_PROVIDES = [
+  { title: "Medical checkups", text: "With your support, we provide children with regular medical checkups which often saves lives." },
+  { title: "Nutritious Meals", text: "With your support, we provide children with regular, nutritious meals — often the only meals of this type they will receive." },
+  { title: "Educational Assistance", text: "With your support, we provide children with educational assistance to help them succeed in school." },
+  { title: "Tutoring and Mentoring", text: "With your support, we provide tutoring and emotional and social mentoring to the children. Most important of all, your sponsored child will hear about Jesus Christ and be encouraged to develop a lifelong relationship with God." },
+  { title: "Discipleship", text: "Bringing the life-changing message of Jesus Christ to children is at the forefront of what we do. Through programs such as Genesis Design and Creative Bible Stories, children learn about God, marriage, and sexual purity from a biblical worldview." },
+];
 
 export const WHATSAPP = { display: "+254 787 119 399", local: "0787 119 399", href: "https://wa.me/254787119399" };
 export const FACEBOOK_PAGE = "https://www.facebook.com/share/1EwrP4WeWT/";

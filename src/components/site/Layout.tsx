@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Mail, Phone, MapPin, Heart } from "lucide-react";
-import { DONATION, WHATSAPP } from "@/lib/hoga";
+import { WHATSAPP } from "@/lib/hoga";
 import SocialLinks, { BrandIcon } from "@/components/site/SocialLinks";
 
 export const ORG = {
@@ -119,7 +119,7 @@ function Footer() {
           <ul className="space-y-3 text-paper/85">
             <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold shrink-0" /><span>{ORG.address}</span></li>
             <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-1 text-gold shrink-0" /><span><a href="tel:+254718464449">{ORG.phone}</a><br /><a href="tel:+254787119399">{ORG.phone2}</a></span></li>
-            <li className="flex items-start gap-3"><Heart className="h-4 w-4 mt-1 text-gold shrink-0" /><a href="/support#donate" className="underline decoration-gold/60 underline-offset-4 hover:text-gold">Donate — M-PESA {DONATION.mpesaLocal}</a></li>
+            <li className="flex items-start gap-3"><Heart className="h-4 w-4 mt-1 text-gold shrink-0" /><a href="/support#donate" className="underline decoration-gold/60 underline-offset-4 hover:text-gold">Donate to HOGA</a></li>
             <li className="flex items-start gap-3"><BrandIcon label="WhatsApp" className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">WhatsApp {ORG.whatsapp}</a></li>
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={`mailto:${ORG.email}`} className="break-all">{ORG.email}</a></li>
           </ul>

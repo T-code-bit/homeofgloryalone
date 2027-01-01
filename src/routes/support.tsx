@@ -4,7 +4,7 @@ import { ArrowUpRight, CheckCircle2, Heart, HandHeart, Users } from "lucide-reac
 import Layout, { ORG } from "@/components/site/Layout";
 import { submitEnquiry } from "@/lib/enquiry";
 import Donation from "@/components/site/Donation";
-import { SUPPORT_ITEMS, HISTORY } from "@/lib/hoga";
+import { SUPPORT_ITEMS, HISTORY, DONATION_PROVIDES, DONATION_PROVIDES_INTRO } from "@/lib/hoga";
 export const Route = createFileRoute("/support")({
   head: () => ({ meta: [
     { title: "Support a Child — Home of Glory Orphanage (HOGA)" },
@@ -43,9 +43,18 @@ function Support(){
         {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
       </div>
       <div className="mt-14 rounded-[2rem] bg-gradient-to-br from-[#fff3d6] via-white to-[#e6fff2] p-8 md:p-10 ring-1 ring-hairline shadow-lg">
-        <h2 className="font-display text-3xl md:text-4xl">What your support provides</h2>
-        <p className="mt-4 max-w-3xl text-muted-foreground leading-relaxed">You can partner with us by contributing any of the following for the children in our care. {HISTORY.currently}</p>
-        <ul className="mt-6 flex flex-wrap gap-3">{SUPPORT_ITEMS.map((item)=>(<li key={item} className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-royal shadow ring-1 ring-hairline">{item}</li>))}</ul>
+        <h2 className="font-display text-3xl md:text-4xl">What your donation provides</h2>
+        <p className="mt-4 max-w-3xl text-muted-foreground leading-relaxed">{DONATION_PROVIDES_INTRO}</p>
+        <ol className="mt-7 grid gap-4 md:grid-cols-2">
+          {DONATION_PROVIDES.map((item, i) => (
+            <li key={item.title} className={`rounded-3xl bg-white p-6 shadow ring-1 ring-hairline ${i === DONATION_PROVIDES.length - 1 ? "md:col-span-2" : ""}`}>
+              <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-royal">{i + 1} · {item.title}</p>
+              <p className="mt-2.5 leading-relaxed text-muted-foreground"><strong className="text-ink">{item.title}:</strong> {item.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-7 max-w-3xl text-muted-foreground leading-relaxed">You can also partner with us by contributing any of the following for the children in our care. {HISTORY.currently}</p>
+        <ul className="mt-5 flex flex-wrap gap-3">{SUPPORT_ITEMS.map((item)=>(<li key={item} className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-royal shadow ring-1 ring-hairline">{item}</li>))}</ul>
       </div>
       <div className="mt-14"><Donation /></div>
       <div className="mt-14 grid gap-12 lg:grid-cols-5">
