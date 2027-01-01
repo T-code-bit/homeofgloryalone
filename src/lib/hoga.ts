@@ -25,6 +25,8 @@ export const TEAM = [
   { name: "Caroline Otieno", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO" },
   { name: "Rose Adhiambo", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA" },
   { name: "Milka Otieno", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO" },
+  { name: "Mom Deni", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD" },
+  { name: "Dad David", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD" },
   { name: "Pauline Akwacha", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA" },
 ];
 
