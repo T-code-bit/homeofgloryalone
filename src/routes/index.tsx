@@ -3,6 +3,7 @@ import { ArrowUpRight, Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandH
 import Layout, { ORG } from "@/components/site/Layout";
 import { IMPACT, PROGRAMMES, VISION, MISSION, WHY_PARTNER, HISTORY } from "@/lib/hoga";
 import Team from "@/components/site/Team";
+import WorkDone from "@/components/site/WorkDone";
 import Donation from "@/components/site/Donation";
 import Videos from "@/components/site/Videos";
 
@@ -65,6 +66,7 @@ function Home() {
             </article>); })}
         </div>
       </div></section>
+      <WorkDone />
       <Videos />
       <Team compact />
       <section className="container-page py-20 md:py-28 grid gap-12 md:grid-cols-2 items-center">

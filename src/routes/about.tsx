@@ -3,6 +3,7 @@ import { ArrowUpRight, Calendar, MapPin, ShieldCheck, Users } from "lucide-react
 import Layout, { ORG } from "@/components/site/Layout";
 import { IMPACT, VISION, MISSION, HISTORY, CORE_VALUES, OBJECTIVES, WHY_PARTNER } from "@/lib/hoga";
 import Team from "@/components/site/Team";
+import WorkDone from "@/components/site/WorkDone";
 import Videos from "@/components/site/Videos";
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [
@@ -56,6 +57,7 @@ function About() {
         {OBJECTIVES.map((o,i)=>(<li key={o} className="flex gap-4 rounded-2xl bg-paper-2 p-5 text-muted-foreground leading-relaxed"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-royal text-white font-semibold">{i+1}</span><span>{o}</span></li>))}
       </ol>
     </section>
+    <WorkDone />
     <section className="bg-gradient-to-r from-royal via-cobalt to-gold text-white"><div className="container-page py-16 md:py-20">
       <p className="font-mono text-[11px] tracking-[0.3em] uppercase mb-4">Why partner with HOGA</p>
       <h2 className="font-display text-4xl md:text-5xl text-balance">Partnering with us transforms lives.</h2>
