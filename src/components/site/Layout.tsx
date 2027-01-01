@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Menu, X, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin, Heart } from "lucide-react";
 import { DONATION, WHATSAPP } from "@/lib/hoga";
 import SocialLinks, { BrandIcon } from "@/components/site/SocialLinks";
 
@@ -39,6 +39,12 @@ function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  }, [open]);
   const solid = true;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink" : "bg-gradient-to-b from-black/60 via-black/30 to-transparent text-paper"}`}>
@@ -58,31 +64,45 @@ function Header() {
             Donate <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
           </Link>
         </nav>
-        <button className="lg:hidden p-3 -mr-3 shrink-0" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <button className={`lg:hidden relative z-[70] flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-[5px] rounded-full shadow-lg ring-1 transition-all duration-500 ${open ? "bg-gold text-ink ring-gold/60 rotate-90" : "bg-ink text-paper ring-ink/20 hover:bg-royal"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+          <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-500 ${open ? "w-6 translate-y-[7.5px] rotate-45" : "w-6"}`} />
+          <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-300 ${open ? "w-0 opacity-0" : "w-4 self-center translate-x-[4px]"}`} />
+          <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-500 ${open ? "w-6 -translate-y-[7.5px] -rotate-45" : "w-6"}`} />
         </button>
       </div>
-      {open && (
-        <div className="lg:hidden border-t border-hairline bg-paper text-ink">
-          <div className="container-page py-6 flex flex-col divide-y divide-hairline">
-            {nav.map((l) => (
-              <Link key={l.to} to={l.to} className="flex items-center justify-between py-4">
-                <span className="font-serif text-3xl">{l.label}</span>
-                <ArrowUpRight className="h-4 w-4 text-royal" />
+      <div aria-hidden={!open} className={`lg:hidden fixed inset-0 z-[60] transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}>
+        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/50 backdrop-blur-sm transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
+        <nav aria-label="Site menu" className={`absolute inset-y-0 right-0 flex w-[88vw] max-w-sm flex-col overflow-y-auto bg-[linear-gradient(165deg,#06231f_0%,#0a3d34_45%,#0e6b57_100%)] text-paper shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
+          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-300/20 blur-3xl" />
+          <div className="relative px-7 pt-32 pb-4">
+            <img src="/images/logo.png" alt="Home of Glory Alone (HOGA)" className="h-16 w-auto max-w-full object-contain object-left brightness-0 invert" width={820} height={204} />
+            <p className="mt-3 font-mono text-[9px] tracking-[0.26em] uppercase text-gold">A home of hope, love &amp; a brighter future</p>
+          </div>
+          <div className="relative flex flex-col px-4">
+            {nav.map((l, i) => (
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}
+                style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
+                className={`group flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-all duration-500 hover:bg-white/10 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
+                activeProps={{ className: "group flex items-center gap-4 rounded-2xl px-4 py-3.5 bg-white/10 ring-1 ring-gold/50" }} activeOptions={{ exact: l.to === "/" }}>
+                <span className="font-mono text-[10px] tracking-widest text-gold">0{i + 1}</span>
+                <span className="flex-1 font-serif text-[26px] leading-none">{l.label}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition group-hover:bg-gold group-hover:text-ink"><ArrowUpRight className="h-4 w-4" /></span>
               </Link>
             ))}
-            <div className="py-6">
-              <a href="/support#donate" className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-5 py-4 text-white shadow-lg" aria-label={`Donate by M-PESA to ${DONATION.mpesaLocal}`}>
-                <span className="font-display text-3xl leading-none">M-PESA</span>
-                <span className="font-display text-2xl leading-none tracking-wide">{DONATION.mpesaLocal}</span>
-                <span className="w-full text-sm font-semibold text-white/90">Send Money · {DONATION.mobileName}</span>
-              </a>
-              <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-4">Follow Home of Glory</p>
-              <SocialLinks />
-            </div>
           </div>
-        </div>
-      )}
+          <div className={`relative px-7 pt-6 pb-10 transition-all delay-500 duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+            <a href="/support#donate" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-5 py-4 text-white shadow-lg" aria-label={`Donate by M-PESA to ${DONATION.mpesaLocal}`}>
+              <span className="flex items-center gap-2 font-display text-2xl leading-none"><Heart className="h-5 w-5 fill-current" />M-PESA</span>
+              <span className="font-display text-2xl leading-none tracking-wide">{DONATION.mpesaLocal}</span>
+              <span className="w-full text-sm font-semibold text-white/90">Send Money · {DONATION.mobileName}</span>
+            </a>
+            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-paper/60 mb-4">Follow Home of Glory</p>
+            <SocialLinks />
+            <p className="mt-6 text-xs leading-relaxed text-paper/60">{ORG.motto}</p>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }
