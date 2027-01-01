@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Building2, Check, Copy, Heart, Landmark, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
+import { Building2, Check, Copy, Heart, Landmark, ShieldCheck, Smartphone } from "lucide-react";
 import { DONATION, WHATSAPP } from "@/lib/hoga";
+import { BrandIcon } from "@/components/site/SocialLinks";
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -82,7 +83,7 @@ export default function Donation() {
             <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-gold">Step 3 · Confirm your gift</p>
             <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="flex gap-3 text-paper/85"><ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-gold" /><span>Your reference is <strong className="text-paper">{reference}</strong>. After paying, tap below — WhatsApp opens to <strong className="text-paper">{WHATSAPP.local}</strong> with your gift details ready to send, so we can thank you and account for every shilling. You can also email <a className="font-semibold text-paper underline" href="mailto:homeofgloryalone@gmail.com">homeofgloryalone@gmail.com</a>.</span></p>
-              <a href={`${WHATSAPP.href}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-4 font-bold text-white shadow-lg transition hover:scale-[1.02]"><MessageCircle className="h-5 w-5" /> Confirm on WhatsApp</a>
+              <a href={`${WHATSAPP.href}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#3be07c,#25d366_45%,#128c7e)] px-7 py-4 font-bold text-white shadow-[0_16px_34px_-12px_rgba(37,211,102,0.85)] ring-1 ring-white/30 ring-inset transition hover:scale-[1.02]"><BrandIcon label="WhatsApp" className="h-5 w-5" /> Confirm on WhatsApp</a>
             </div>
             <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-paper/60"><Heart className="h-4 w-4 text-gold" /> Registered CBO · Serial CBO 0025731 · Reg. DSD/42/241/02/210510 · <Building2 className="h-4 w-4" /> East Reru, West Seme, Kisumu County</p>
           </div>

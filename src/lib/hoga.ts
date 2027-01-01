@@ -45,9 +45,13 @@ export const DONATION = {
 
 export const WHATSAPP = { display: "+254 787 119 399", local: "0787 119 399", href: "https://wa.me/254787119399" };
 export const FACEBOOK_PAGE = "https://www.facebook.com/share/1EwrP4WeWT/";
+export const INSTAGRAM_PAGE = "https://www.instagram.com/georgedona87/";
+export const LINKEDIN_PAGE = "https://www.linkedin.com/in/george-owino-659022171/";
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@HomeofGloryAlone";
 export const SOCIALS = [
   { label: "Facebook", href: FACEBOOK_PAGE, handle: "Home Of Glory Alone CBO Centre" },
+  { label: "Instagram", href: INSTAGRAM_PAGE, handle: "@georgedona87" },
+  { label: "LinkedIn", href: LINKEDIN_PAGE, handle: "George Owino · Director" },
   { label: "YouTube", href: YOUTUBE_CHANNEL, handle: "@HomeofGloryAlone" },
   { label: "WhatsApp", href: WHATSAPP.href, handle: WHATSAPP.local },
 ];

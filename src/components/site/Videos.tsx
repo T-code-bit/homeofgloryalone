@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Play, Youtube, ArrowUpRight, Facebook } from "lucide-react";
-import { VIDEOS, YOUTUBE_CHANNEL, FACEBOOK_PAGE } from "@/lib/hoga";
+import { Play } from "lucide-react";
+import { VIDEOS } from "@/lib/hoga";
+import SocialLinks from "@/components/site/SocialLinks";
 
 export default function Videos() {
   const [active, setActive] = useState<string | null>(null);
@@ -10,7 +11,7 @@ export default function Videos() {
         <p className="eyebrow mb-4">Watch our story</p>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-display text-4xl md:text-5xl max-w-3xl text-balance">See the children, hear their voices.</h2>
-          <div className="flex flex-wrap gap-3"><a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#e85d2a] text-white px-6 py-3.5 text-sm font-semibold shadow-lg hover:bg-ink transition"><Youtube className="h-5 w-5" /> Our YouTube Channel <ArrowUpRight className="h-4 w-4" /></a><a href={FACEBOOK_PAGE} target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#1877f2] text-white px-6 py-3.5 text-sm font-semibold shadow-lg hover:bg-ink transition"><Facebook className="h-5 w-5" /> Follow on Facebook <ArrowUpRight className="h-4 w-4" /></a></div>
+          <div className="w-full max-w-xl"><SocialLinks layout="grid" only={["YouTube", "Facebook"]} /></div>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {VIDEOS.map((v) => (
