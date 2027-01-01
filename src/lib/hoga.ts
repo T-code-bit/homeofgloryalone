@@ -100,6 +100,7 @@ export const WHY_PARTNER = [
 export const SUPPORT_ITEMS = ["Food","Clothing","Books","School uniforms","Shoes","Bedding","Mosquito nets","Medical support","Educational assistance","Financial donations"];
 
 export const GALLERY = [
+  { img: "/images/welcome-kids.svg", title: "Karibu — welcome to our home", category: "The Children", description: "Apostle George Owino with the children waving in welcome at the home in East Reru — loved, protected and free to be children again.", alt: "Apostle George Owino kneeling and waving with the children of Home of Glory Orphanage" },
   { img: "/images/hero.jpg", title: "A family at Home of Glory", category: "The Home", description: "Apostle George Owino with the children and donated supplies — the heart of HOGA: rescuing, protecting and caring for orphaned and vulnerable children in East Reru.", alt: "Apostle George Owino standing with children and donated supplies at Home of Glory" },
   { img: "/images/children.jpg", title: "Smiles that say it all", category: "The Children", description: "Children waving at the home — loved, protected and free to be children again, which is exactly what our daily care is for.", alt: "Children at Home of Glory waving and smiling" },
   { img: "/images/meals.svg", title: "Shared meals, shared love", category: "Food & Shelter", description: "Children gathered for a meal together. Nutritious food, clothing and a safe, loving home are the first promise we keep to every child.", alt: "Children at Home of Glory gathered for a meal with their plates" },

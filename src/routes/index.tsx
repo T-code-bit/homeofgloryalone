@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart } from "lucide-react";
+import { ArrowUpRight, Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart, MapPin } from "lucide-react";
 import Layout, { ORG } from "@/components/site/Layout";
 import { IMPACT, PROGRAMMES, VISION, MISSION, WHY_PARTNER, HISTORY } from "@/lib/hoga";
 import Team from "@/components/site/Team";
 import WorkDone from "@/components/site/WorkDone";
 import Donation from "@/components/site/Donation";
 import Videos from "@/components/site/Videos";
+import SocialLinks from "@/components/site/SocialLinks";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,23 +24,74 @@ const icons = [Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart];
 function Home() {
   return (
     <Layout>
-      <section className="relative min-h-[100svh] w-full flex items-end overflow-hidden bg-[#07332e]">
-        {/* Background photo shown clearly — no wash over the faces */}
-        <img src="/images/director.jpg" alt="Apostle George Owino smiling with the children and caregivers at Home of Glory Orphanage" className="absolute inset-0 h-full w-full object-cover object-[50%_28%] saturate-[1.08] contrast-[1.03]" width={800} height={600} fetchPriority="high" />
-        {/* Only a gentle shade at the very bottom so the welcome panel sits well */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true" />
-        <div className="relative container-page w-full pb-6 pt-[30svh] sm:pt-56 md:pb-12 md:pt-64 [@media(max-height:500px)]:pt-36 [@media(max-height:500px)]:pb-6">
-          <div className="max-w-3xl rounded-[2rem] border border-white/25 bg-[#07332e]/78 p-5 text-white shadow-2xl backdrop-blur-md sm:p-8 md:p-10">
-            <div className="flex items-center gap-3 text-gold mb-5"><span className="h-px w-10 bg-gold" />
-              <span className="font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase">Welcome to Home of Glory · East Reru, Kisumu County</span></div>
-            <h1 className="font-display text-[clamp(2.3rem,10vw,5.2rem)] [@media(max-height:500px)]:text-4xl leading-[0.95] text-balance">A home of hope,<br /><span className="text-gold">love &amp; a brighter future.</span></h1>
-            <p className="mt-4 max-w-xl text-[15px] md:text-base md:text-lg text-white/90 font-serif italic leading-relaxed">Rescuing, protecting and caring for orphaned and vulnerable children — and empowering vulnerable youths through education, mentorship and vocational training. You are welcome here.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/support" className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-[#e85d2a] text-white px-7 py-3.5 text-sm font-semibold shadow-xl hover:bg-gold hover:text-ink transition">Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" /></Link>
-              <Link to="/programmes" className="inline-flex min-h-[52px] items-center gap-3 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur px-7 py-3.5 text-sm font-semibold text-white hover:bg-white hover:text-ink transition">Our Programmes</Link>
+      {/* WELCOME HERO — bright and warm, George's WhatsApp kids photo front and centre, faces clear */}
+      <section className="relative overflow-hidden bg-[linear-gradient(160deg,#fff8ea_0%,#fff3d6_38%,#e6fff2_78%,#ffe9dd_100%)]">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gold/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 h-96 w-96 rounded-full bg-cobalt/20 blur-3xl" />
+        <div className="container-page relative grid items-center gap-7 pb-10 pt-32 md:gap-10 md:pb-16 md:pt-48 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-8">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 font-mono text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-royal shadow-sm ring-1 ring-hairline">
+              <MapPin className="h-3.5 w-3.5 text-[#e85d2a]" /> Karibu · Welcome to Home of Glory
+            </p>
+            <h1 className="mt-4 font-display text-[clamp(2.35rem,8vw,4.7rem)] md:mt-5 leading-[0.95] text-balance text-ink">
+              Welcome home,<br />
+              <span className="font-serif italic font-medium text-royal">where every child</span><br />
+              is loved.
+            </h1>
+            <p className="mt-4 max-w-xl text-[15px] md:mt-5 md:text-lg leading-relaxed text-ink/75">
+              A home of hope, love and a brighter future in East Reru, Kisumu County. We rescue,
+              protect and care for orphaned and vulnerable children — and empower vulnerable youths
+              through education, mentorship and vocational training. Come in, you are welcome here.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
+              <Link to="/support" className="group inline-flex min-h-[54px] items-center gap-3 rounded-full bg-[#e85d2a] px-7 py-3.5 text-sm font-bold text-white shadow-[0_18px_36px_-14px_rgba(232,93,42,0.85)] hover:bg-royal transition">
+                Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
+              </Link>
+              <Link to="/gallery" className="inline-flex min-h-[54px] items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-ink shadow-lg ring-1 ring-hairline hover:bg-ink hover:text-paper transition">
+                Meet the Children
+              </Link>
             </div>
-            <div className="mt-7 grid grid-cols-4 gap-3 md:gap-5 border-t border-white/20 pt-6">
-              {IMPACT.map((s) => (<div key={s.label}><div className="font-display text-2xl md:text-4xl text-gold">{s.value}</div><div className="mt-1 text-[10px] leading-tight md:text-sm font-medium text-white/80">{s.label}</div></div>))}
+          </div>
+
+          {/* WhatsApp kids photo from George — waving welcome, faces fully visible, nothing over them */}
+          <div className="relative mx-auto w-full max-w-[540px] lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <div aria-hidden="true" className="absolute -inset-3 rotate-2 rounded-t-[10rem] rounded-b-[2.5rem] bg-[linear-gradient(160deg,#e85d2a,#f2a93b)] opacity-90" />
+            <div aria-hidden="true" className="absolute -inset-3 -rotate-1 rounded-t-[10rem] rounded-b-[2.5rem] bg-royal/90" />
+            <figure className="relative overflow-hidden rounded-t-[10rem] rounded-b-[2.5rem] shadow-2xl ring-4 ring-white">
+              <img
+                src="/images/welcome-kids.svg"
+                alt="Apostle George Owino kneeling and waving with the children of Home of Glory Orphanage, all smiling in welcome"
+                className="aspect-square w-full object-cover object-[50%_42%] saturate-[1.06]"
+                width={810}
+                height={810}
+                fetchPriority="high"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-6 pb-5 pt-14 text-white">
+                <span className="font-serif text-2xl italic">“Karibu — welcome to our home.”</span>
+              </figcaption>
+            </figure>
+            <div className="absolute -left-2 top-6 sm:-left-6 rounded-2xl bg-white/95 px-4 py-3 shadow-xl ring-1 ring-hairline backdrop-blur">
+              <div className="font-display text-xl leading-none text-royal">65 children</div>
+              <div className="mt-1 text-[11px] font-medium text-ink/65">currently in our care</div>
+            </div>
+            <div className="absolute -right-2 bottom-24 sm:-right-5 sm:bottom-20 rounded-2xl bg-ink/92 px-4 py-3 text-paper shadow-xl backdrop-blur">
+              <div className="font-display text-xl leading-none text-gold">Since {HISTORY.founded}</div>
+              <div className="mt-1 text-[11px] font-medium text-paper/75">Registered CBO · {HISTORY.registered}</div>
+            </div>
+          </div>
+
+          <div className="lg:col-start-1 lg:row-start-2">
+            <div className="grid grid-cols-4 gap-3 md:gap-5 border-t border-ink/10 pt-6">
+              {IMPACT.map((s) => (
+                <div key={s.label}>
+                  <div className="font-display text-2xl md:text-4xl text-royal">{s.value}</div>
+                  <div className="mt-1 text-[10px] leading-tight md:text-sm font-medium text-ink/65">{s.label}</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8">
+              <p className="mb-3 font-mono text-[10px] tracking-[0.28em] uppercase text-ink/55">Follow Home of Glory</p>
+              <SocialLinks />
             </div>
           </div>
         </div>

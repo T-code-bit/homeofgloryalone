@@ -44,7 +44,7 @@ function PreviewHome() {
       <section className="relative overflow-hidden bg-[linear-gradient(160deg,#fff8ea_0%,#fff3d6_38%,#e6fff2_78%,#ffe9dd_100%)]">
         <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gold/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 h-96 w-96 rounded-full bg-cobalt/20 blur-3xl" />
-        <div className="container-page relative grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-8">
+        <div className="container-page relative grid items-center gap-10 pb-10 pt-36 md:pb-16 md:pt-48 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-8">
           <div className="lg:col-start-1 lg:row-start-1">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 font-mono text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-royal shadow-sm ring-1 ring-hairline">
               <MapPin className="h-3.5 w-3.5 text-[#e85d2a]" /> Welcome · East Reru, Kisumu County
@@ -75,11 +75,11 @@ function PreviewHome() {
             <div aria-hidden="true" className="absolute -inset-3 -rotate-1 rounded-t-[11rem] rounded-b-[2.5rem] bg-royal/90" />
             <figure className="relative overflow-hidden rounded-t-[11rem] rounded-b-[2.5rem] shadow-2xl ring-4 ring-white">
               <img
-                src="/images/children.jpg"
-                alt="Children at Home of Glory Orphanage waving and smiling in welcome"
-                className="aspect-[3/4] w-full object-cover object-[50%_18%] saturate-[1.08]"
-                width={683}
-                height={900}
+                src="/images/welcome-kids.svg"
+                alt="Apostle George Owino kneeling and waving with the children of Home of Glory Orphanage, all smiling in welcome"
+                className="aspect-square w-full object-cover object-[50%_42%] saturate-[1.06]"
+                width={810}
+                height={810}
                 fetchPriority="high"
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-6 pb-5 pt-14 text-white">
