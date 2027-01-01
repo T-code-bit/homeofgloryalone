@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin } from "lucide-react";
-import { WHATSAPP } from "@/lib/hoga";
+import { DONATION, WHATSAPP } from "@/lib/hoga";
 import SocialLinks, { BrandIcon } from "@/components/site/SocialLinks";
 
 export const ORG = {
@@ -72,6 +72,11 @@ function Header() {
               </Link>
             ))}
             <div className="py-6">
+              <a href="/support#donate" className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-5 py-4 text-white shadow-lg" aria-label={`Donate by M-PESA to ${DONATION.mpesaLocal}`}>
+                <span className="font-display text-3xl leading-none">M-PESA</span>
+                <span className="font-display text-2xl leading-none tracking-wide">{DONATION.mpesaLocal}</span>
+                <span className="w-full text-sm font-semibold text-white/90">Send Money · {DONATION.mobileName}</span>
+              </a>
               <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-4">Follow Home of Glory</p>
               <SocialLinks />
             </div>
@@ -106,6 +111,7 @@ function Footer() {
           <ul className="space-y-3 text-paper/85">
             <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold shrink-0" /><span>{ORG.address}</span></li>
             <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-1 text-gold shrink-0" /><span><a href="tel:+254718464449">{ORG.phone}</a><br /><a href="tel:+254787119399">{ORG.phone2}</a></span></li>
+            <li><a href="/support#donate" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-4 py-3 text-white shadow-lg"><span className="font-display text-2xl leading-none">M-PESA</span><span className="font-display text-xl leading-none tracking-wide">{DONATION.mpesaLocal}</span><span className="w-full text-xs font-semibold text-white/90">Donate · Send Money · {DONATION.mobileName}</span></a></li>
             <li className="flex items-start gap-3"><BrandIcon label="WhatsApp" className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">WhatsApp {ORG.whatsapp}</a></li>
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={`mailto:${ORG.email}`} className="break-all">{ORG.email}</a></li>
           </ul>

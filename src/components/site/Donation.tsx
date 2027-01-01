@@ -23,7 +23,7 @@ export default function Donation() {
   const [method, setMethod] = useState<"mobile" | "bank">("mobile");
   const finalAmount = custom ? Number(custom.replace(/[^0-9]/g, "")) || 0 : amount;
   const reference = useMemo(() => `HOGA-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`, []);
-  const waText = encodeURIComponent(`Hello Home of Glory, I have donated on your website.\n\nName: ${name || "(please add your name)"}\nAmount: KES ${finalAmount ? finalAmount.toLocaleString() : "—"}\nPurpose: ${purpose}\nMethod: ${method === "mobile" ? "Mobile Money" : "Bank Transfer"}\nReference: ${reference}\n\nPlease confirm receipt. Thank you.`);
+  const waText = encodeURIComponent(`Hello Home of Glory, I have donated on your website.\n\nName: ${name || "(please add your name)"}\nAmount: KES ${finalAmount ? finalAmount.toLocaleString() : "—"}\nPurpose: ${purpose}\nMethod: ${method === "mobile" ? "M-PESA" : "Bank Transfer"}\nReference: ${reference}\n\nPlease confirm receipt. Thank you.`);
   const inputCls = "min-h-[52px] w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-paper placeholder:text-paper/45 outline-none focus:border-gold";
 
   return (
@@ -33,7 +33,7 @@ export default function Donation() {
           <img src="/images/director.jpg" alt="Apostle George Owino, Director of Home of Glory, with the children and donated supplies" className="absolute inset-0 h-full w-full object-cover object-[52%_15%]" loading="lazy" decoding="async" width={800} height={600} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
           <div className="absolute bottom-0 p-7 md:p-9">
-            <p className="eyebrow !text-gold mb-3">Donate here · Give with confidence</p>
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#00a651] px-4 py-2 font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-white shadow-lg">Donate by M-PESA · {DONATION.mpesaLocal}</p>
             <h2 className="font-display text-4xl md:text-5xl text-balance">Your gift becomes food, school &amp; shelter.</h2>
             <p className="mt-3 text-paper/80">Apostle George Owino, Director &amp; Founder, with the children of HOGA. Everything happens on this page — choose your gift, pay using the official details, then confirm with us on WhatsApp.</p>
           </div>
@@ -53,16 +53,23 @@ export default function Donation() {
 
           <p className="mt-9 font-mono text-[10px] tracking-[0.28em] uppercase text-gold">Step 2 · Pay {finalAmount ? `KES ${finalAmount.toLocaleString()}` : ""} using official details</p>
           <div className="mt-4 grid gap-5 md:grid-cols-2">
-            <article className={`rounded-3xl border p-6 transition ${method === "mobile" ? "border-gold bg-gold/10" : "border-white/10 bg-white/[0.07]"}`}>
-              <button type="button" onClick={() => setMethod("mobile")} aria-pressed={method === "mobile"} className="flex w-full items-center justify-between text-left">
-                <span className="flex items-center gap-3"><Smartphone className="h-7 w-7 text-gold" /><span className="font-serif text-3xl">Mobile Money</span></span>{method === "mobile" && <Check className="h-6 w-6 text-gold" />}
-              </button>
-              <p className="mt-2 text-paper/70">M-Pesa / Airtel Money / WorldRemit</p>
-              <dl className="mt-5 space-y-3 text-sm">
-                <div><dt className="text-paper/55">Name</dt><dd className="font-semibold">{DONATION.mobileName}</dd></div>
-                <div><dt className="text-paper/55">Phone</dt><dd className="font-display text-2xl text-gold">{DONATION.mobile}</dd></div>
-              </dl>
-              <div className="mt-5"><CopyButton value="+254718464449" label="mobile money number" /></div>
+            <article className={`overflow-hidden rounded-3xl border-2 transition ${method === "mobile" ? "border-[#00c853] bg-[#00a651]/15 shadow-[0_20px_50px_-20px_rgba(0,200,83,0.8)]" : "border-white/10 bg-white/[0.07]"}`}>
+              <div className="bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-6 py-5 text-white">
+                <button type="button" onClick={() => setMethod("mobile")} aria-pressed={method === "mobile"} className="flex w-full items-center justify-between text-left" aria-label="Donate by M-PESA">
+                  <span className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#00a651] shadow"><Smartphone className="h-7 w-7" /></span><span><span className="block font-display text-4xl leading-none tracking-tight">M-PESA</span><span className="mt-1 block text-sm font-semibold text-white/90">Send Money · Donate in seconds</span></span></span>{method === "mobile" && <Check className="h-7 w-7" />}
+                </button>
+              </div>
+              <div className="p-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5eead4]">M-PESA number</p>
+                <p className="mt-1 font-display text-[clamp(2.2rem,8vw,3.4rem)] leading-none tracking-wide text-white">{DONATION.mpesaLocal}</p>
+                <p className="mt-2 text-paper/80">Name: <strong className="text-paper">{DONATION.mobileName}</strong><br />International: {DONATION.mobile} · also Airtel Money / WorldRemit</p>
+                <ol className="mt-5 space-y-2 rounded-2xl bg-black/25 p-4 text-sm text-paper/85">
+                  <li><strong className="text-white">1.</strong> Open M-PESA → <strong className="text-white">Send Money</strong></li>
+                  <li><strong className="text-white">2.</strong> Enter <strong className="text-white">{DONATION.mpesaLocal}</strong> and your amount{finalAmount ? <> — <strong className="text-white">KES {finalAmount.toLocaleString()}</strong></> : null}</li>
+                  <li><strong className="text-white">3.</strong> Confirm the name <strong className="text-white">{DONATION.mobileName}</strong>, then enter your PIN</li>
+                </ol>
+                <div className="mt-5 flex flex-wrap gap-3"><CopyButton value={DONATION.mpesaRaw} label="M-PESA number" /><a href={`tel:${DONATION.mpesaRaw}`} className="inline-flex min-h-11 items-center rounded-full bg-[#00a651] px-5 py-2 text-sm font-bold text-white shadow hover:bg-[#00c853]">Call to confirm</a></div>
+              </div>
             </article>
             <article className={`rounded-3xl border p-6 transition ${method === "bank" ? "border-gold bg-gold/10" : "border-white/10 bg-white/[0.07]"}`}>
               <button type="button" onClick={() => setMethod("bank")} aria-pressed={method === "bank"} className="flex w-full items-center justify-between text-left">

@@ -35,6 +35,8 @@ export const TEAM = [
 export const DONATION = {
   mobileName: "George Otieno Owino",
   mobile: "+254 718 464 449",
+  mpesaLocal: "0718 464 449",
+  mpesaRaw: "0718464449",
   bankName: "HOME OF GLORY ALONE CBO",
   bank: "Co-operative Bank of Kenya",
   account: "01134871032700",
