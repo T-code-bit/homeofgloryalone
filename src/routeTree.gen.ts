@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammesRouteImport } from './routes/programmes'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as ImagesOgPreviewDotjpgRouteImport } from './routes/images/og-preview[.]jpg'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImagesOgPreviewDotjpgRoute = ImagesOgPreviewDotjpgRouteImport.update({
   id: '/images/og-preview.jpg',
   path: '/images/og-preview.jpg',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/support': typeof SupportRoute
+  '/team': typeof TeamRoute
   '/images/og-preview.jpg': typeof ImagesOgPreviewDotjpgRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/support': typeof SupportRoute
+  '/team': typeof TeamRoute
   '/images/og-preview.jpg': typeof ImagesOgPreviewDotjpgRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/support': typeof SupportRoute
+  '/team': typeof TeamRoute
   '/images/og-preview.jpg': typeof ImagesOgPreviewDotjpgRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programmes'
     | '/support'
+    | '/team'
     | '/images/og-preview.jpg'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programmes'
     | '/support'
+    | '/team'
     | '/images/og-preview.jpg'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programmes'
     | '/support'
+    | '/team'
     | '/images/og-preview.jpg'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProgrammesRoute: typeof ProgrammesRoute
   SupportRoute: typeof SupportRoute
+  TeamRoute: typeof TeamRoute
   ImagesOgPreviewDotjpgRoute: typeof ImagesOgPreviewDotjpgRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/images/og-preview.jpg': {
       id: '/images/og-preview.jpg'
       path: '/images/og-preview.jpg'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProgrammesRoute: ProgrammesRoute,
   SupportRoute: SupportRoute,
+  TeamRoute: TeamRoute,
   ImagesOgPreviewDotjpgRoute: ImagesOgPreviewDotjpgRoute,
 }
 export const routeTree = rootRouteImport

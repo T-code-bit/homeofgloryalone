@@ -19,15 +19,15 @@ export const MISSION = "To restore hope, protect vulnerable children, and empowe
 
 
 export const TEAM = [
-  { name: "Apostle George Owino", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO" },
-  { name: "Bishop Kevin Ogange", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO" },
-  { name: "Esther Odundo", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO" },
-  { name: "Caroline Otieno", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO" },
-  { name: "Rose Adhiambo", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA" },
-  { name: "Milka Otieno", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO" },
-  { name: "Mom Deni", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD" },
-  { name: "Dad David", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD" },
-  { name: "Pauline Akwacha", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA" },
+  { name: "Apostle George Owino", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO", statement: "Together, we can change lives and build a generation filled with hope. Every child who comes to this home deserves love, protection, education and a brighter future — that is the vision we live by every day." },
+  { name: "Bishop Kevin Ogange", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO", statement: "We cover these children in prayer and guide them in faith, so that hope takes root in their hearts and they grow knowing they are loved by God and by this family." },
+  { name: "Esther Odundo", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO", statement: "As matron, I watch over the children's daily care and welfare. A child who feels safe, fed and loved can heal, learn and dream again." },
+  { name: "Caroline Otieno", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO", statement: "Peace and good order make a home. I coordinate our administration so that staff, caregivers and children can focus on what matters — care, learning and growth." },
+  { name: "Rose Adhiambo", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA", statement: "I manage the day-to-day running of the home and our programmes, making sure every meal, lesson and activity happens with excellence and accountability." },
+  { name: "Milka Otieno", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO", statement: "Clear records and honest communication build trust. I keep our documentation in order so partners and well-wishers can see exactly how their support is used." },
+  { name: "Mom Deni", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD", statement: "These children are family. I stand with this home through giving and encouragement, because every child deserves to know someone across the world believes in them." },
+  { name: "Dad David", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD", statement: "I support the vision and governance of this home so that orphaned and vulnerable children receive lasting care, protection and opportunity." },
+  { name: "Pauline Akwacha", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA", statement: "Trust is the foundation of this work. As trustee, I help guard accountability so every gift truly reaches the children it was given for." },
 ];
 
 export const DONATION = {

@@ -18,6 +18,7 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/programmes", label: "Programmes" },
+  { to: "/team", label: "Our Team" },
   { to: "/support", label: "Support" },
   { to: "/contact", label: "Contact" },
 ] as const;

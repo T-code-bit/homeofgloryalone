@@ -1,4 +1,5 @@
-import { ShieldCheck, Star } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Star } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { TEAM } from "@/lib/hoga";
 
 export default function Team({ compact = false }: { compact?: boolean }) {
@@ -37,6 +38,7 @@ export default function Team({ compact = false }: { compact?: boolean }) {
             <p className="mt-3 leading-relaxed text-ink/75">The wider family caring for children and youths across West Seme.</p>
           </article>
         </div>
+        <div className="mt-12 text-center"><Link to="/team" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-ink shadow-lg transition hover:bg-paper">Meet the Full Team <ArrowUpRight className="h-4 w-4" /></Link></div>
       </div>
     </section>
   );
