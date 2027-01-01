@@ -14,9 +14,10 @@ function CopyButton({ value, label, text }: { value: string; label: string; text
 
 const AMOUNTS = [500, 1000, 2500, 5000, 10000];
 const PURPOSES = ["Where most needed", "Food & shelter", "Education", "Healthcare", "Sponsor a child", "Youth empowerment"];
-type Method = "mpesa" | "bank" | "worldremit" | "paypal";
+type Method = "mpesa" | "mpesa-number" | "bank" | "worldremit" | "paypal";
 const METHOD_LABEL: Record<Method, string> = {
   mpesa: `Lipa na M-PESA Paybill ${DONATION.paybill}`,
+  "mpesa-number": `M-PESA Send Money ${DONATION.mobile}`,
   bank: "Wire Transfer / Bank",
   worldremit: "WorldRemit",
   paypal: "PayPal",
@@ -72,9 +73,9 @@ export default function Donation() {
               </div>
               <div className="p-6">
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5eead4]">Paybill Number</p>
-                <p className="mt-2 flex flex-wrap gap-1.5" aria-label={`Paybill number ${DONATION.paybillDisplay}`}>
+                <p className="mt-2 flex flex-nowrap gap-1.5" aria-label={`Paybill number ${DONATION.paybillDisplay}`}>
                   {DONATION.paybill.split("").map((d, i) => (
-                    <span key={i} className={`grid h-11 w-8 place-items-center rounded-lg bg-white font-display text-2xl text-[#0b3d91] shadow sm:h-12 sm:w-9 sm:text-3xl ${i === 2 ? "mr-2 sm:mr-2.5" : ""}`}>{d}</span>
+                    <span key={i} className={`grid h-10 w-7 shrink-0 place-items-center rounded-lg bg-white font-display text-xl text-[#0b3d91] shadow min-[420px]:h-11 min-[420px]:w-8 min-[420px]:text-2xl ${i === 2 ? "mr-2 sm:mr-2.5" : ""}`}>{d}</span>
                   ))}
                 </p>
                 <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#5eead4]">Account Name</p>
@@ -88,6 +89,27 @@ export default function Donation() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <CopyButton value={DONATION.paybill} label="Paybill number" text="Copy Paybill" />
                   <CopyButton value={DONATION.accountName} label="account name" text="Copy Account Name" />
+                </div>
+              </div>
+            </article>
+
+            {/* M-PESA Send Money — another M-PESA option, to George's number */}
+            <article className={`overflow-hidden rounded-3xl border-2 transition ${method === "mpesa-number" ? "border-[#00c853] bg-[#00a651]/15 shadow-[0_20px_50px_-20px_rgba(0,200,83,0.8)]" : "border-white/10 bg-white/[0.07]"}`}>
+              <div className="p-6">
+                <button type="button" onClick={() => setMethod("mpesa-number")} aria-pressed={method === "mpesa-number"} className="flex w-full items-center justify-between text-left" aria-label="Donate by M-PESA Send Money to George Otieno Owino">
+                  <span className="flex items-center gap-3"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#00a651] text-white shadow"><Smartphone className="h-7 w-7" /></span><span><span className="block font-display text-3xl leading-none tracking-tight">M-PESA Number</span><span className="mt-1 block text-sm font-semibold text-paper/70">Send Money · another M-PESA option</span></span></span>{method === "mpesa-number" && <Check className="h-7 w-7 shrink-0 text-[#00c853]" />}
+                </button>
+                <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#5eead4]">Send Money To</p>
+                <p className="mt-2 whitespace-nowrap font-display text-[2rem] tracking-wide text-white min-[420px]:text-4xl">0718 464 449</p>
+                <p className="mt-2 text-sm text-paper/80">Name: <strong className="font-bold text-white">{DONATION.mobileName}</strong> · International: {DONATION.mobile}</p>
+                <ol className="mt-5 space-y-2 rounded-2xl bg-black/25 p-4 text-sm text-paper/85">
+                  <li><strong className="text-white">1.</strong> Open M-PESA → <strong className="text-white">Send Money</strong></li>
+                  <li><strong className="text-white">2.</strong> Phone Number: <strong className="text-white">0718 464 449</strong></li>
+                  <li><strong className="text-white">3.</strong> Enter your amount{finalAmount ? <> — <strong className="text-white">KES {finalAmount.toLocaleString()}</strong></> : null}, confirm <strong className="text-white">{DONATION.mobileName}</strong>, then your PIN</li>
+                </ol>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <CopyButton value="0718464449" label="M-PESA Send Money number" text="Copy Number" />
+                  <a href="tel:+254718464449" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-paper transition hover:border-gold hover:text-gold"><Phone className="h-4 w-4" /> Call to confirm</a>
                 </div>
               </div>
             </article>
@@ -137,7 +159,7 @@ export default function Donation() {
             </article>
 
             {/* PayPal */}
-            <article className={cardCls("paypal")}>
+            <article className={`${cardCls("paypal")} md:col-span-2`}>
               <div className="p-6">
                 <button type="button" onClick={() => setMethod("paypal")} aria-pressed={method === "paypal"} className="flex w-full items-center justify-between text-left">
                   <span className="flex items-center gap-3"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white font-display text-2xl italic text-[#003087] shadow">P</span><span><span className="block font-serif text-3xl leading-none">PayPal</span><span className="mt-1 block text-sm text-paper/70">Donate by PayPal or card</span></span></span>{method === "paypal" && <Check className="h-6 w-6 shrink-0 text-gold" />}
