@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://homeofgloryalone.vercel.app/sitemap.xml
+Sitemap: https://hoga.tribaltechnexus.co.ke/sitemap.xml

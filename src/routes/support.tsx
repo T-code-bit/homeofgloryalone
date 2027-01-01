@@ -3,11 +3,12 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Heart, HandHeart, Users } from "lucide-react";
 import Layout, { ORG } from "@/components/site/Layout";
 import { submitEnquiry } from "@/lib/enquiry";
+import Donation from "@/components/site/Donation";
 export const Route = createFileRoute("/support")({
   head: () => ({ meta: [
     { title: "Support a Child — Home of Glory Orphanage (HOGA)" },
     { name: "description", content: "Support a child at Home of Glory Orphanage (HOGA) in Kisumu County: sponsor, volunteer, partner or enquire. We reply on WhatsApp and email." },
-  ], links: [{ rel: "canonical", href: "https://homeofgloryalone.vercel.app/support" }] }),
+  ], links: [{ rel: "canonical", href: "https://hoga.tribaltechnexus.co.ke/support" }] }),
   component: Support,
 });
 const ways=[
@@ -35,10 +36,11 @@ function Support(){
     <section className="container-page py-16 md:py-24">
       <p className="eyebrow mb-4">Support HOGA</p>
       <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">Support a child. <span className="text-royal">Restore hope.</span></h1>
-      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support keeps 150 children fed, sheltered, educated and protected, and empowers 100 youths toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. No payment is taken on this website.</p>
+      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support keeps 150 children fed, sheltered, educated and protected, and empowers 100 youths toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. You can give securely using the official payment details below, or send an enquiry first.</p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="h-52 w-full object-cover" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
+        {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="aspect-[4/3] w-full object-cover object-center" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
       </div>
+      <div className="mt-14"><Donation /></div>
       <div className="mt-14 grid gap-12 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <h2 className="font-display text-3xl md:text-4xl">Send an enquiry</h2>

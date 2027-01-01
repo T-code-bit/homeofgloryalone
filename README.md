@@ -1,6 +1,6 @@
 # Home of Glory Orphanage (HOGA)
 
-**Live (working link): https://homeofgloryalone.vercel.app**
+**Live (working link): https://hoga.tribaltechnexus.co.ke**
 (homeofglory.vercel.app permanently redirects here — one canonical link.)
 
 Premium full-stack PBO website for Home of Glory Alone Community Based

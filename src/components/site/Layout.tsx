@@ -34,13 +34,13 @@ function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => { setOpen(false); }, [location.pathname]);
-  const solid = scrolled || !isHome || open;
+  const solid = true;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink" : "bg-gradient-to-b from-black/60 via-black/30 to-transparent text-paper"}`}>
-      <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 h-20 md:h-24">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 h-24 md:h-28">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
-          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-11 md:h-14 w-auto shrink-0 object-contain transition-[filter] duration-500 ${solid ? "" : "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"}`} width={820} height={204} />
-          <span className="min-w-0 leading-tight hidden lg:block">
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-16 sm:h-[4.5rem] md:h-20 max-w-[62vw] w-auto shrink-0 object-contain transition-[filter] duration-500 ${solid ? "" : "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"}`} width={820} height={204} />
+          <span className="min-w-0 leading-tight hidden xl:block">
             <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase ${solid ? "text-muted-foreground" : "text-paper/70"}`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
           </span>
@@ -78,7 +78,7 @@ function Footer() {
     <footer className="bg-ink text-paper">
       <div className="container-page py-20 md:py-28 grid gap-14 md:grid-cols-12">
         <div className="md:col-span-5 flex flex-col gap-6">
-          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA)" className="h-14 md:h-16 w-auto max-w-full object-contain object-left brightness-0 invert" width={820} height={204} loading="lazy" />
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA)" className="h-20 md:h-24 w-auto max-w-full object-contain object-left brightness-0 invert" width={820} height={204} loading="lazy" />
           <p className="text-paper/70 leading-relaxed max-w-md">
             A home of hope, love and a brighter future — rescuing, protecting and caring for orphaned and
             vulnerable children, and empowering vulnerable youths in Kisumu County, Kenya.
@@ -143,5 +143,5 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { location } = useRouterState();
   const isHome = location.pathname === "/";
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
-  return (<><Header /><main className={isHome ? "" : "pt-24 md:pt-28"}>{children}</main><Footer /><WhatsAppFab /></>);
+  return (<><Header /><main className={isHome ? "" : "pt-28 md:pt-32"}>{children}</main><Footer /><WhatsAppFab /></>);
 }

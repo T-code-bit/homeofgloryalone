@@ -5,7 +5,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [
     { title: "Contact — Home of Glory Orphanage (HOGA)" },
     { name: "description", content: "Contact Home of Glory Orphanage (HOGA), East Reru, West Seme, Kisumu County: +254 718 464 449, homeofgloryalone@gmail.com." },
-  ], links: [{ rel: "canonical", href: "https://homeofgloryalone.vercel.app/contact" }] }),
+  ], links: [{ rel: "canonical", href: "https://hoga.tribaltechnexus.co.ke/contact" }] }),
   component: Contact,
 });
 function Contact(){

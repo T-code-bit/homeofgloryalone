@@ -16,3 +16,26 @@ export const PROGRAMMES = [
 
 export const VISION = "A society where every child is loved, protected, educated, and empowered to achieve their full potential.";
 export const MISSION = "To restore hope, protect vulnerable children, and empower young people to build independent and brighter futures.";
+
+
+export const TEAM = [
+  { name: "Apostle George Owino", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO" },
+  { name: "Bishop Kevin Ogange", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO" },
+  { name: "Esther Odundo", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO" },
+  { name: "Caroline Otieno", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO" },
+  { name: "Rose Adhiambo", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA" },
+  { name: "Milka Otieno", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO" },
+  { name: "Pauline Akwacha", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA" },
+];
+
+export const DONATION = {
+  link: "https://www.homeofgloryalon.org/donation/",
+  mobileName: "George Otieno Owino",
+  mobile: "+254 718 464 449",
+  bankName: "HOME OF GLORY ALONE CBO",
+  bank: "Co-operative Bank of Kenya",
+  account: "01134871032700",
+  swift: "KCOOKENA",
+  bankCode: "11000",
+  district: "Kisumu, Kenya",
+};

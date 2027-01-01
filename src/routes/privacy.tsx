@@ -4,7 +4,7 @@ export const Route = createFileRoute("/privacy")({
   head: () => ({ meta: [
     { title: "Privacy Policy — Home of Glory Orphanage (HOGA)" },
     { name: "description", content: "Privacy policy for the Home of Glory Orphanage (HOGA) website, aligned with the Kenya Data Protection Act, 2019." },
-  ], links: [{ rel: "canonical", href: "https://homeofgloryalone.vercel.app/privacy" }] }),
+  ], links: [{ rel: "canonical", href: "https://hoga.tribaltechnexus.co.ke/privacy" }] }),
   component: Privacy,
 });
 function Privacy(){
