@@ -16,7 +16,7 @@ export const PROGRAMMES = [
 
 export const OUR_WORK = [
   {
-    id: "economic-empowerment", title: "Economic Empowerment", img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory, a practical livelihood skill",
+    id: "economic-empowerment", title: "Economic Empowerment", img: "/images/wa-salon.svg", alt: "Poultry keeping at Home of Glory, a practical livelihood skill",
     text: "Practical livelihood skills \u2014 including poultry keeping and farming at the home \u2014 help vulnerable youths and families in West Seme build income, confidence and independence.",
     prose: [
       "Poverty is one of the roots of vulnerability in East Reru and the wider West Seme community. When a family cannot earn, children miss school, meals become uncertain and young people lose hope. Our Economic Empowerment work answers that root: we teach practical, hands-on livelihood skills that a young person or caregiver can start small, grow steadily and one day call their own.",
@@ -24,12 +24,12 @@ export const OUR_WORK = [
       "With 100 vulnerable youths empowered so far, our dream is bigger than the home's gate: young people and families across West Seme standing on their own feet, providing for their children with dignity. When you partner with this area, you are not only feeding a child today \u2014 you are helping a family earn tomorrow.",
     ],
     images: [
-      { img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory", caption: "Poultry keeping at the home \u2014 a practical livelihood skill for vulnerable youths." },
-      { img: "/images/wa-cassava.svg", alt: "Freshly harvested cassava at Home of Glory", caption: "Farming at HOGA — cassava harvests feed the home and teach livelihood skills." },
+      { img: "/images/wa-salon.svg", alt: "Women in pink aprons training in a hairdressing salon", caption: "Hairdressing training \u2014 women learning a trade that earns." },
+      { img: "/images/wa-repair.svg", alt: "A youth repairing a desktop computer", caption: "Computer repair skills \u2014 practical training toward work and independence." },
     ],
   },
   {
-    id: "food-and-health-programs", title: "Food And Health Programs", img: "/images/meals.svg", alt: "Children at Home of Glory gathered for a meal with their plates",
+    id: "food-and-health-programs", title: "Food And Health Programs", img: "/images/wa-eating.svg", alt: "Children at Home of Glory gathered for a meal with their plates",
     text: "Nutritious meals, clothing, shelter, hygiene and healthcare are the daily foundation for the 65 children in our care, with medical support when a child needs it.",
     prose: [
       "A hungry child cannot learn, heal or dream. That is why food and health stand at the foundation of everything we do at Home of Glory. Every day, the 65 children currently in our care receive nutritious meals, clothing, a safe place to sleep, hygiene care and healthcare \u2014 the basic necessities that many of them had never known consistently before coming home.",
@@ -37,12 +37,12 @@ export const OUR_WORK = [
       "Your support keeps this foundation strong: food in the store, medicine when a child is sick, bedding, mosquito nets, shoes and clothing. It is simple, daily, faithful work \u2014 and it is the ground on which education, healing and hope are built.",
     ],
     images: [
-      { img: "/images/meals.svg", alt: "Children gathered for a meal with their plates", caption: "Shared meals, shared love \u2014 children gathered together at the home." },
-      { img: "/images/lunch.svg", alt: "A child holding a plate of lunch", caption: "A full lunch plate \u2014 daily feeding, meal after meal, day after day." },
+      { img: "/images/wa-eating.svg", alt: "Children eating together outdoors with their plates", caption: "Mealtime outdoors \u2014 every child fed, together as family." },
+      { img: "/images/wa-handshake.svg", alt: "A handshake over food sacks with a thank-you sign", caption: "Food support received with gratitude \u2014 partners keeping the store full." },
     ],
   },
   {
-    id: "gender-based-violence", title: "Gender Based Violence", img: "/images/home.svg", alt: "Children and caregivers outside the Home of Glory building",
+    id: "gender-based-violence", title: "Gender Based Violence", img: "/images/wa-caregiver.svg", alt: "Children and caregivers outside the Home of Glory building",
     text: "A safe, loving home, child protection and safeguarding stand at the centre of HOGA. We protect children from abuse, neglect and exploitation, and walk with the vulnerable toward safety and dignity.",
     prose: [
       "Every child and every woman deserves to live free from violence, abuse and fear. In the communities we serve, gender-based violence, neglect and exploitation have left many children orphaned, wounded and without a safe place to call home. Home of Glory exists to be that safe place \u2014 a home where protection is not a slogan, but a daily practice.",
@@ -50,12 +50,12 @@ export const OUR_WORK = [
       "We also speak to the wider community: dignity for women and girls, respect in the home, and responsibility for every adult. When you stand with this work, you help keep a door open for the next child or mother who needs safety \u2014 and you help build a community where violence has no home.",
     ],
     images: [
+      { img: "/images/wa-caregiver.svg", alt: "A woman caregiver with a young girl and supplies", caption: "A caregiver with a young girl \u2014 protection, safety and dignity." },
       { img: "/images/home.svg", alt: "Children and caregivers outside the Home of Glory building", caption: "A safe home in East Reru \u2014 children and caregivers outside HOGA." },
-      { img: "/images/director.jpg", alt: "Apostle George Owino with the children", caption: "Led with faith and protection \u2014 Director Apostle George Owino with the children." },
     ],
   },
   {
-    id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", img: "/images/fruit.svg", alt: "Young children at Home of Glory enjoying fresh watermelon",
+    id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", img: "/images/wa-talk.svg", alt: "Young children at Home of Glory enjoying fresh watermelon",
     text: "We serve people affected by HIV/AIDS alongside orphaned and vulnerable children, encouraging healthy living, good nutrition, care and hope without stigma.",
     prose: [
       "HIV/AIDS has touched many families in Kisumu County, leaving children orphaned and households struggling under sickness, stigma and poverty. At Home of Glory, we serve people affected by HIV/AIDS alongside orphaned and vulnerable children \u2014 because behind every statistic is a name, a family and a future worth fighting for.",
@@ -63,12 +63,12 @@ export const OUR_WORK = [
       "Hope is our message. With care, knowledge and community support, people affected by HIV/AIDS can live full, dignified lives, and their children can grow up educated and empowered. Partnering with this area helps us keep that hope practical \u2014 food, healthcare, encouragement and truth spoken with love.",
     ],
     images: [
+      { img: "/images/wa-talk.svg", alt: "Community health talk under a tent in West Seme", caption: "Community health talk \u2014 awareness, care and hope without stigma." },
       { img: "/images/fruit.svg", alt: "Young children enjoying fresh watermelon", caption: "Healthy and happy \u2014 good nutrition strengthens every child." },
-      { img: "/images/wa-gathering.svg", alt: "Community gathering in West Seme", caption: "Community gathering and awareness — health, hope and truth shared with love." },
     ],
   },
   {
-    id: "education-support", title: "Education Support", img: "/images/classroom.svg", alt: "Children learning at their desks in class at Home of Glory",
+    id: "education-support", title: "Education Support", img: "/images/wa-computers.svg", alt: "Children learning at their desks in class at Home of Glory",
     text: "We keep orphaned and vulnerable children in school and support their learning with books, uniforms, school fees, tutoring and mentoring toward independent futures.",
     prose: [
       "Education is the door out of poverty, and we are determined that no child at Home of Glory is locked out of it. Many of our children arrived having missed school, lacking uniforms and books, or carrying grief too heavy for a classroom. Our Education Support work walks them back through that door \u2014 and keeps them there.",
@@ -76,12 +76,12 @@ export const OUR_WORK = [
       "From the youngest learner to the youth preparing for vocational training, education at HOGA is wrapped in love: caregivers who ask about homework, mentors who celebrate every improvement, and a family that prays for every exam. Your partnership puts a child in uniform, a book in their hands and a future within reach.",
     ],
     images: [
-      { img: "/images/classroom.svg", alt: "Children at their desks in class", caption: "Learning in class \u2014 children at their desks at Home of Glory." },
-      { img: "/images/learning.svg", alt: "Children concentrating on their schoolwork", caption: "Quiet focus on schoolwork \u2014 education at the heart of a brighter future." },
+      { img: "/images/wa-computers.svg", alt: "Children learning in a computer classroom", caption: "Computer classroom \u2014 digital skills for a modern future." },
+      { img: "/images/wa-books.svg", alt: "Boys holding their exercise books", caption: "Exercise books in hand \u2014 learning supported every school day." },
     ],
   },
   {
-    id: "women-empowerment", title: "Women Empowerment", img: "/images/girl.svg", alt: "A young girl in a yellow dress at Home of Glory",
+    id: "women-empowerment", title: "Women Empowerment", img: "/images/wa-women.svg", alt: "A young girl in a yellow dress at Home of Glory",
     text: "Caregivers, mothers and young women are part of the HOGA family. Through mentorship, life skills and community programmes, women are encouraged toward confidence and self-reliance.",
     prose: [
       "When a woman is empowered, a whole family rises. At Home of Glory, caregivers, mothers and young women are not on the sidelines \u2014 they are the heartbeat of the home. The women who cook, care, counsel and pray over our children model strength and tenderness every single day, and the girls growing up here are learning that their futures are full of possibility.",
@@ -89,12 +89,12 @@ export const OUR_WORK = [
       "Empowering women also protects children: a mother with skills and income can feed, clothe and school her family with dignity. When you partner with Women Empowerment at HOGA, you invest in the caregivers of today and the leaders of tomorrow \u2014 and the whole community feels the difference.",
     ],
     images: [
-      { img: "/images/girl.svg", alt: "A young girl in her yellow dress", caption: "Every child has a name \u2014 a young girl growing in confidence at HOGA." },
-      { img: "/images/wa-women.svg", alt: "Women and caregivers of the Home of Glory community", caption: "Women of the HOGA community — caregivers and mothers standing strong together." },
+      { img: "/images/wa-women.svg", alt: "Women and caregivers of the Home of Glory community", caption: "Women of the HOGA community \u2014 caregivers and mothers standing strong together." },
+      { img: "/images/wa-parcels.svg", alt: "Women receiving food parcels", caption: "Women receiving support \u2014 dignity, care and community." },
     ],
   },
   {
-    id: "mental-health", title: "Mental Health", img: "/images/play.svg", alt: "Children playing and laughing together in the pool",
+    id: "mental-health", title: "Mental Health", img: "/images/wa-waving.svg", alt: "Children playing and laughing together in the pool",
     text: "Counselling, mentorship, spiritual care, play and a loving family environment help children heal, restore hope and grow in confidence.",
     prose: [
       "Many of our children carry invisible wounds: loss of parents, rejection, hunger, fear. Healing those wounds is as important as feeding the body. Our Mental Health work creates a loving family environment where a child is known, listened to and gently guided back to joy.",
@@ -102,12 +102,12 @@ export const OUR_WORK = [
       "Our staff and caregivers watch for the quiet child, the angry child, the child who has stopped dreaming \u2014 and they draw near with patience and prayer. With your support, HOGA remains a place where minds heal, hearts mend and children grow into young people of peace, purpose and strength.",
     ],
     images: [
+      { img: "/images/wa-waving.svg", alt: "Children smiling and waving with joy", caption: "Smiles and waves \u2014 joy restored in a loving family." },
       { img: "/images/play.svg", alt: "Children playing and laughing in the pool", caption: "Joy in the pool \u2014 play restores hope and childhood." },
-      { img: "/images/swimming.svg", alt: "Children swimming and playing", caption: "Laughter and friendship \u2014 emotional healing in a loving family." },
     ],
   },
   {
-    id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", img: "/images/education.svg", alt: "Children in uniform learning together with their exercise books",
+    id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", img: "/images/wa-listening.svg", alt: "Children in uniform learning together with their exercise books",
     text: "Age-appropriate guidance, discipleship and life-skills teaching help young people understand their health, make wise choices and grow with dignity and respect.",
     prose: [
       "Young people who understand their health make wiser choices for their futures. At Home of Glory, Sexual & Reproductive Health education is given with care, honesty and faith \u2014 age-appropriate guidance that protects children, respects their dignity and prepares them for adult life with wisdom.",
@@ -115,12 +115,12 @@ export const OUR_WORK = [
       "This guidance protects futures: girls stay in school, boys learn respect and responsibility, and every young person grows knowing their worth. Partnering with this area helps us raise a generation that is healthy, informed and anchored in values that will carry them \u2014 and their own families one day \u2014 well.",
     ],
     images: [
+      { img: "/images/wa-listening.svg", alt: "Children seated indoors listening to guidance", caption: "Seated together for guidance \u2014 trusted teaching for young people." },
       { img: "/images/education.svg", alt: "Children in uniform learning with exercise books", caption: "Uniformed and ready \u2014 guidance that keeps young people in school." },
-      { img: "/images/wa-guidance.svg", alt: "Children seated together listening to guidance at Home of Glory", caption: "Seated together for guidance — mentorship and discipleship for every young person." },
     ],
   },
   {
-    id: "dream-child-program", title: "DREAM Child Program", img: "/images/welcome-clear.svg", alt: "Children of Home of Glory waving and smiling in welcome",
+    id: "dream-child-program", title: "DREAM Child Program", img: "/images/wa-bigfamily.svg", alt: "Children of Home of Glory waving and smiling in welcome",
     text: "Our child-centred programme walks with each child through care, education, health, mentorship and faith \u2014 so every child can dream again and reach their full potential.",
     prose: [
       "Every child who comes to Home of Glory arrives with a story \u2014 and, buried under hardship, a dream. The DREAM Child Program is our child-centred promise to walk with each one of them personally: through daily care, education, health, mentorship and faith, until that dream stands up and walks on its own.",
@@ -128,8 +128,8 @@ export const OUR_WORK = [
       "With 150 children rescued and supported and 65 currently in our care, we have seen what happens when a child is loved consistently: grades rise, confidence returns, and a young person who once only survived begins to lead. Sponsor a child through DREAM, and you become part of that story \u2014 one name, one future, one dream at a time.",
     ],
     images: [
-      { img: "/images/welcome-clear.svg", alt: "Children waving and smiling in welcome", caption: "Karibu \u2014 welcome home. Every DREAM child is received into family." },
-      { img: "/images/wa-family.svg", alt: "The whole Home of Glory family gathered outside the home", caption: "The whole HOGA family gathered at home in East Reru — one family, many dreams." },
+      { img: "/images/wa-bigfamily.svg", alt: "The whole Home of Glory family gathered and waving", caption: "The whole HOGA family \u2014 one home, many dreams." },
+      { img: "/images/wa-lineup.svg", alt: "Youth lined up outside the HOGA building by the Vision wall", caption: "Lined up by the Vision wall \u2014 every child walking toward their dream." },
     ],
   },
 ];
@@ -139,17 +139,17 @@ export const MISSION = "To restore hope, protect vulnerable children, and empowe
 
 
 export const TEAM = [
-  { name: "Apostle George Owino", img: "/images/director.jpg", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO", statement: "Together, we can change lives and build a generation filled with hope. Every child who comes to this home deserves love, protection, education and a brighter future — that is the vision we live by every day." },
-  { name: "Bishop Kevin Ogange", img: "", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO", statement: "We cover these children in prayer and guide them in faith, so that hope takes root in their hearts and they grow knowing they are loved by God and by this family." },
-  { name: "Esther Odundo", img: "", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO", statement: "As matron, I watch over the children's daily care and welfare. A child who feels safe, fed and loved can heal, learn and dream again." },
-  { name: "Caroline Otieno", img: "", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO", statement: "Peace and good order make a home. I coordinate our administration so that staff, caregivers and children can focus on what matters — care, learning and growth." },
-  { name: "Rose Adhiambo", img: "", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA", statement: "I manage the day-to-day running of the home and our programmes, making sure every meal, lesson and activity happens with excellence and accountability." },
-  { name: "Milka Otieno", img: "", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO", statement: "Clear records and honest communication build trust. I keep our documentation in order so partners and well-wishers can see exactly how their support is used." },
-  { name: "Mom Deni", img: "", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD", statement: "These children are family. I stand with this home through giving and encouragement, because every child deserves to know someone across the world believes in them." },
-  { name: "Dad David", img: "", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD", statement: "I support the vision and governance of this home so that orphaned and vulnerable children receive lasting care, protection and opportunity." },
-  { name: "Dad Laszlo", img: "", role: "Executive Global Trustee", note: "Stands with the home through global support, encouragement and care for the children.", initials: "DL", statement: "Every child deserves a family that believes in them. I stand with this home so the children grow up loved, protected and full of hope for their future." },
-  { name: "Sister Angie", img: "", role: "Executive Global Trustee", note: "Supports the children with love, encouragement and global partnership.", initials: "SA", statement: "These children are precious. I support this home with love and encouragement, praying each child grows in faith, learning and confidence." },
-  { name: "Pauline Akwacha", img: "", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA", statement: "Trust is the foundation of this work. As trustee, I help guard accountability so every gift truly reaches the children it was given for." },
+  { name: "Apostle George Owino", img: "/images/team-george.svg", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO", statement: "Together, we can change lives and build a generation filled with hope. Every child who comes to this home deserves love, protection, education and a brighter future — that is the vision we live by every day." },
+  { name: "Bishop Kevin Ogange", img: "/images/team-kevin.svg", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO", statement: "We cover these children in prayer and guide them in faith, so that hope takes root in their hearts and they grow knowing they are loved by God and by this family." },
+  { name: "Esther Odundo", img: "/images/team-esther.svg", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO", statement: "As matron, I watch over the children's daily care and welfare. A child who feels safe, fed and loved can heal, learn and dream again." },
+  { name: "Caroline Otieno", img: "/images/team-caroline.svg", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO", statement: "Peace and good order make a home. I coordinate our administration so that staff, caregivers and children can focus on what matters — care, learning and growth." },
+  { name: "Rose Adhiambo", img: "/images/team-rose.svg", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA", statement: "I manage the day-to-day running of the home and our programmes, making sure every meal, lesson and activity happens with excellence and accountability." },
+  { name: "Milka Otieno", img: "/images/team-milka.svg", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO", statement: "Clear records and honest communication build trust. I keep our documentation in order so partners and well-wishers can see exactly how their support is used." },
+  { name: "Mom Deni", img: "/images/team-deni.svg", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD", statement: "These children are family. I stand with this home through giving and encouragement, because every child deserves to know someone across the world believes in them." },
+  { name: "Dad David", img: "/images/team-david.svg", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD", statement: "I support the vision and governance of this home so that orphaned and vulnerable children receive lasting care, protection and opportunity." },
+  { name: "Dad Laszlo", img: "/images/team-laszlo.svg", role: "Executive Global Trustee", note: "Stands with the home through global support, encouragement and care for the children.", initials: "DL", statement: "Every child deserves a family that believes in them. I stand with this home so the children grow up loved, protected and full of hope for their future." },
+  { name: "Sister Angie", img: "/images/team-angie.svg", role: "Executive Global Trustee", note: "Supports the children with love, encouragement and global partnership.", initials: "SA", statement: "These children are precious. I support this home with love and encouragement, praying each child grows in faith, learning and confidence." },
+  { name: "Pauline Akwacha", img: "/images/team-pauline.svg", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA", statement: "Trust is the foundation of this work. As trustee, I help guard accountability so every gift truly reaches the children it was given for." },
 ];
 
 export const DONATION = {
@@ -258,5 +258,18 @@ export const GALLERY = [
   { img: "/images/chickens.svg", title: "Farming for the future", category: "Youth Empowerment", description: "Chickens raised at the home support both meals and training — life skills that prepare young people for self-reliance.", alt: "Chickens being raised at Home of Glory" },
   { img: "/images/girl.svg", title: "Every child has a name", category: "The Children", description: "A young girl in her yellow dress. Behind every number is a name, a story and a future — sponsorship walks with one child at a time.", alt: "A young girl in a yellow dress at Home of Glory" },
   { img: "/images/home.svg", title: "Outside the home", category: "The Home", description: "Children and caregivers outside the Home of Glory building with donated supplies — 15 staff and 50 caregivers serving across West Seme.", alt: "Children and caregivers outside the Home of Glory building with donated supplies" },
+  { img: "/images/wa-talk.svg", title: "Community health talk", category: "Health & Protection", description: "A community gathering and health talk in West Seme \u2014 awareness, care and hope shared with love.", alt: "Community health talk under a tent" },
+  { img: "/images/wa-eating.svg", title: "Mealtime outdoors", category: "Food & Shelter", description: "Children eating together outdoors \u2014 nutritious meals and family around every plate.", alt: "Children eating together outdoors" },
+  { img: "/images/wa-backpacks.svg", title: "Ready for school", category: "Education", description: "Children with backpacks and pens, ready for the school day and the future it opens.", alt: "Children with backpacks and pens" },
+  { img: "/images/wa-lineup.svg", title: "By the Vision wall", category: "The Home", description: "Youth lined up outside the HOGA building, under the Vision and Mission written on its wall.", alt: "Youth lined up outside the HOGA building" },
+  { img: "/images/wa-schoolgirl.svg", title: "In her school uniform", category: "Education", description: "A girl in her school uniform \u2014 educated, confident and full of potential.", alt: "A girl in her school uniform" },
+  { img: "/images/wa-uniforms-line.svg", title: "Uniformed together", category: "Education", description: "A line of uniformed children at the home \u2014 belonging, order and pride.", alt: "Uniformed children lined up at the home" },
+  { img: "/images/wa-uniforms.svg", title: "Green and white", category: "The Home", description: "Children in green and white uniforms outside the Home of Glory building.", alt: "Children in green and white uniforms" },
+  { img: "/images/wa-computers.svg", title: "Computer classroom", category: "Education", description: "Learning computers at HOGA \u2014 digital skills for school, work and independence.", alt: "Children in a computer classroom" },
+  { img: "/images/wa-flour.svg", title: "Flour and milk", category: "Food & Shelter", description: "Children holding flour and milk packets \u2014 food support reaching the home.", alt: "Children holding flour and milk packets" },
+  { img: "/images/wa-salon.svg", title: "Hairdressing training", category: "Youth Empowerment", description: "Women in pink aprons training in a hairdressing salon \u2014 a trade that earns.", alt: "Women training in a hairdressing salon" },
+  { img: "/images/wa-repair.svg", title: "Computer repair", category: "Youth Empowerment", description: "A youth repairing a desktop computer \u2014 practical skills toward work.", alt: "A youth repairing a desktop computer" },
+  { img: "/images/wa-caregiver.svg", title: "Caregiver and child", category: "Health & Protection", description: "A woman caregiver with a young girl and supplies \u2014 protection and love in action.", alt: "A caregiver with a young girl" },
+  { img: "/images/wa-bigfamily.svg", title: "The whole family", category: "The Home", description: "The whole Home of Glory family gathered and waving \u2014 one home, many dreams.", alt: "The whole HOGA family waving" },
   { img: "/images/director.jpg", title: "Led with faith", category: "The Home", description: "Director Apostle George Owino with the children — leadership with faith, order, transparency and love since 2012.", alt: "Apostle George Owino with children at Home of Glory Orphanage" },
 ];
