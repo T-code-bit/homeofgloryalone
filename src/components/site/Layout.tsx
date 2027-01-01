@@ -42,13 +42,13 @@ function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink`}>
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:gap-4 h-28 md:h-36">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
-          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[56vw] sm:max-w-[62vw] lg:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500`} width={820} height={204} />
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[56vw] sm:max-w-[62vw] lg:max-w-[26rem] xl:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500`} width={820} height={204} />
           <span className="min-w-0 leading-tight hidden 2xl:block">
             <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase text-muted-foreground`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
           </span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Main">
+        <nav className="hidden xl:flex items-center gap-4 xl:gap-6" aria-label="Main">
           {nav.map((l) => l.to === "/our-work" ? (
             <div key={l.to} className="group relative">
               <Link to="/our-work" className="inline-flex items-center gap-1 whitespace-nowrap py-3 text-sm hover:opacity-70 transition" activeProps={{ className: "inline-flex items-center gap-1 whitespace-nowrap py-3 text-sm underline underline-offset-8 decoration-1" }}>
@@ -79,7 +79,7 @@ function Header() {
             Donate <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
           </Link>
         </nav>
-        <button className={`lg:hidden relative z-[70] flex h-12 shrink-0 items-center gap-2.5 rounded-full pl-5 pr-4 shadow-[0_14px_30px_-12px_rgba(4,26,22,0.55)] ring-1 transition-all duration-500 ${open ? "bg-gold text-ink ring-gold/60" : "bg-ink text-paper ring-ink/20 hover:bg-royal"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu">
+        <button className={`xl:hidden relative z-[70] flex h-12 shrink-0 items-center gap-2.5 rounded-full pl-5 pr-4 shadow-[0_14px_30px_-12px_rgba(4,26,22,0.55)] ring-1 transition-all duration-500 ${open ? "bg-gold text-ink ring-gold/60" : "bg-ink text-paper ring-ink/20 hover:bg-royal"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu">
           <span className="text-[11px] font-bold tracking-[0.22em] uppercase">{open ? "Close" : "Menu"}</span>
           <span className="flex flex-col items-end justify-center gap-[5px]">
             <span className={`block h-[2px] rounded-full bg-current transition-all duration-500 ${open ? "w-5 translate-y-[7px] rotate-45" : "w-5"}`} />
@@ -90,7 +90,7 @@ function Header() {
       </div>
     </header>
       {/* Premium dropdown menu — floating panel dropping from under the header */}
-      <div aria-hidden={!open} className={`lg:hidden fixed inset-0 z-[45] transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}>
+      <div aria-hidden={!open} className={`xl:hidden fixed inset-0 z-[45] transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-[#041a16]/45 backdrop-blur-[3px] transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
         <nav id="site-menu" aria-label="Site menu"
           className={`absolute inset-x-3 top-[7.5rem] sm:inset-x-auto sm:right-5 sm:w-[26rem] max-h-[calc(100svh-8.5rem)] overflow-y-auto origin-top rounded-[1.75rem] bg-white/[0.97] text-ink shadow-[0_40px_90px_-25px_rgba(4,26,22,0.65)] ring-1 ring-black/5 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-y-0 scale-100 opacity-100" : "-translate-y-4 scale-[0.97] opacity-0 pointer-events-none"}`}>
