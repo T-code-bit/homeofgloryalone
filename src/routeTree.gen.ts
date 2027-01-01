@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as PreviewHomeRouteImport } from './routes/preview-home'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammesRouteImport } from './routes/programmes'
 import { Route as SupportRouteImport } from './routes/support'
@@ -37,6 +38,11 @@ const ContactRoute = ContactRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviewHomeRoute = PreviewHomeRouteImport.update({
+  id: '/preview-home',
+  path: '/preview-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
+  '/preview-home': typeof PreviewHomeRoute
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/support': typeof SupportRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
+  '/preview-home': typeof PreviewHomeRoute
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/support': typeof SupportRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
+  '/preview-home': typeof PreviewHomeRoute
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/support': typeof SupportRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/gallery'
+    | '/preview-home'
     | '/privacy'
     | '/programmes'
     | '/support'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/gallery'
+    | '/preview-home'
     | '/privacy'
     | '/programmes'
     | '/support'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/gallery'
+    | '/preview-home'
     | '/privacy'
     | '/programmes'
     | '/support'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
+  PreviewHomeRoute: typeof PreviewHomeRoute
   PrivacyRoute: typeof PrivacyRoute
   ProgrammesRoute: typeof ProgrammesRoute
   SupportRoute: typeof SupportRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview-home': {
+      id: '/preview-home'
+      path: '/preview-home'
+      fullPath: '/preview-home'
+      preLoaderRoute: typeof PreviewHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
+  PreviewHomeRoute: PreviewHomeRoute,
   PrivacyRoute: PrivacyRoute,
   ProgrammesRoute: ProgrammesRoute,
   SupportRoute: SupportRoute,
