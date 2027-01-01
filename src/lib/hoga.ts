@@ -42,7 +42,7 @@ export const OUR_WORK = [
     ],
   },
   {
-    id: "gender-based-violence", title: "Gender Based Violence", img: "/images/work-gbv-illustration.svg", alt: "Illustration of a caregiver protecting and comforting a mother and young girl, with women standing supportively nearby",
+    id: "gender-based-violence", title: "Gender Based Violence", img: "/images/work-gbv-realistic.svg", alt: "A counsellor supporting a mother and young daughter in a safe, bright room",
     text: "A safe, loving home, child protection and safeguarding stand at the centre of HOGA. We protect children from abuse, neglect and exploitation, and walk with the vulnerable toward safety and dignity.",
     prose: [
       "Every child and every woman deserves to live free from violence, abuse and fear. In the communities we serve, gender-based violence, neglect and exploitation have left many children orphaned, wounded and without a safe place to call home. Home of Glory exists to be that safe place \u2014 a home where protection is not a slogan, but a daily practice.",
@@ -51,11 +51,11 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/wa-caregiver.svg", alt: "A woman caregiver with a young girl and supplies", caption: "A caregiver with a young girl \u2014 protection, safety and dignity." },
-      { img: "/images/work-gbv-illustration.svg", alt: "Illustration of a caregiver protecting and comforting a mother and young girl, with women standing supportively nearby", caption: "Illustration \u2014 protection and support for women and girls facing violence: safety, dignity and a way home." },
+      { img: "/images/work-gbv-realistic.svg", alt: "A counsellor supporting a mother and young daughter in a safe, bright room", caption: "Illustrative photo \u2014 protection and support for women and girls facing violence: safety, dignity and a way home." },
     ],
   },
   {
-    id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", img: "/images/work-hiv-illustration.svg", alt: "Illustration of a community HIV/AIDS awareness gathering with a health worker, families and a red ribbon",
+    id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", img: "/images/work-hiv-realistic.svg", alt: "A community health worker with a red ribbon counselling families outdoors",
     text: "We serve people affected by HIV/AIDS alongside orphaned and vulnerable children, encouraging healthy living, good nutrition, care and hope without stigma.",
     prose: [
       "HIV/AIDS has touched many families in Kisumu County, leaving children orphaned and households struggling under sickness, stigma and poverty. At Home of Glory, we serve people affected by HIV/AIDS alongside orphaned and vulnerable children \u2014 because behind every statistic is a name, a family and a future worth fighting for.",
@@ -64,7 +64,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/wa-talk.svg", alt: "Community health talk under a tent in West Seme", caption: "Community health talk \u2014 awareness, care and hope without stigma." },
-      { img: "/images/work-hiv-illustration.svg", alt: "Illustration of a community HIV/AIDS awareness gathering with a health worker, families and a red ribbon", caption: "Illustration \u2014 HIV/AIDS awareness in the community: knowledge, care and hope without stigma." },
+      { img: "/images/work-hiv-realistic.svg", alt: "A community health worker with a red ribbon counselling families outdoors", caption: "Illustrative photo \u2014 HIV/AIDS awareness in the community: knowledge, care and hope without stigma." },
     ],
   },
   {
@@ -94,7 +94,7 @@ export const OUR_WORK = [
     ],
   },
   {
-    id: "mental-health", title: "Mental Health", img: "/images/work-mental-health-illustration.svg", alt: "Illustration of a caregiver counselling children in a calm listening circle",
+    id: "mental-health", title: "Mental Health", img: "/images/work-mental-health-realistic.svg", alt: "A caregiver in a calm counselling listening circle with children and youth",
     text: "Counselling, mentorship, spiritual care, play and a loving family environment help children heal, restore hope and grow in confidence.",
     prose: [
       "Many of our children carry invisible wounds: loss of parents, rejection, hunger, fear. Healing those wounds is as important as feeding the body. Our Mental Health work creates a loving family environment where a child is known, listened to and gently guided back to joy.",
@@ -103,11 +103,11 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/wa-waving.svg", alt: "Children smiling and waving with joy", caption: "Smiles and waves \u2014 joy restored in a loving family." },
-      { img: "/images/work-mental-health-illustration.svg", alt: "Illustration of a caregiver counselling children in a calm listening circle", caption: "Illustration \u2014 counselling and listening: children known, heard and gently guided back to joy." },
+      { img: "/images/work-mental-health-realistic.svg", alt: "A caregiver in a calm counselling listening circle with children and youth", caption: "Illustrative photo \u2014 counselling and listening: children known, heard and gently guided back to joy." },
     ],
   },
   {
-    id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", img: "/images/work-srh-illustration.svg", alt: "Illustration of a mentor teaching teenagers sexual and reproductive health guidance outdoors",
+    id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", img: "/images/work-srh-realistic.svg", alt: "A mentor teaching teenagers health guidance in a classroom",
     text: "Age-appropriate guidance, discipleship and life-skills teaching help young people understand their health, make wise choices and grow with dignity and respect.",
     prose: [
       "Young people who understand their health make wiser choices for their futures. At Home of Glory, Sexual & Reproductive Health education is given with care, honesty and faith \u2014 age-appropriate guidance that protects children, respects their dignity and prepares them for adult life with wisdom.",
@@ -116,7 +116,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/wa-listening.svg", alt: "Children seated indoors listening to guidance", caption: "Seated together for guidance \u2014 trusted teaching for young people." },
-      { img: "/images/work-srh-illustration.svg", alt: "Illustration of a mentor teaching teenagers sexual and reproductive health guidance outdoors", caption: "Illustration \u2014 age-appropriate sexual and reproductive health guidance from a trusted mentor." },
+      { img: "/images/work-srh-realistic.svg", alt: "A mentor teaching teenagers health guidance in a classroom", caption: "Illustrative photo \u2014 age-appropriate sexual and reproductive health guidance from a trusted mentor." },
     ],
   },
   {
