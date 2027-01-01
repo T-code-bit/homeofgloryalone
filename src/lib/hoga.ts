@@ -14,6 +14,18 @@ export const PROGRAMMES = [
   { title: "Mentorship & Community Development", text: "Mentorship and community programmes that transform families and the wider West Seme community.", img: "/images/education.svg", alt: "Children in uniform learning together with their exercise books" },
 ];
 
+export const OUR_WORK = [
+  { id: "economic-empowerment", title: "Economic Empowerment", text: "Practical livelihood skills — including poultry keeping and farming at the home — help vulnerable youths and families in West Seme build income, confidence and independence.", img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory, a practical livelihood skill" },
+  { id: "food-and-health-programs", title: "Food And Health Programs", text: "Nutritious meals, clothing, shelter, hygiene and healthcare are the daily foundation for the 65 children in our care, with medical support when a child needs it.", img: "/images/meals.svg", alt: "Children at Home of Glory gathered for a meal with their plates" },
+  { id: "gender-based-violence", title: "Gender Based Violence", text: "A safe, loving home, child protection and safeguarding stand at the centre of HOGA. We protect children from abuse, neglect and exploitation, and walk with the vulnerable toward safety and dignity.", img: "/images/home.svg", alt: "Children and caregivers outside the Home of Glory building" },
+  { id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", text: "We serve people affected by HIV/AIDS alongside orphaned and vulnerable children, encouraging healthy living, good nutrition, care and hope without stigma.", img: "/images/fruit.svg", alt: "Young children at Home of Glory enjoying fresh watermelon" },
+  { id: "education-support", title: "Education Support", text: "We keep orphaned and vulnerable children in school and support their learning with books, uniforms, school fees, tutoring and mentoring toward independent futures.", img: "/images/classroom.svg", alt: "Children learning at their desks in class at Home of Glory" },
+  { id: "women-empowerment", title: "Women Empowerment", text: "Caregivers, mothers and young women are part of the HOGA family. Through mentorship, life skills and community programmes, women are encouraged toward confidence and self-reliance.", img: "/images/girl.svg", alt: "A young girl in a yellow dress at Home of Glory" },
+  { id: "mental-health", title: "Mental Health", text: "Counselling, mentorship, spiritual care, play and a loving family environment help children heal, restore hope and grow in confidence.", img: "/images/play.svg", alt: "Children playing and laughing together in the pool" },
+  { id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", text: "Age-appropriate guidance, discipleship and life-skills teaching help young people understand their health, make wise choices and grow with dignity and respect.", img: "/images/education.svg", alt: "Children in uniform learning together with their exercise books" },
+  { id: "dream-child-program", title: "DREAM Child Program", text: "Our child-centred programme walks with each child through care, education, health, mentorship and faith — so every child can dream again and reach their full potential.", img: "/images/welcome-kids.svg", alt: "Apostle George Owino kneeling and waving with the children of Home of Glory" },
+];
+
 export const VISION = "A society where every child is loved, protected, educated, and empowered to achieve their full potential.";
 export const MISSION = "To restore hope, protect vulnerable children, and empower young people to build independent and brighter futures.";
 

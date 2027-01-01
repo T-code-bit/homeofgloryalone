@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import Layout, { ORG } from "@/components/site/Layout";
-import { IMPACT, PROGRAMMES, VISION, MISSION, WHY_PARTNER, HISTORY } from "@/lib/hoga";
+import { IMPACT, VISION, MISSION, WHY_PARTNER, HISTORY } from "@/lib/hoga";
 import Team from "@/components/site/Team";
 import WorkDone from "@/components/site/WorkDone";
 import Videos from "@/components/site/Videos";
 import SocialLinks from "@/components/site/SocialLinks";
+import { OurWorkGrid } from "@/components/site/OurWork";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,7 +20,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-const icons = [Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart];
 function Home() {
   return (
     <Layout>
@@ -109,15 +109,12 @@ function Home() {
         <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/children.jpg" alt="Children at Home of Glory Orphanage" className="h-full w-full object-cover object-[50%_25%]" width={683} height={900} loading="lazy" decoding="async" /></div>
       </section>
       <section className="bg-paper-2"><div className="container-page py-20 md:py-28">
-        <p className="eyebrow mb-4">What we do</p>
-        <h2 className="font-display text-4xl md:text-5xl max-w-3xl text-balance">Programmes that rescue, restore and empower.</h2>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PROGRAMMES.map((p, i) => { const Icon = icons[i]; return (
-            <article key={p.title} className="premium-card group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-hairline">
-              <div className="relative overflow-hidden"><img src={p.img} alt={p.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" /><span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-paper/95 text-royal shadow-lg"><Icon className="h-5 w-5" /></span></div>
-              <div className="p-7"><h3 className="font-serif text-2xl">{p.title}</h3><p className="mt-2 text-muted-foreground leading-relaxed">{p.text}</p></div>
-            </article>); })}
+        <p className="eyebrow mb-4">Our Work</p>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="font-display text-4xl md:text-5xl max-w-3xl text-balance">Nine areas that rescue, restore and empower.</h2>
+          <Link to="/our-work" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition hover:bg-royal">View all Our Work <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
+        <div className="mt-12"><OurWorkGrid /></div>
       </div></section>
       <WorkDone />
       <Videos />

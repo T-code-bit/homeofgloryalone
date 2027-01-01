@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Mail, Phone, MapPin, Heart } from "lucide-react";
-import { WHATSAPP } from "@/lib/hoga";
+import { ArrowUpRight, Mail, Phone, MapPin, Heart, ChevronDown, X } from "lucide-react";
+import { WHATSAPP, OUR_WORK } from "@/lib/hoga";
 import SocialLinks, { BrandIcon } from "@/components/site/SocialLinks";
 
 export const ORG = {
@@ -19,18 +19,19 @@ export const ORG = {
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/programmes", label: "Programmes" },
+  { to: "/about", label: "About Us" },
+  { to: "/our-work", label: "Our Work" },
+  { to: "/support", label: "Partner With Us" },
   { to: "/team", label: "Our Team" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/support", label: "Support" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
   const { location } = useRouterState();
-  useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => { setOpen(false); setWorkOpen(false); }, [location.pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -47,9 +48,25 @@ function Header() {
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
           </span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-          {nav.map((l) => (
-            <Link key={l.to} to={l.to} className="text-sm hover:opacity-70 transition" activeProps={{ className: "text-sm underline underline-offset-8 decoration-1" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Main">
+          {nav.map((l) => l.to === "/our-work" ? (
+            <div key={l.to} className="group relative">
+              <Link to="/our-work" className="inline-flex items-center gap-1 whitespace-nowrap py-3 text-sm hover:opacity-70 transition" activeProps={{ className: "inline-flex items-center gap-1 whitespace-nowrap py-3 text-sm underline underline-offset-8 decoration-1" }}>
+                Our Work <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />
+              </Link>
+              <div className="invisible absolute left-1/2 top-full z-50 w-[34rem] -translate-x-1/2 translate-y-2 pt-2 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className="overflow-hidden rounded-2xl bg-white text-ink shadow-2xl ring-1 ring-hairline">
+                  <Link to="/our-work" className="block bg-[#0b84d6] px-6 py-3.5 font-semibold text-white">Our Work — all nine areas</Link>
+                  <div className="grid grid-cols-2 gap-x-2 p-3">
+                    {OUR_WORK.map((area) => (
+                      <Link key={area.id} to="/our-work" hash={area.id} className="rounded-xl px-3 py-2.5 text-sm font-semibold leading-snug transition hover:bg-paper-2 hover:text-royal">{area.title}</Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <Link key={l.to} to={l.to} className="whitespace-nowrap text-sm hover:opacity-70 transition" activeProps={{ className: "whitespace-nowrap text-sm underline underline-offset-8 decoration-1" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
           ))}
           <Link to="/support" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm transition group bg-ink text-paper hover:bg-royal`}>
             Donate <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
@@ -71,7 +88,34 @@ function Header() {
             <p className="font-mono text-[9px] tracking-[0.26em] uppercase text-gold">A home of hope, love &amp; a brighter future</p>
           </div>
           <div className="relative flex flex-col px-4">
-            {nav.map((l, i) => (
+            {nav.map((l, i) => l.to === "/our-work" ? (
+              <div key={l.to} style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
+                className={`transition-all duration-500 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}>
+                <button type="button" onClick={() => setWorkOpen(!workOpen)} tabIndex={open ? 0 : -1}
+                  aria-expanded={workOpen} aria-controls="our-work-submenu"
+                  className={`flex w-full items-center gap-4 px-4 py-3 text-left transition ${workOpen ? "rounded-t-2xl bg-[#0b84d6] text-white" : "rounded-2xl hover:bg-white/10"}`}>
+                  <span className={`font-mono text-[10px] tracking-widest ${workOpen ? "text-white/80" : "text-gold"}`}>0{i + 1}</span>
+                  <span className="flex-1 font-serif text-2xl leading-none">Our Work</span>
+                  {workOpen ? <X className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                </button>
+                <div id="our-work-submenu" className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ${workOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                  <div className="min-h-0">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-b-2xl bg-white p-4 text-ink">
+                      {OUR_WORK.map((area) => (
+                        <Link key={area.id} to="/our-work" hash={area.id} onClick={() => setOpen(false)} tabIndex={open && workOpen ? 0 : -1}
+                          className="flex min-h-[44px] items-center rounded-lg px-2 py-2 text-[13px] font-bold leading-snug transition hover:bg-paper-2 hover:text-royal">
+                          {area.title}
+                        </Link>
+                      ))}
+                      <Link to="/our-work" onClick={() => setOpen(false)} tabIndex={open && workOpen ? 0 : -1}
+                        className="col-span-2 mt-1 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper">
+                        View all Our Work <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}
                 style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
                 className={`group flex items-center gap-4 rounded-2xl px-4 py-2.5 transition-all duration-500 hover:bg-white/10 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
@@ -158,7 +202,7 @@ function WhatsAppFab() {
   const text = encodeURIComponent("Hello Home of Glory, I visited your website and would like to support a child.");
   return (
     <a href={`https://wa.me/254787119399?text=${text}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#3be07c,#25d366_45%,#128c7e)] text-white px-4 py-3 shadow-[0_16px_34px_-12px_rgba(37,211,102,0.85)] ring-1 ring-white/30 ring-inset hover:scale-[1.03] transition">
+      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 inline-flex items-center gap-2 rounded-full bg-[#128c7e] text-white px-4 py-3 shadow-lg hover:scale-[1.03] transition">
       <BrandIcon label="WhatsApp" className="h-5 w-5" /><span className="hidden sm:inline text-sm font-medium">WhatsApp</span>
     </a>
   );
@@ -174,6 +218,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       if (el) { const t = setTimeout(() => el.scrollIntoView({ behavior: "auto", block: "start" }), 60); return () => clearTimeout(t); }
     }
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
   return (<><Header /><main className={isHome ? "" : "pt-32 md:pt-40"}>{children}</main><Footer /><WhatsAppFab /></>);
 }
