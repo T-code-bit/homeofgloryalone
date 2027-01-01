@@ -42,7 +42,7 @@ function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink`}>
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:gap-4 h-28 md:h-36">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
-          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[56vw] sm:max-w-[62vw] lg:max-w-[26rem] xl:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500`} width={820} height={204} />
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-20 sm:h-28 md:h-28 max-w-[46vw] sm:max-w-[62vw] lg:max-w-[26rem] xl:max-w-[34rem] w-auto shrink-0 object-contain object-left transition-[filter] duration-500`} width={820} height={204} />
           <span className="min-w-0 leading-tight hidden 2xl:block">
             <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase text-muted-foreground`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
