@@ -19,7 +19,7 @@ function Programmes(){
       <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {PROGRAMMES.map((p,i)=>{const Icon=icons[i];return(
           <article key={p.title} className="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-hairline">
-            <div className="overflow-hidden"><img src={p.img} alt={p.alt} className="aspect-[4/3] w-full object-cover object-center" loading="lazy" decoding="async" /></div>
+            <div className="overflow-hidden"><img src={p.img} alt={p.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" /></div>
             <div className="p-7"><Icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{p.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{p.text}</p></div>
           </article>);})}
       </div>

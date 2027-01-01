@@ -1,13 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Facebook, Youtube } from "lucide-react";
+import { SOCIALS, WHATSAPP } from "@/lib/hoga";
 
 export const ORG = {
   name: "Home of Glory Orphanage (HOGA)",
   org: "Home of Glory Alone Community Based Organization",
   email: "homeofgloryalone@gmail.com",
   phone: "+254 718 464 449",
-  phone2: "+254 707 119 399",
+  phone2: "+254 787 119 399",
+  whatsapp: "+254 787 119 399",
   director: "Apostle George Owino",
   address: "East Reru, West Seme, Kisumu County, Kenya · P.O. Box 13-40139, Akala, Kenya",
   registered: "28 July 2021",
@@ -23,6 +25,19 @@ const nav = [
   { to: "/support", label: "Support" },
   { to: "/contact", label: "Contact" },
 ] as const;
+
+function SocialRow({ dark = false }: { dark?: boolean }) {
+  const icons = [Facebook, Youtube, MessageCircle];
+  return (
+    <div className="flex flex-wrap gap-3">
+      {SOCIALS.map((s, i) => { const Icon = icons[i]; return (
+        <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label}: ${s.handle}`}
+          className={`inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold transition ${dark ? "bg-white/10 text-paper ring-1 ring-white/20 hover:bg-gold hover:text-ink" : "bg-ink text-paper hover:bg-royal"}`}>
+          <Icon className="h-5 w-5" /> {s.label}<span className={dark ? "text-paper/60" : "text-paper/60"}>{s.handle}</span>
+        </a>); })}
+    </div>
+  );
+}
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -52,7 +67,7 @@ function Header() {
             <Link key={l.to} to={l.to} className="text-sm hover:opacity-70 transition" activeProps={{ className: "text-sm underline underline-offset-8 decoration-1" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
           ))}
           <Link to="/support" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm transition group ${solid ? "bg-ink text-paper hover:bg-royal" : "bg-paper text-ink hover:bg-gold"}`}>
-            Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
+            Donate <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
           </Link>
         </nav>
         <button className="lg:hidden p-3 -mr-3 shrink-0" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
@@ -68,6 +83,10 @@ function Header() {
                 <ArrowUpRight className="h-4 w-4 text-royal" />
               </Link>
             ))}
+            <div className="py-6">
+              <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-4">Follow Home of Glory</p>
+              <SocialRow />
+            </div>
           </div>
         </div>
       )}
@@ -86,6 +105,7 @@ function Footer() {
             vulnerable children, and empowering vulnerable youths in Kisumu County, Kenya.
           </p>
           <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-gold">{ORG.motto}</p>
+          <div><p className="font-mono text-[10px] tracking-[0.28em] uppercase text-paper/50 mb-4">Follow us</p><SocialRow dark /></div>
         </div>
         <div className="md:col-span-3">
           <div className="font-mono text-[10px] tracking-[0.28em] uppercase text-paper/50 mb-5">Navigate</div>
@@ -97,7 +117,8 @@ function Footer() {
           <div className="font-mono text-[10px] tracking-[0.28em] uppercase text-paper/50 mb-5">Contact</div>
           <ul className="space-y-3 text-paper/85">
             <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold shrink-0" /><span>{ORG.address}</span></li>
-            <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-1 text-gold shrink-0" /><span><a href="tel:+254718464449">{ORG.phone}</a><br /><a href="tel:+254707119399">{ORG.phone2}</a></span></li>
+            <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-1 text-gold shrink-0" /><span><a href="tel:+254718464449">{ORG.phone}</a><br /><a href="tel:+254787119399">{ORG.phone2}</a></span></li>
+            <li className="flex items-start gap-3"><MessageCircle className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">WhatsApp {ORG.whatsapp}</a></li>
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={`mailto:${ORG.email}`} className="break-all">{ORG.email}</a></li>
           </ul>
           <p className="mt-6 text-sm text-paper/60">Registered CBO · Serial CBO 0025731 · Reg. DSD/42/241/02/210510 · {ORG.registered}</p>
@@ -134,7 +155,7 @@ function Footer() {
 function WhatsAppFab() {
   const text = encodeURIComponent("Hello Home of Glory, I visited your website and would like to support a child.");
   return (
-    <a href={`https://wa.me/254718464449?text=${text}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
+    <a href={`https://wa.me/254787119399?text=${text}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
       className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-4 py-3 shadow-2xl hover:scale-[1.03] transition">
       <MessageCircle className="h-5 w-5" /><span className="hidden sm:inline text-sm font-medium">WhatsApp</span>
     </a>

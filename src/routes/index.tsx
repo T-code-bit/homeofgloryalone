@@ -53,7 +53,7 @@ function Home() {
           </div>
           <Link to="/about" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3.5 text-sm hover:bg-royal transition">About HOGA <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
-        <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/children.jpg" alt="Children at Home of Glory Orphanage" className="h-full w-full object-cover" width={683} height={900} loading="lazy" decoding="async" /></div>
+        <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/children.jpg" alt="Children at Home of Glory Orphanage" className="h-full w-full object-cover object-[50%_25%]" width={683} height={900} loading="lazy" decoding="async" /></div>
       </section>
       <section className="bg-paper-2"><div className="container-page py-20 md:py-28">
         <p className="eyebrow mb-4">What we do</p>
@@ -61,7 +61,7 @@ function Home() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROGRAMMES.map((p, i) => { const Icon = icons[i]; return (
             <article key={p.title} className="premium-card group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-hairline">
-              <div className="relative overflow-hidden"><img src={p.img} alt={p.alt} className="aspect-[4/3] w-full object-cover object-center" loading="lazy" decoding="async" /><span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-paper/95 text-royal shadow-lg"><Icon className="h-5 w-5" /></span></div>
+              <div className="relative overflow-hidden"><img src={p.img} alt={p.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" /><span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-paper/95 text-royal shadow-lg"><Icon className="h-5 w-5" /></span></div>
               <div className="p-7"><h3 className="font-serif text-2xl">{p.title}</h3><p className="mt-2 text-muted-foreground leading-relaxed">{p.text}</p></div>
             </article>); })}
         </div>
@@ -70,7 +70,7 @@ function Home() {
       <Videos />
       <Team compact />
       <section className="container-page py-20 md:py-28 grid gap-12 md:grid-cols-2 items-center">
-        <div className="overflow-hidden rounded-[2rem] shadow-2xl order-2 md:order-1"><img src="/images/hero.jpg" alt="Life at Home of Glory Orphanage" className="h-full w-full object-cover" width={720} height={405} loading="lazy" decoding="async" /></div>
+        <div className="overflow-hidden rounded-[2rem] shadow-2xl order-2 md:order-1"><img src="/images/hero.jpg" alt="Life at Home of Glory Orphanage" className="h-full w-full object-cover object-[50%_25%]" width={720} height={405} loading="lazy" decoding="async" /></div>
         <div className="order-1 md:order-2">
           <p className="eyebrow mb-4">From our Director</p>
           <blockquote className="font-serif text-3xl md:text-4xl leading-snug text-balance">“Together, we can change lives and build a generation filled with hope.”</blockquote>

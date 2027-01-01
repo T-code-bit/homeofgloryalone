@@ -59,11 +59,11 @@ function TeamPage() {
               >
                 {/* Portrait side */}
                 <div className={`relative min-h-72 md:min-h-[26rem] ${reversed ? "md:order-2" : "md:order-1"}`}>
-                  {index === 0 ? (
+                  {person.img ? (
                     <img
-                      src="/images/director.jpg"
-                      alt="Apostle George Owino with children at Home of Glory Orphanage"
-                      className="absolute inset-0 h-full w-full object-cover"
+                      src={person.img}
+                      alt={`${person.name}, ${person.role} at Home of Glory Orphanage`}
+                      className="absolute inset-0 h-full w-full object-cover object-[52%_15%]"
                       width={800}
                       height={600}
                       loading="lazy"
@@ -80,7 +80,7 @@ function TeamPage() {
                       </div>
                     </div>
                   )}
-                  {index === 0 && (
+                  {person.img && (
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-6 pt-16">
                       <p className="font-serif text-2xl md:text-3xl text-white">{person.name}</p>
                       <p className="mt-1 font-mono text-[10px] tracking-[0.26em] uppercase text-gold">{person.role}</p>

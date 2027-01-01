@@ -62,7 +62,7 @@ function GalleryPage() {
                 <img
                   src={item.img}
                   alt={item.alt}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover object-[50%_25%] transition duration-700 group-hover:scale-105"
                   width={800}
                   height={600}
                   loading="lazy"

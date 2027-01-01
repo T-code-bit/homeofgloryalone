@@ -29,7 +29,7 @@ function Support(){
       const res=await submitEnquiry({data});
       setReference(res.reference); setState("done");
       const text=encodeURIComponent(`Hello Home of Glory, I am ${data.name}. I would like to: ${data.interest}. ${data.message} (Ref: ${res.reference})`);
-      window.open(`https://wa.me/254718464449?text=${text}`,"_blank","noopener");
+      window.open(`https://wa.me/254787119399?text=${text}`,"_blank","noopener");
     }catch(err){ setState("error"); setError(err instanceof Error?err.message:"Something went wrong. Please WhatsApp us instead."); }
   }
   const input="w-full rounded-xl border border-hairline bg-white px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-royal";
@@ -39,7 +39,7 @@ function Support(){
       <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">Support a child. <span className="text-royal">Restore hope.</span></h1>
       <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support keeps 150 children fed, sheltered, educated and protected, and empowers 100 youths toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. You can give securely using the official payment details below, or send an enquiry first.</p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="aspect-[4/3] w-full object-cover object-center" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
+        {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
       </div>
       <div className="mt-14 rounded-[2rem] bg-gradient-to-br from-[#fff3d6] via-white to-[#e6fff2] p-8 md:p-10 ring-1 ring-hairline shadow-lg">
         <h2 className="font-display text-3xl md:text-4xl">What your support provides</h2>
@@ -50,7 +50,7 @@ function Support(){
       <div className="mt-14 grid gap-12 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <h2 className="font-display text-3xl md:text-4xl">Send an enquiry</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">Director: {ORG.director}<br />{ORG.address}<br /><a className="underline" href="tel:+254718464449">{ORG.phone}</a> · <a className="underline" href="tel:+254707119399">{ORG.phone2}</a><br /><a className="underline break-all" href={`mailto:${ORG.email}`}>{ORG.email}</a></p>
+          <p className="mt-4 text-muted-foreground leading-relaxed">Director: {ORG.director}<br />{ORG.address}<br /><a className="underline" href="tel:+254718464449">{ORG.phone}</a> · <a className="underline" href="tel:+254787119399">{ORG.phone2}</a><br /><a className="underline break-all" href={`mailto:${ORG.email}`}>{ORG.email}</a></p>
           <p className="mt-6 text-sm text-muted-foreground">Registered CBO · Serial CBO 0025731 · Reg. DSD/42/241/02/210510 · {ORG.registered}</p>
         </div>
         <div className="lg:col-span-3">
@@ -58,7 +58,7 @@ function Support(){
             <div className="rounded-3xl bg-paper-2 p-8 text-center">
               <CheckCircle2 className="h-12 w-12 text-royal mx-auto mb-4" />
               <h2 className="font-serif text-3xl">Thank you — enquiry received.</h2>
-              <p className="mt-3 text-muted-foreground">Your reference is <strong className="text-ink">{reference}</strong>. We have opened WhatsApp so you can complete your message to {ORG.phone}.</p>
+              <p className="mt-3 text-muted-foreground">Your reference is <strong className="text-ink">{reference}</strong>. We have opened WhatsApp so you can complete your message to {ORG.whatsapp}.</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl bg-paper-2 p-6 md:p-8">

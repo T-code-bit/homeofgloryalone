@@ -19,21 +19,20 @@ export const MISSION = "To restore hope, protect vulnerable children, and empowe
 
 
 export const TEAM = [
-  { name: "Apostle George Owino", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO", statement: "Together, we can change lives and build a generation filled with hope. Every child who comes to this home deserves love, protection, education and a brighter future — that is the vision we live by every day." },
-  { name: "Bishop Kevin Ogange", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO", statement: "We cover these children in prayer and guide them in faith, so that hope takes root in their hearts and they grow knowing they are loved by God and by this family." },
-  { name: "Esther Odundo", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO", statement: "As matron, I watch over the children's daily care and welfare. A child who feels safe, fed and loved can heal, learn and dream again." },
-  { name: "Caroline Otieno", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO", statement: "Peace and good order make a home. I coordinate our administration so that staff, caregivers and children can focus on what matters — care, learning and growth." },
-  { name: "Rose Adhiambo", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA", statement: "I manage the day-to-day running of the home and our programmes, making sure every meal, lesson and activity happens with excellence and accountability." },
-  { name: "Milka Otieno", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO", statement: "Clear records and honest communication build trust. I keep our documentation in order so partners and well-wishers can see exactly how their support is used." },
-  { name: "Mom Deni", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD", statement: "These children are family. I stand with this home through giving and encouragement, because every child deserves to know someone across the world believes in them." },
-  { name: "Dad David", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD", statement: "I support the vision and governance of this home so that orphaned and vulnerable children receive lasting care, protection and opportunity." },
-  { name: "Dad Laszlo", role: "Executive Global Trustee", note: "Stands with the home through global support, encouragement and care for the children.", initials: "DL", statement: "Every child deserves a family that believes in them. I stand with this home so the children grow up loved, protected and full of hope for their future." },
-  { name: "Sister Angie", role: "Executive Global Trustee", note: "Supports the children with love, encouragement and global partnership.", initials: "SA", statement: "These children are precious. I support this home with love and encouragement, praying each child grows in faith, learning and confidence." },
-  { name: "Pauline Akwacha", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA", statement: "Trust is the foundation of this work. As trustee, I help guard accountability so every gift truly reaches the children it was given for." },
+  { name: "Apostle George Owino", img: "/images/director.jpg", role: "Director & Founder", note: "Leads the home, its vision and its partnerships.", initials: "GO", statement: "Together, we can change lives and build a generation filled with hope. Every child who comes to this home deserves love, protection, education and a brighter future — that is the vision we live by every day." },
+  { name: "Bishop Kevin Ogange", img: "", role: "Spiritual Father", note: "Provides spiritual covering, prayer and guidance.", initials: "KO", statement: "We cover these children in prayer and guide them in faith, so that hope takes root in their hearts and they grow knowing they are loved by God and by this family." },
+  { name: "Esther Odundo", img: "", role: "Assistant Director / Matron", note: "Oversees daily care and the children's welfare.", initials: "EO", statement: "As matron, I watch over the children's daily care and welfare. A child who feels safe, fed and loved can heal, learn and dream again." },
+  { name: "Caroline Otieno", img: "", role: "Administrator", note: "Coordinates administration and peace in the home.", initials: "CO", statement: "Peace and good order make a home. I coordinate our administration so that staff, caregivers and children can focus on what matters — care, learning and growth." },
+  { name: "Rose Adhiambo", img: "", role: "Manager", note: "Manages day-to-day operations and programmes.", initials: "RA", statement: "I manage the day-to-day running of the home and our programmes, making sure every meal, lesson and activity happens with excellence and accountability." },
+  { name: "Milka Otieno", img: "", role: "Secretary", note: "Keeps records, communication and documentation.", initials: "MO", statement: "Clear records and honest communication build trust. I keep our documentation in order so partners and well-wishers can see exactly how their support is used." },
+  { name: "Mom Deni", img: "", role: "Executive Global Trustee", note: "Stands with the home through generous giving, encouragement and global support for the children.", initials: "MD", statement: "These children are family. I stand with this home through giving and encouragement, because every child deserves to know someone across the world believes in them." },
+  { name: "Dad David", img: "", role: "Executive Global Trustee", note: "Supports the home's vision, governance and care for orphaned and vulnerable children.", initials: "DD", statement: "I support the vision and governance of this home so that orphaned and vulnerable children receive lasting care, protection and opportunity." },
+  { name: "Dad Laszlo", img: "", role: "Executive Global Trustee", note: "Stands with the home through global support, encouragement and care for the children.", initials: "DL", statement: "Every child deserves a family that believes in them. I stand with this home so the children grow up loved, protected and full of hope for their future." },
+  { name: "Sister Angie", img: "", role: "Executive Global Trustee", note: "Supports the children with love, encouragement and global partnership.", initials: "SA", statement: "These children are precious. I support this home with love and encouragement, praying each child grows in faith, learning and confidence." },
+  { name: "Pauline Akwacha", img: "", role: "Trustee", note: "Supports governance, trust and accountability.", initials: "PA", statement: "Trust is the foundation of this work. As trustee, I help guard accountability so every gift truly reaches the children it was given for." },
 ];
 
 export const DONATION = {
-  link: "https://www.homeofgloryalon.org/donation/",
   mobileName: "George Otieno Owino",
   mobile: "+254 718 464 449",
   bankName: "HOME OF GLORY ALONE CBO",
@@ -44,7 +43,14 @@ export const DONATION = {
   district: "Kisumu, Kenya",
 };
 
+export const WHATSAPP = { display: "+254 787 119 399", local: "0787 119 399", href: "https://wa.me/254787119399" };
+export const FACEBOOK_PAGE = "https://www.facebook.com/share/1EwrP4WeWT/";
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@HomeofGloryAlone";
+export const SOCIALS = [
+  { label: "Facebook", href: FACEBOOK_PAGE, handle: "Home Of Glory Alone CBO Centre" },
+  { label: "YouTube", href: YOUTUBE_CHANNEL, handle: "@HomeofGloryAlone" },
+  { label: "WhatsApp", href: WHATSAPP.href, handle: WHATSAPP.local },
+];
 export const VIDEOS = [
   { id: "8PoU9dy9RYg", title: "Home of Glory Orphanage Children", note: "Meet the children of HOGA." },
   { id: "JMIXFjrXbkg", title: "Home of Glory Alone Organization", note: "Our story and the work we do." },

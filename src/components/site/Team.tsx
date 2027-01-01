@@ -24,7 +24,7 @@ export default function Team({ compact = false }: { compact?: boolean }) {
           {people.map((person, index) => (
             <article key={person.name} className={`premium-card rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur ${index === 0 ? "sm:col-span-2 lg:col-span-2 bg-gradient-to-br from-royal to-ink-2" : ""}`}>
               <div className="flex items-start justify-between gap-4">
-                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gold font-display text-xl font-bold text-ink shadow-lg">{person.initials}</div>
+                {person.img ? <img src={person.img} alt={`${person.name}, ${person.role} at Home of Glory`} className="h-20 w-20 shrink-0 rounded-2xl object-cover object-[52%_15%] shadow-lg ring-2 ring-gold/60" width={160} height={160} loading="lazy" decoding="async" /> : <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gold font-display text-xl font-bold text-ink shadow-lg">{person.initials}</div>}
                 <ShieldCheck className="h-5 w-5 text-gold" />
               </div>
               <p className="mt-6 font-mono text-[10px] tracking-[0.24em] uppercase text-gold">{person.role}</p>

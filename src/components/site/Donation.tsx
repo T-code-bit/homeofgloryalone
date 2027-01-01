@@ -1,33 +1,61 @@
-import { useState } from "react";
-import { ArrowUpRight, Building2, Check, Copy, Landmark, Smartphone } from "lucide-react";
-import { DONATION } from "@/lib/hoga";
+import { useMemo, useState } from "react";
+import { Building2, Check, Copy, Heart, Landmark, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
+import { DONATION, WHATSAPP } from "@/lib/hoga";
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <button type="button" aria-label={`Copy ${label}`} onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold hover:border-royal hover:text-royal">
+    <button type="button" aria-label={`Copy ${label}`} onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-royal hover:text-royal">
       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? "Copied" : "Copy"}
     </button>
   );
 }
 
+const AMOUNTS = [500, 1000, 2500, 5000, 10000];
+const PURPOSES = ["Where most needed", "Food & shelter", "Education", "Healthcare", "Sponsor a child", "Youth empowerment"];
+
 export default function Donation() {
+  const [amount, setAmount] = useState<number>(1000);
+  const [custom, setCustom] = useState("");
+  const [purpose, setPurpose] = useState(PURPOSES[0]);
+  const [name, setName] = useState("");
+  const [method, setMethod] = useState<"mobile" | "bank">("mobile");
+  const finalAmount = custom ? Number(custom.replace(/[^0-9]/g, "")) || 0 : amount;
+  const reference = useMemo(() => `HOGA-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`, []);
+  const waText = encodeURIComponent(`Hello Home of Glory, I have donated on your website.\n\nName: ${name || "(please add your name)"}\nAmount: KES ${finalAmount ? finalAmount.toLocaleString() : "—"}\nPurpose: ${purpose}\nMethod: ${method === "mobile" ? "Mobile Money" : "Bank Transfer"}\nReference: ${reference}\n\nPlease confirm receipt. Thank you.`);
+  const inputCls = "min-h-[52px] w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-paper placeholder:text-paper/45 outline-none focus:border-gold";
+
   return (
-    <section className="overflow-hidden rounded-[2rem] bg-ink text-paper shadow-2xl">
+    <section id="donate" className="overflow-hidden rounded-[2rem] bg-ink text-paper shadow-2xl">
       <div className="grid lg:grid-cols-5">
-        <div className="relative min-h-72 lg:col-span-2">
-          <img src="/images/meals.svg" alt="Children at Home of Glory gathered for a meal" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+        <div className="relative min-h-80 lg:col-span-2">
+          <img src="/images/director.jpg" alt="Apostle George Owino, Director of Home of Glory, with the children and donated supplies" className="absolute inset-0 h-full w-full object-cover object-[52%_15%]" loading="lazy" decoding="async" width={800} height={600} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
           <div className="absolute bottom-0 p-7 md:p-9">
-            <p className="eyebrow !text-gold mb-3">Give with confidence</p>
+            <p className="eyebrow !text-gold mb-3">Donate here · Give with confidence</p>
             <h2 className="font-display text-4xl md:text-5xl text-balance">Your gift becomes food, school &amp; shelter.</h2>
+            <p className="mt-3 text-paper/80">Apostle George Owino, Director &amp; Founder, with the children of HOGA. Everything happens on this page — choose your gift, pay using the official details, then confirm with us on WhatsApp.</p>
           </div>
         </div>
         <div className="p-7 md:p-10 lg:col-span-3">
-          <div className="grid gap-5 md:grid-cols-2">
-            <article className="rounded-3xl bg-white/[0.07] border border-white/10 p-6">
-              <Smartphone className="h-7 w-7 text-gold" />
-              <h3 className="mt-4 font-serif text-3xl">Mobile Money</h3>
+          <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-gold">Step 1 · Choose your gift</p>
+          <div className="mt-4 flex flex-wrap gap-2.5" role="group" aria-label="Donation amount in Kenyan shillings">
+            {AMOUNTS.map((a) => (
+              <button key={a} type="button" onClick={() => { setAmount(a); setCustom(""); }} aria-pressed={!custom && amount === a} className={`min-h-[52px] rounded-full px-5 py-3 font-semibold transition ${!custom && amount === a ? "bg-gold text-ink shadow-lg" : "bg-white/10 text-paper ring-1 ring-white/20 hover:bg-white/20"}`}>KES {a.toLocaleString()}</button>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <label className="grid gap-2 text-sm font-medium">Other amount (KES)<input value={custom} onChange={(e) => setCustom(e.target.value)} inputMode="numeric" placeholder="e.g. 3000" className={inputCls} /></label>
+            <label className="grid gap-2 text-sm font-medium">Purpose<select value={purpose} onChange={(e) => setPurpose(e.target.value)} className={`${inputCls} [&>option]:text-ink`}>{PURPOSES.map((p) => <option key={p}>{p}</option>)}</select></label>
+            <label className="grid gap-2 text-sm font-medium">Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="For our thank-you" autoComplete="name" className={inputCls} /></label>
+          </div>
+
+          <p className="mt-9 font-mono text-[10px] tracking-[0.28em] uppercase text-gold">Step 2 · Pay {finalAmount ? `KES ${finalAmount.toLocaleString()}` : ""} using official details</p>
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            <article className={`rounded-3xl border p-6 transition ${method === "mobile" ? "border-gold bg-gold/10" : "border-white/10 bg-white/[0.07]"}`}>
+              <button type="button" onClick={() => setMethod("mobile")} aria-pressed={method === "mobile"} className="flex w-full items-center justify-between text-left">
+                <span className="flex items-center gap-3"><Smartphone className="h-7 w-7 text-gold" /><span className="font-serif text-3xl">Mobile Money</span></span>{method === "mobile" && <Check className="h-6 w-6 text-gold" />}
+              </button>
               <p className="mt-2 text-paper/70">M-Pesa / Airtel Money / WorldRemit</p>
               <dl className="mt-5 space-y-3 text-sm">
                 <div><dt className="text-paper/55">Name</dt><dd className="font-semibold">{DONATION.mobileName}</dd></div>
@@ -35,9 +63,10 @@ export default function Donation() {
               </dl>
               <div className="mt-5"><CopyButton value="+254718464449" label="mobile money number" /></div>
             </article>
-            <article className="rounded-3xl bg-white/[0.07] border border-white/10 p-6">
-              <Landmark className="h-7 w-7 text-gold" />
-              <h3 className="mt-4 font-serif text-3xl">Bank Transfer</h3>
+            <article className={`rounded-3xl border p-6 transition ${method === "bank" ? "border-gold bg-gold/10" : "border-white/10 bg-white/[0.07]"}`}>
+              <button type="button" onClick={() => setMethod("bank")} aria-pressed={method === "bank"} className="flex w-full items-center justify-between text-left">
+                <span className="flex items-center gap-3"><Landmark className="h-7 w-7 text-gold" /><span className="font-serif text-3xl">Bank Transfer</span></span>{method === "bank" && <Check className="h-6 w-6 text-gold" />}
+              </button>
               <p className="mt-2 text-paper/70">{DONATION.bank}</p>
               <dl className="mt-5 space-y-3 text-sm">
                 <div><dt className="text-paper/55">Account name</dt><dd className="font-semibold">{DONATION.bankName}</dd></div>
@@ -48,9 +77,14 @@ export default function Donation() {
               <div className="mt-5"><CopyButton value={DONATION.account} label="bank account number" /></div>
             </article>
           </div>
-          <div className="mt-6 flex flex-col gap-4 rounded-3xl border border-gold/30 bg-gold/10 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex gap-3 text-paper/80"><Building2 className="mt-1 h-5 w-5 shrink-0 text-gold" /><span>After giving, email <a className="font-semibold text-paper underline" href="mailto:homeofgloryalone@gmail.com">homeofgloryalone@gmail.com</a> with your name and amount so we can thank you and account for your gift.</span></p>
-            <a href={DONATION.link} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-ink hover:bg-paper">Donation page <ArrowUpRight className="h-4 w-4" /></a>
+
+          <div className="mt-6 rounded-3xl border border-gold/30 bg-gold/10 p-6">
+            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-gold">Step 3 · Confirm your gift</p>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="flex gap-3 text-paper/85"><ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-gold" /><span>Your reference is <strong className="text-paper">{reference}</strong>. After paying, tap below — WhatsApp opens to <strong className="text-paper">{WHATSAPP.local}</strong> with your gift details ready to send, so we can thank you and account for every shilling. You can also email <a className="font-semibold text-paper underline" href="mailto:homeofgloryalone@gmail.com">homeofgloryalone@gmail.com</a>.</span></p>
+              <a href={`${WHATSAPP.href}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-4 font-bold text-white shadow-lg transition hover:scale-[1.02]"><MessageCircle className="h-5 w-5" /> Confirm on WhatsApp</a>
+            </div>
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-paper/60"><Heart className="h-4 w-4 text-gold" /> Registered CBO · Serial CBO 0025731 · Reg. DSD/42/241/02/210510 · <Building2 className="h-4 w-4" /> East Reru, West Seme, Kisumu County</p>
           </div>
         </div>
       </div>

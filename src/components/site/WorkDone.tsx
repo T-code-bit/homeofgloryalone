@@ -60,7 +60,7 @@ export default function WorkDone() {
               <img
                 src="/images/home.svg"
                 alt="Children and caregivers outside the Home of Glory building with donated supplies"
-                className="h-72 w-full object-cover lg:h-80"
+                className="h-72 w-full object-cover object-[50%_25%] lg:h-80"
                 width={800}
                 height={600}
                 loading="lazy"
