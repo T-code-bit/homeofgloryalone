@@ -3,6 +3,7 @@ import { ArrowUpRight, Calendar, MapPin, ShieldCheck, Users } from "lucide-react
 import Layout, { ORG } from "@/components/site/Layout";
 import { IMPACT, VISION, MISSION } from "@/lib/hoga";
 import Team from "@/components/site/Team";
+import Videos from "@/components/site/Videos";
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [
     { title: "About — Home of Glory Orphanage (HOGA)" },
@@ -39,6 +40,7 @@ function About() {
         <Link to="/support" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3.5 text-sm hover:bg-royal transition">Support Our Work <ArrowUpRight className="h-4 w-4" /></Link>
       </div>
     </div></section>
+    <Videos />
     <Team />
     <section className="container-page py-16 md:py-24">
       <div className="overflow-hidden rounded-[2rem] shadow-2xl"><img src="/images/learning.svg" alt="Children at Home of Glory concentrating on their schoolwork" className="h-80 md:h-[28rem] w-full object-cover" width={960} height={720} loading="lazy" decoding="async" /></div>

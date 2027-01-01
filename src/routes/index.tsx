@@ -4,6 +4,7 @@ import Layout, { ORG } from "@/components/site/Layout";
 import { IMPACT, PROGRAMMES, VISION, MISSION } from "@/lib/hoga";
 import Team from "@/components/site/Team";
 import Donation from "@/components/site/Donation";
+import Videos from "@/components/site/Videos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,6 +65,7 @@ function Home() {
             </article>); })}
         </div>
       </div></section>
+      <Videos />
       <Team compact />
       <section className="container-page py-20 md:py-28 grid gap-12 md:grid-cols-2 items-center">
         <div className="overflow-hidden rounded-[2rem] shadow-2xl order-2 md:order-1"><img src="/images/hero.jpg" alt="Life at Home of Glory Orphanage" className="h-full w-full object-cover" width={720} height={405} loading="lazy" decoding="async" /></div>

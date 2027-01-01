@@ -39,3 +39,13 @@ export const DONATION = {
   bankCode: "11000",
   district: "Kisumu, Kenya",
 };
+
+export const YOUTUBE_CHANNEL = "https://www.youtube.com/@HomeofGloryAlone";
+export const VIDEOS = [
+  { id: "8PoU9dy9RYg", title: "Home of Glory Orphanage Children", note: "Meet the children of HOGA." },
+  { id: "JMIXFjrXbkg", title: "Home of Glory Alone Organization", note: "Our story and the work we do." },
+  { id: "KsL3YsY5WZA", title: "Home of Glory Orphanage", note: "Life at the home in East Reru." },
+  { id: "pDF1TQ62j-c", title: "Children Reciting a Poem", note: "Our children sharing their voices." },
+  { id: "AD1W11DwuYw", title: "Welcoming Our Visitors", note: "The children welcome friends of HOGA." },
+  { id: "xhGKidnHT4U", title: "Home of Glory Orphanage Farmers", note: "Farming and livelihood skills at HOGA." },
+];
