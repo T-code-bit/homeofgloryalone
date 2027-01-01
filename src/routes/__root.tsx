@@ -1,35 +1,31 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import Layout from "@/components/site/Layout";
 
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <Layout>
+      <section className="container-page py-24 md:py-32 text-center">
+        <p className="eyebrow mb-4">Page not found</p>
+        <h1 className="font-display text-6xl md:text-8xl">404</h1>
+        <p className="mt-5 mx-auto max-w-md text-lg text-muted-foreground">
+          The page you are looking for does not exist or has been moved.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/" className="inline-flex min-h-[52px] items-center rounded-full bg-ink px-7 py-3.5 font-semibold text-paper transition hover:bg-royal">Go home</Link>
+          <Link to="/support" className="inline-flex min-h-[52px] items-center rounded-full border-2 border-hairline px-7 py-3.5 font-semibold transition hover:border-royal">Support a Child</Link>
         </div>
-      </div>
-    </div>
+      </section>
+    </Layout>
   );
 }
 
@@ -72,7 +68,7 @@ function ErrorComponent({ error: rawError, reset }: { error: unknown; reset: () 
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -104,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/images/logo-icon.png", type: "image/png" },
@@ -131,65 +127,5 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  // premium-animations-2026-12-29: IntersectionObserver scroll reveal (no-op for reduced motion / no IO, content stays visible)
-  useEffect(() => {
-    try {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-      document.documentElement.classList.add("anim-ready");
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry, i) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target as HTMLElement;
-            const delay = Math.min(i, 5) * 70;
-            el.style.setProperty("--d", `${delay}ms`);
-            el.classList.add("in");
-            io.unobserve(el);
-            window.setTimeout(() => {
-              el.classList.remove("reveal", "in");
-              el.style.removeProperty("--d");
-            }, 1150 + delay);
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
-      );
-      const scan = () => {
-        document
-          .querySelectorAll<HTMLElement>("main section:not(:first-of-type) h2, main section:not(:first-of-type) blockquote, main article, main div.group")
-          .forEach((el) => {
-            if (el.dataset.premiumSeen) return;
-            if (el.closest('[class*="animate-marquee"]')) return;
-            el.dataset.premiumSeen = "1";
-            if (el.tagName === "DIV") el.classList.add("premium-card");
-            el.classList.add("reveal");
-            io.observe(el);
-          });
-      };
-      scan();
-      const mo = new MutationObserver(scan);
-      mo.observe(document.body, { childList: true, subtree: true });
-      // Safety net: content must never stay hidden if the observer misses
-      // an element (fast scroll, headless, route change). Reveal anything
-      // in or near the viewport on a short interval.
-      const fallback = window.setInterval(() => {
-        document.querySelectorAll<HTMLElement>(".reveal:not(.in)").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 1.15 && r.bottom > -80) el.classList.add("in");
-        });
-      }, 500);
-      return () => { mo.disconnect(); io.disconnect(); window.clearInterval(fallback); };
-    } catch {
-      document.documentElement.classList.remove("anim-ready");
-      document.querySelectorAll(".reveal").forEach((el) => el.classList.remove("reveal"));
-    }
-  }, []);
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
-  );
+  return <Outlet />;
 }

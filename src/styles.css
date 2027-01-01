@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@source not "../src/components/ui";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -92,6 +93,11 @@
     -webkit-font-smoothing: antialiased;
   }
   img, video { max-width: 100%; }
+  section[id] { scroll-margin-top: 8.5rem; }
+  @media (min-width: 768px) { section[id] { scroll-margin-top: 10.5rem; } }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold); outline-offset: 2px;
+  }
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     font-weight: 600;
@@ -177,8 +183,6 @@
   main > section:first-of-type p { animation-delay: .22s; }
   main > section:first-of-type a { animation-delay: .32s; }
   @keyframes premium-hero { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-  .anim-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease var(--d,0ms), transform .7s cubic-bezier(.22,1,.36,1) var(--d,0ms); }
-  .anim-ready .reveal.in { opacity: 1; transform: none; }
   main a, button { transition: transform .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
   .premium-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, background-color .5s ease, color .5s ease; }
   main img:not(.absolute) { transition: transform .7s cubic-bezier(.22,1,.36,1); }
@@ -190,7 +194,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   main > section:first-of-type h1, main > section:first-of-type p, main > section:first-of-type a { animation: none !important; }
   .animate-marquee, .animate-marquee-gallery { animation: none !important; }
 }

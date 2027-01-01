@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart } from "lucide-react";
 import Layout, { ORG } from "@/components/site/Layout";
-import { IMPACT, PROGRAMMES, VISION, MISSION, WHY_PARTNER, HISTORY, DONATION } from "@/lib/hoga";
+import { IMPACT, PROGRAMMES, VISION, MISSION, WHY_PARTNER, HISTORY } from "@/lib/hoga";
 import Team from "@/components/site/Team";
 import WorkDone from "@/components/site/WorkDone";
 import Donation from "@/components/site/Donation";
@@ -28,7 +28,7 @@ function Home() {
         <img src="/images/director.jpg" alt="Apostle George Owino smiling with the children and caregivers at Home of Glory Orphanage" className="absolute inset-0 h-full w-full object-cover object-[50%_28%] saturate-[1.08] contrast-[1.03]" width={800} height={600} fetchPriority="high" />
         {/* Only a gentle shade at the very bottom so the welcome panel sits well */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true" />
-        <div className="relative container-page w-full pb-6 pt-[38svh] sm:pt-72 md:pb-12 md:pt-80 [@media(max-height:500px)]:pt-36 [@media(max-height:500px)]:pb-6">
+        <div className="relative container-page w-full pb-6 pt-[30svh] sm:pt-56 md:pb-12 md:pt-64 [@media(max-height:500px)]:pt-36 [@media(max-height:500px)]:pb-6">
           <div className="max-w-3xl rounded-[2rem] border border-white/25 bg-[#07332e]/78 p-5 text-white shadow-2xl backdrop-blur-md sm:p-8 md:p-10">
             <div className="flex items-center gap-3 text-gold mb-5"><span className="h-px w-10 bg-gold" />
               <span className="font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase">Welcome to Home of Glory · East Reru, Kisumu County</span></div>
@@ -38,11 +38,6 @@ function Home() {
               <Link to="/support" className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-[#e85d2a] text-white px-7 py-3.5 text-sm font-semibold shadow-xl hover:bg-gold hover:text-ink transition">Support a Child <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" /></Link>
               <Link to="/programmes" className="inline-flex min-h-[52px] items-center gap-3 rounded-full border-2 border-white/40 bg-white/10 backdrop-blur px-7 py-3.5 text-sm font-semibold text-white hover:bg-white hover:text-ink transition">Our Programmes</Link>
             </div>
-            <a href="/support#donate" className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-5 py-4 text-white shadow-xl ring-1 ring-white/40 transition hover:scale-[1.01]" aria-label={`Donate by M-PESA to ${DONATION.mpesaLocal}`}>
-              <span className="font-display text-3xl leading-none">M-PESA</span>
-              <span className="font-display text-2xl leading-none tracking-wide sm:text-3xl">{DONATION.mpesaLocal}</span>
-              <span className="text-sm font-semibold text-white/90">Send Money · {DONATION.mobileName} · Tap to donate →</span>
-            </a>
             <div className="mt-7 grid grid-cols-4 gap-3 md:gap-5 border-t border-white/20 pt-6">
               {IMPACT.map((s) => (<div key={s.label}><div className="font-display text-2xl md:text-4xl text-gold">{s.value}</div><div className="mt-1 text-[10px] leading-tight md:text-sm font-medium text-white/80">{s.label}</div></div>))}
             </div>

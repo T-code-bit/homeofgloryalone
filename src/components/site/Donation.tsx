@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Building2, Check, Copy, Heart, Landmark, ShieldCheck, Smartphone } from "lucide-react";
 import { DONATION, WHATSAPP } from "@/lib/hoga";
 import { BrandIcon } from "@/components/site/SocialLinks";
@@ -6,7 +6,7 @@ import { BrandIcon } from "@/components/site/SocialLinks";
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <button type="button" aria-label={`Copy ${label}`} onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-royal hover:text-royal">
+    <button type="button" aria-label={`Copy ${label}`} onClick={async () => { try { await navigator.clipboard.writeText(value); } catch { const ta=document.createElement("textarea"); ta.value=value; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch{} ta.remove(); } setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-royal hover:text-royal">
       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? "Copied" : "Copy"}
     </button>
   );
@@ -22,9 +22,11 @@ export default function Donation() {
   const [name, setName] = useState("");
   const [method, setMethod] = useState<"mobile" | "bank">("mobile");
   const finalAmount = custom ? Number(custom.replace(/[^0-9]/g, "")) || 0 : amount;
-  const reference = useMemo(() => `HOGA-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`, []);
+  // Generated after mount only: a random value during SSR breaks hydration.
+  const [reference, setReference] = useState("HOGA-2027-XXXXXX");
+  useEffect(() => { setReference(`HOGA-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`); }, []);
   const waText = encodeURIComponent(`Hello Home of Glory, I have donated on your website.\n\nName: ${name || "(please add your name)"}\nAmount: KES ${finalAmount ? finalAmount.toLocaleString() : "—"}\nPurpose: ${purpose}\nMethod: ${method === "mobile" ? "M-PESA" : "Bank Transfer"}\nReference: ${reference}\n\nPlease confirm receipt. Thank you.`);
-  const inputCls = "min-h-[52px] w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-paper placeholder:text-paper/45 outline-none focus:border-gold";
+  const inputCls = "min-h-[52px] w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-base text-paper placeholder:text-paper/45 outline-none focus:border-gold";
 
   return (
     <section id="donate" className="overflow-hidden rounded-[2rem] bg-ink text-paper shadow-2xl">
@@ -33,7 +35,6 @@ export default function Donation() {
           <img src="/images/director.jpg" alt="Apostle George Owino, Director of Home of Glory, with the children and donated supplies" className="absolute inset-0 h-full w-full object-cover object-[52%_15%]" loading="lazy" decoding="async" width={800} height={600} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
           <div className="absolute bottom-0 p-7 md:p-9">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#00a651] px-4 py-2 font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-white shadow-lg">Donate by M-PESA · {DONATION.mpesaLocal}</p>
             <h2 className="font-display text-4xl md:text-5xl text-balance">Your gift becomes food, school &amp; shelter.</h2>
             <p className="mt-3 text-paper/80">Apostle George Owino, Director &amp; Founder, with the children of HOGA. Everything happens on this page — choose your gift, pay using the official details, then confirm with us on WhatsApp.</p>
           </div>

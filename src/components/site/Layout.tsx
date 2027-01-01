@@ -29,15 +29,7 @@ const nav = [
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { location } = useRouterState();
-  const isHome = location.pathname === "/";
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -45,14 +37,13 @@ function Header() {
     window.addEventListener("keydown", onKey);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [open]);
-  const solid = true;
-  return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink" : "bg-gradient-to-b from-black/60 via-black/30 to-transparent text-paper"}`}>
+  return (<>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink`}>
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:gap-4 h-28 md:h-36">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
-          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[76vw] sm:max-w-[70vw] lg:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500 ${solid ? "" : "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"}`} width={820} height={204} />
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[76vw] sm:max-w-[70vw] lg:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500`} width={820} height={204} />
           <span className="min-w-0 leading-tight hidden 2xl:block">
-            <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase ${solid ? "text-muted-foreground" : "text-paper/70"}`}>Registered CBO · Kisumu County</span>
+            <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase text-muted-foreground`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
           </span>
         </Link>
@@ -60,7 +51,7 @@ function Header() {
           {nav.map((l) => (
             <Link key={l.to} to={l.to} className="text-sm hover:opacity-70 transition" activeProps={{ className: "text-sm underline underline-offset-8 decoration-1" }} activeOptions={{ exact: l.to === "/" }}>{l.label}</Link>
           ))}
-          <Link to="/support" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm transition group ${solid ? "bg-ink text-paper hover:bg-royal" : "bg-paper text-ink hover:bg-gold"}`}>
+          <Link to="/support" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm transition group bg-ink text-paper hover:bg-royal`}>
             Donate <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
           </Link>
         </nav>
@@ -70,32 +61,30 @@ function Header() {
           <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-500 ${open ? "w-6 -translate-y-[7.5px] -rotate-45" : "w-6"}`} />
         </button>
       </div>
-      <div aria-hidden={!open} className={`lg:hidden fixed inset-0 z-[60] transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}>
+    </header>
+      <div aria-hidden={!open} className={`lg:hidden fixed inset-0 z-[45] transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/50 backdrop-blur-sm transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
         <nav aria-label="Site menu" className={`absolute inset-y-0 right-0 flex w-[88vw] max-w-sm flex-col overflow-y-auto bg-[linear-gradient(165deg,#06231f_0%,#0a3d34_45%,#0e6b57_100%)] text-paper shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-300/20 blur-3xl" />
-          <div className="relative px-7 pt-32 pb-4">
-            <img src="/images/logo.png" alt="Home of Glory Alone (HOGA)" className="h-16 w-auto max-w-full object-contain object-left brightness-0 invert" width={820} height={204} />
-            <p className="mt-3 font-mono text-[9px] tracking-[0.26em] uppercase text-gold">A home of hope, love &amp; a brighter future</p>
+          <div className="relative px-7 pt-[7.75rem] pb-2">
+            <p className="font-mono text-[9px] tracking-[0.26em] uppercase text-gold">A home of hope, love &amp; a brighter future</p>
           </div>
           <div className="relative flex flex-col px-4">
             {nav.map((l, i) => (
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}
                 style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
-                className={`group flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-all duration-500 hover:bg-white/10 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
+                className={`group flex items-center gap-4 rounded-2xl px-4 py-2.5 transition-all duration-500 hover:bg-white/10 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
                 activeProps={{ className: "group flex items-center gap-4 rounded-2xl px-4 py-3.5 bg-white/10 ring-1 ring-gold/50" }} activeOptions={{ exact: l.to === "/" }}>
                 <span className="font-mono text-[10px] tracking-widest text-gold">0{i + 1}</span>
-                <span className="flex-1 font-serif text-[26px] leading-none">{l.label}</span>
+                <span className="flex-1 font-serif text-2xl leading-none">{l.label}</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition group-hover:bg-gold group-hover:text-ink"><ArrowUpRight className="h-4 w-4" /></span>
               </Link>
             ))}
           </div>
-          <div className={`relative px-7 pt-6 pb-10 transition-all delay-500 duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
-            <a href="/support#donate" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-5 py-4 text-white shadow-lg" aria-label={`Donate by M-PESA to ${DONATION.mpesaLocal}`}>
-              <span className="flex items-center gap-2 font-display text-2xl leading-none"><Heart className="h-5 w-5 fill-current" />M-PESA</span>
-              <span className="font-display text-2xl leading-none tracking-wide">{DONATION.mpesaLocal}</span>
-              <span className="w-full text-sm font-semibold text-white/90">Send Money · {DONATION.mobileName}</span>
+          <div className={`relative px-7 pt-4 pb-8 transition-all delay-500 duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+            <a href="/support#donate" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="mb-5 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gold px-5 py-3.5 font-semibold text-ink shadow-lg">
+              <Heart className="h-5 w-5 fill-current" /> Donate to HOGA
             </a>
             <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-paper/60 mb-4">Follow Home of Glory</p>
             <SocialLinks />
@@ -103,8 +92,7 @@ function Header() {
           </div>
         </nav>
       </div>
-    </header>
-  );
+  </>);
 }
 
 function Footer() {
@@ -131,7 +119,7 @@ function Footer() {
           <ul className="space-y-3 text-paper/85">
             <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold shrink-0" /><span>{ORG.address}</span></li>
             <li className="flex items-start gap-3"><Phone className="h-4 w-4 mt-1 text-gold shrink-0" /><span><a href="tel:+254718464449">{ORG.phone}</a><br /><a href="tel:+254787119399">{ORG.phone2}</a></span></li>
-            <li><a href="/support#donate" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-[linear-gradient(135deg,#00c853,#00a651_55%,#007a3d)] px-4 py-3 text-white shadow-lg"><span className="font-display text-2xl leading-none">M-PESA</span><span className="font-display text-xl leading-none tracking-wide">{DONATION.mpesaLocal}</span><span className="w-full text-xs font-semibold text-white/90">Donate · Send Money · {DONATION.mobileName}</span></a></li>
+            <li className="flex items-start gap-3"><Heart className="h-4 w-4 mt-1 text-gold shrink-0" /><a href="/support#donate" className="underline decoration-gold/60 underline-offset-4 hover:text-gold">Donate — M-PESA {DONATION.mpesaLocal}</a></li>
             <li className="flex items-start gap-3"><BrandIcon label="WhatsApp" className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">WhatsApp {ORG.whatsapp}</a></li>
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold shrink-0" /><a href={`mailto:${ORG.email}`} className="break-all">{ORG.email}</a></li>
           </ul>
@@ -179,6 +167,13 @@ function WhatsAppFab() {
 export default function Layout({ children }: { children: ReactNode }) {
   const { location } = useRouterState();
   const isHome = location.pathname === "/";
-  useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) { const t = setTimeout(() => el.scrollIntoView({ behavior: "auto", block: "start" }), 60); return () => clearTimeout(t); }
+    }
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
   return (<><Header /><main className={isHome ? "" : "pt-32 md:pt-40"}>{children}</main><Footer /><WhatsAppFab /></>);
 }

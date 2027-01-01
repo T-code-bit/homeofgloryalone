@@ -20,6 +20,7 @@ const ways=[
 function Support(){
   const [state,setState]=useState<"idle"|"sending"|"done"|"error">("idle");
   const [reference,setReference]=useState("");
+  const [waLink,setWaLink]=useState("");
   const [error,setError]=useState("");
   async function onSubmit(e:FormEvent<HTMLFormElement>){
     e.preventDefault(); setState("sending"); setError("");
@@ -29,15 +30,15 @@ function Support(){
       const res=await submitEnquiry({data});
       setReference(res.reference); setState("done");
       const text=encodeURIComponent(`Hello Home of Glory, I am ${data.name}. I would like to: ${data.interest}. ${data.message} (Ref: ${res.reference})`);
-      window.open(`https://wa.me/254787119399?text=${text}`,"_blank","noopener");
-    }catch(err){ setState("error"); setError(err instanceof Error?err.message:"Something went wrong. Please WhatsApp us instead."); }
+      setWaLink(`https://wa.me/254787119399?text=${text}`);
+    }catch{ setState("error"); setError("We could not send the enquiry just now. Please check your details and try again, or WhatsApp us on 0787 119 399."); }
   }
   const input="w-full rounded-xl border border-hairline bg-white px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-royal";
   return (<Layout>
     <section className="container-page py-16 md:py-24">
       <p className="eyebrow mb-4">Support HOGA</p>
       <h1 className="font-display text-5xl md:text-7xl text-balance max-w-4xl">Support a child. <span className="text-royal">Restore hope.</span></h1>
-      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support keeps 150 children fed, sheltered, educated and protected, and empowers 100 youths toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. You can give securely using the official payment details below, or send an enquiry first.</p>
+      <p className="mt-8 max-w-3xl text-lg md:text-xl text-muted-foreground leading-relaxed">Your support cares for the 65 children in our home today, within a wider reach of 150 children rescued and supported and 100 youths empowered toward independent futures. Tell us how you would like to help — we will continue the conversation on WhatsApp. You can give securely using the official payment details below, or send an enquiry first.</p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {ways.map((w)=>(<article key={w.title} className="overflow-hidden rounded-3xl bg-paper-2"><img src={w.img} alt={w.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" /><div className="p-7"><w.icon className="h-7 w-7 text-royal mb-4" /><h2 className="font-serif text-3xl">{w.title}</h2><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></div></article>))}
       </div>
@@ -58,7 +59,8 @@ function Support(){
             <div className="rounded-3xl bg-paper-2 p-8 text-center">
               <CheckCircle2 className="h-12 w-12 text-royal mx-auto mb-4" />
               <h2 className="font-serif text-3xl">Thank you — enquiry received.</h2>
-              <p className="mt-3 text-muted-foreground">Your reference is <strong className="text-ink">{reference}</strong>. We have opened WhatsApp so you can complete your message to {ORG.whatsapp}.</p>
+              <p className="mt-3 text-muted-foreground">Your reference is <strong className="text-ink">{reference}</strong>. Tap below to complete your message to us on WhatsApp {ORG.whatsapp}.</p>
+              {waLink && <a href={waLink} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#128c7e] px-7 py-3.5 font-semibold text-white shadow-lg transition hover:bg-[#25d366]">Continue on WhatsApp <ArrowUpRight className="h-4 w-4" /></a>}
             </div>
           ) : (
             <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl bg-paper-2 p-6 md:p-8">
