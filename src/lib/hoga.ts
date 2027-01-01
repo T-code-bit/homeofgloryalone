@@ -25,7 +25,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory", caption: "Poultry keeping at the home \u2014 a practical livelihood skill for vulnerable youths." },
-      { img: "/images/chickens.svg", alt: "Chickens being raised at Home of Glory", caption: "Chickens raised at HOGA support both meals and training toward self-reliance." },
+      { img: "/images/wa-cassava.svg", alt: "Freshly harvested cassava at Home of Glory", caption: "Farming at HOGA — cassava harvests feed the home and teach livelihood skills." },
     ],
   },
   {
@@ -64,7 +64,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/fruit.svg", alt: "Young children enjoying fresh watermelon", caption: "Healthy and happy \u2014 good nutrition strengthens every child." },
-      { img: "/images/watermelon.svg", alt: "Children sharing watermelon together", caption: "Sharing food and friendship \u2014 care without stigma at HOGA." },
+      { img: "/images/wa-gathering.svg", alt: "Community gathering in West Seme", caption: "Community gathering and awareness — health, hope and truth shared with love." },
     ],
   },
   {
@@ -90,7 +90,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/girl.svg", alt: "A young girl in her yellow dress", caption: "Every child has a name \u2014 a young girl growing in confidence at HOGA." },
-      { img: "/images/children.jpg", alt: "Children waving and smiling at the home", caption: "Girls and boys alike, loved and believed in \u2014 free to dream big." },
+      { img: "/images/wa-women.svg", alt: "Women and caregivers of the Home of Glory community", caption: "Women of the HOGA community — caregivers and mothers standing strong together." },
     ],
   },
   {
@@ -116,7 +116,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/education.svg", alt: "Children in uniform learning with exercise books", caption: "Uniformed and ready \u2014 guidance that keeps young people in school." },
-      { img: "/images/welcome-kids.svg", alt: "Apostle George Owino with the children of Home of Glory", caption: "Trusted guidance \u2014 mentorship and discipleship for every young person." },
+      { img: "/images/wa-guidance.svg", alt: "Children seated together listening to guidance at Home of Glory", caption: "Seated together for guidance — mentorship and discipleship for every young person." },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const OUR_WORK = [
     ],
     images: [
       { img: "/images/welcome-clear.svg", alt: "Children waving and smiling in welcome", caption: "Karibu \u2014 welcome home. Every DREAM child is received into family." },
-      { img: "/images/hero.jpg", alt: "Apostle George Owino with children and donated supplies", caption: "A family at Home of Glory \u2014 care, supplies and love in East Reru." },
+      { img: "/images/wa-family.svg", alt: "The whole Home of Glory family gathered outside the home", caption: "The whole HOGA family gathered at home in East Reru — one family, many dreams." },
     ],
   },
 ];
