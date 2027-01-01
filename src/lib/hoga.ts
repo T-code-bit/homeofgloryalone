@@ -15,15 +15,123 @@ export const PROGRAMMES = [
 ];
 
 export const OUR_WORK = [
-  { id: "economic-empowerment", title: "Economic Empowerment", text: "Practical livelihood skills — including poultry keeping and farming at the home — help vulnerable youths and families in West Seme build income, confidence and independence.", img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory, a practical livelihood skill" },
-  { id: "food-and-health-programs", title: "Food And Health Programs", text: "Nutritious meals, clothing, shelter, hygiene and healthcare are the daily foundation for the 65 children in our care, with medical support when a child needs it.", img: "/images/meals.svg", alt: "Children at Home of Glory gathered for a meal with their plates" },
-  { id: "gender-based-violence", title: "Gender Based Violence", text: "A safe, loving home, child protection and safeguarding stand at the centre of HOGA. We protect children from abuse, neglect and exploitation, and walk with the vulnerable toward safety and dignity.", img: "/images/home.svg", alt: "Children and caregivers outside the Home of Glory building" },
-  { id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", text: "We serve people affected by HIV/AIDS alongside orphaned and vulnerable children, encouraging healthy living, good nutrition, care and hope without stigma.", img: "/images/fruit.svg", alt: "Young children at Home of Glory enjoying fresh watermelon" },
-  { id: "education-support", title: "Education Support", text: "We keep orphaned and vulnerable children in school and support their learning with books, uniforms, school fees, tutoring and mentoring toward independent futures.", img: "/images/classroom.svg", alt: "Children learning at their desks in class at Home of Glory" },
-  { id: "women-empowerment", title: "Women Empowerment", text: "Caregivers, mothers and young women are part of the HOGA family. Through mentorship, life skills and community programmes, women are encouraged toward confidence and self-reliance.", img: "/images/girl.svg", alt: "A young girl in a yellow dress at Home of Glory" },
-  { id: "mental-health", title: "Mental Health", text: "Counselling, mentorship, spiritual care, play and a loving family environment help children heal, restore hope and grow in confidence.", img: "/images/play.svg", alt: "Children playing and laughing together in the pool" },
-  { id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", text: "Age-appropriate guidance, discipleship and life-skills teaching help young people understand their health, make wise choices and grow with dignity and respect.", img: "/images/education.svg", alt: "Children in uniform learning together with their exercise books" },
-  { id: "dream-child-program", title: "DREAM Child Program", text: "Our child-centred programme walks with each child through care, education, health, mentorship and faith — so every child can dream again and reach their full potential.", img: "/images/welcome-kids.svg", alt: "Apostle George Owino kneeling and waving with the children of Home of Glory" },
+  {
+    id: "economic-empowerment", title: "Economic Empowerment", img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory, a practical livelihood skill",
+    text: "Practical livelihood skills \u2014 including poultry keeping and farming at the home \u2014 help vulnerable youths and families in West Seme build income, confidence and independence.",
+    prose: [
+      "Poverty is one of the roots of vulnerability in East Reru and the wider West Seme community. When a family cannot earn, children miss school, meals become uncertain and young people lose hope. Our Economic Empowerment work answers that root: we teach practical, hands-on livelihood skills that a young person or caregiver can start small, grow steadily and one day call their own.",
+      "At the home, poultry keeping and farming are living classrooms. Vulnerable youths learn how to rear chickens, care for them daily, keep simple records and understand how a small flock becomes food on the table and income in the pocket. The same discipline \u2014 waking early, feeding, cleaning, watching for sickness \u2014 builds the work ethic and confidence that every employer and every business needs.",
+      "With 100 vulnerable youths empowered so far, our dream is bigger than the home's gate: young people and families across West Seme standing on their own feet, providing for their children with dignity. When you partner with this area, you are not only feeding a child today \u2014 you are helping a family earn tomorrow.",
+    ],
+    images: [
+      { img: "/images/poultry.svg", alt: "Poultry keeping at Home of Glory", caption: "Poultry keeping at the home \u2014 a practical livelihood skill for vulnerable youths." },
+      { img: "/images/chickens.svg", alt: "Chickens being raised at Home of Glory", caption: "Chickens raised at HOGA support both meals and training toward self-reliance." },
+    ],
+  },
+  {
+    id: "food-and-health-programs", title: "Food And Health Programs", img: "/images/meals.svg", alt: "Children at Home of Glory gathered for a meal with their plates",
+    text: "Nutritious meals, clothing, shelter, hygiene and healthcare are the daily foundation for the 65 children in our care, with medical support when a child needs it.",
+    prose: [
+      "A hungry child cannot learn, heal or dream. That is why food and health stand at the foundation of everything we do at Home of Glory. Every day, the 65 children currently in our care receive nutritious meals, clothing, a safe place to sleep, hygiene care and healthcare \u2014 the basic necessities that many of them had never known consistently before coming home.",
+      "Mealtimes at HOGA are family times. Children gather together, share food and friendship, and learn gratitude and good manners around the table. Beyond the plate, our staff and caregivers watch over each child's health, take them for medical checkups and treatment when they are unwell, and keep the home clean and safe so sickness does not steal their childhood.",
+      "Your support keeps this foundation strong: food in the store, medicine when a child is sick, bedding, mosquito nets, shoes and clothing. It is simple, daily, faithful work \u2014 and it is the ground on which education, healing and hope are built.",
+    ],
+    images: [
+      { img: "/images/meals.svg", alt: "Children gathered for a meal with their plates", caption: "Shared meals, shared love \u2014 children gathered together at the home." },
+      { img: "/images/lunch.svg", alt: "A child holding a plate of lunch", caption: "A full lunch plate \u2014 daily feeding, meal after meal, day after day." },
+    ],
+  },
+  {
+    id: "gender-based-violence", title: "Gender Based Violence", img: "/images/home.svg", alt: "Children and caregivers outside the Home of Glory building",
+    text: "A safe, loving home, child protection and safeguarding stand at the centre of HOGA. We protect children from abuse, neglect and exploitation, and walk with the vulnerable toward safety and dignity.",
+    prose: [
+      "Every child and every woman deserves to live free from violence, abuse and fear. In the communities we serve, gender-based violence, neglect and exploitation have left many children orphaned, wounded and without a safe place to call home. Home of Glory exists to be that safe place \u2014 a home where protection is not a slogan, but a daily practice.",
+      "Child protection and safeguarding stand at the centre of our work. Our 15 dedicated staff and 50 caregivers watch over the children, know them by name and story, and create an environment where a child can speak, be believed and be kept safe. We rescue and protect vulnerable children, then walk with them through counselling, mentorship and spiritual care as they heal.",
+      "We also speak to the wider community: dignity for women and girls, respect in the home, and responsibility for every adult. When you stand with this work, you help keep a door open for the next child or mother who needs safety \u2014 and you help build a community where violence has no home.",
+    ],
+    images: [
+      { img: "/images/home.svg", alt: "Children and caregivers outside the Home of Glory building", caption: "A safe home in East Reru \u2014 children and caregivers outside HOGA." },
+      { img: "/images/director.jpg", alt: "Apostle George Owino with the children", caption: "Led with faith and protection \u2014 Director Apostle George Owino with the children." },
+    ],
+  },
+  {
+    id: "hiv-aids-awareness", title: "HIV/AIDS Awareness", img: "/images/fruit.svg", alt: "Young children at Home of Glory enjoying fresh watermelon",
+    text: "We serve people affected by HIV/AIDS alongside orphaned and vulnerable children, encouraging healthy living, good nutrition, care and hope without stigma.",
+    prose: [
+      "HIV/AIDS has touched many families in Kisumu County, leaving children orphaned and households struggling under sickness, stigma and poverty. At Home of Glory, we serve people affected by HIV/AIDS alongside orphaned and vulnerable children \u2014 because behind every statistic is a name, a family and a future worth fighting for.",
+      "Our awareness work encourages healthy living without shame: good nutrition, hygiene, seeking care early, taking treatment faithfully and supporting one another as a community. For children in our care, regular meals, fruit, medical attention and a loving family environment strengthen both body and spirit. No child here is defined by a diagnosis or by what their family has been through.",
+      "Hope is our message. With care, knowledge and community support, people affected by HIV/AIDS can live full, dignified lives, and their children can grow up educated and empowered. Partnering with this area helps us keep that hope practical \u2014 food, healthcare, encouragement and truth spoken with love.",
+    ],
+    images: [
+      { img: "/images/fruit.svg", alt: "Young children enjoying fresh watermelon", caption: "Healthy and happy \u2014 good nutrition strengthens every child." },
+      { img: "/images/watermelon.svg", alt: "Children sharing watermelon together", caption: "Sharing food and friendship \u2014 care without stigma at HOGA." },
+    ],
+  },
+  {
+    id: "education-support", title: "Education Support", img: "/images/classroom.svg", alt: "Children learning at their desks in class at Home of Glory",
+    text: "We keep orphaned and vulnerable children in school and support their learning with books, uniforms, school fees, tutoring and mentoring toward independent futures.",
+    prose: [
+      "Education is the door out of poverty, and we are determined that no child at Home of Glory is locked out of it. Many of our children arrived having missed school, lacking uniforms and books, or carrying grief too heavy for a classroom. Our Education Support work walks them back through that door \u2014 and keeps them there.",
+      "We support school fees, uniforms, books and learning materials, and we follow up on each child's progress with tutoring, mentoring and encouragement at home. In class and at their desks, our children learn to concentrate, to read and write with confidence, and to believe that their minds are gifts worth developing. Quiet focus on schoolwork today becomes a profession, a business and a family provided for tomorrow.",
+      "From the youngest learner to the youth preparing for vocational training, education at HOGA is wrapped in love: caregivers who ask about homework, mentors who celebrate every improvement, and a family that prays for every exam. Your partnership puts a child in uniform, a book in their hands and a future within reach.",
+    ],
+    images: [
+      { img: "/images/classroom.svg", alt: "Children at their desks in class", caption: "Learning in class \u2014 children at their desks at Home of Glory." },
+      { img: "/images/learning.svg", alt: "Children concentrating on their schoolwork", caption: "Quiet focus on schoolwork \u2014 education at the heart of a brighter future." },
+    ],
+  },
+  {
+    id: "women-empowerment", title: "Women Empowerment", img: "/images/girl.svg", alt: "A young girl in a yellow dress at Home of Glory",
+    text: "Caregivers, mothers and young women are part of the HOGA family. Through mentorship, life skills and community programmes, women are encouraged toward confidence and self-reliance.",
+    prose: [
+      "When a woman is empowered, a whole family rises. At Home of Glory, caregivers, mothers and young women are not on the sidelines \u2014 they are the heartbeat of the home. The women who cook, care, counsel and pray over our children model strength and tenderness every single day, and the girls growing up here are learning that their futures are full of possibility.",
+      "Through mentorship, life skills and community programmes, we encourage women and girls toward confidence, education and self-reliance. A girl in her yellow dress today can be a teacher, a nurse, a businesswoman or a leader tomorrow \u2014 if she is protected, educated and believed in. That belief is what this home gives her, in word and in deed.",
+      "Empowering women also protects children: a mother with skills and income can feed, clothe and school her family with dignity. When you partner with Women Empowerment at HOGA, you invest in the caregivers of today and the leaders of tomorrow \u2014 and the whole community feels the difference.",
+    ],
+    images: [
+      { img: "/images/girl.svg", alt: "A young girl in her yellow dress", caption: "Every child has a name \u2014 a young girl growing in confidence at HOGA." },
+      { img: "/images/children.jpg", alt: "Children waving and smiling at the home", caption: "Girls and boys alike, loved and believed in \u2014 free to dream big." },
+    ],
+  },
+  {
+    id: "mental-health", title: "Mental Health", img: "/images/play.svg", alt: "Children playing and laughing together in the pool",
+    text: "Counselling, mentorship, spiritual care, play and a loving family environment help children heal, restore hope and grow in confidence.",
+    prose: [
+      "Many of our children carry invisible wounds: loss of parents, rejection, hunger, fear. Healing those wounds is as important as feeding the body. Our Mental Health work creates a loving family environment where a child is known, listened to and gently guided back to joy.",
+      "Counselling, mentorship and spiritual care help children name their pain and find hope again. And then there is play \u2014 laughter in the pool, games with friends, the simple freedom of being a child. Play is not a luxury here; it is therapy. It restores confidence, builds friendship and reminds every child that life can be good again.",
+      "Our staff and caregivers watch for the quiet child, the angry child, the child who has stopped dreaming \u2014 and they draw near with patience and prayer. With your support, HOGA remains a place where minds heal, hearts mend and children grow into young people of peace, purpose and strength.",
+    ],
+    images: [
+      { img: "/images/play.svg", alt: "Children playing and laughing in the pool", caption: "Joy in the pool \u2014 play restores hope and childhood." },
+      { img: "/images/swimming.svg", alt: "Children swimming and playing", caption: "Laughter and friendship \u2014 emotional healing in a loving family." },
+    ],
+  },
+  {
+    id: "sexual-and-reproductive-health", title: "Sexual & Reproductive Health", img: "/images/education.svg", alt: "Children in uniform learning together with their exercise books",
+    text: "Age-appropriate guidance, discipleship and life-skills teaching help young people understand their health, make wise choices and grow with dignity and respect.",
+    prose: [
+      "Young people who understand their health make wiser choices for their futures. At Home of Glory, Sexual & Reproductive Health education is given with care, honesty and faith \u2014 age-appropriate guidance that protects children, respects their dignity and prepares them for adult life with wisdom.",
+      "Through discipleship, mentorship and life-skills teaching \u2014 including programmes such as Genesis Design and Creative Bible Stories \u2014 our young people learn about their bodies, relationships, marriage and purity from a biblical worldview. Trusted adults answer their questions truthfully, so they are not left to learn from the street, from pressure or from pain.",
+      "This guidance protects futures: girls stay in school, boys learn respect and responsibility, and every young person grows knowing their worth. Partnering with this area helps us raise a generation that is healthy, informed and anchored in values that will carry them \u2014 and their own families one day \u2014 well.",
+    ],
+    images: [
+      { img: "/images/education.svg", alt: "Children in uniform learning with exercise books", caption: "Uniformed and ready \u2014 guidance that keeps young people in school." },
+      { img: "/images/welcome-kids.svg", alt: "Apostle George Owino with the children of Home of Glory", caption: "Trusted guidance \u2014 mentorship and discipleship for every young person." },
+    ],
+  },
+  {
+    id: "dream-child-program", title: "DREAM Child Program", img: "/images/welcome-clear.svg", alt: "Children of Home of Glory waving and smiling in welcome",
+    text: "Our child-centred programme walks with each child through care, education, health, mentorship and faith \u2014 so every child can dream again and reach their full potential.",
+    prose: [
+      "Every child who comes to Home of Glory arrives with a story \u2014 and, buried under hardship, a dream. The DREAM Child Program is our child-centred promise to walk with each one of them personally: through daily care, education, health, mentorship and faith, until that dream stands up and walks on its own.",
+      "It begins with welcome. A child is received into a family, given food, clothing, shelter and a bed of their own, and surrounded by caregivers who learn their name, their fears and their gifts. From there we build: school and tutoring for the mind, meals and healthcare for the body, counselling and discipleship for the heart, and vocational skills for the future.",
+      "With 150 children rescued and supported and 65 currently in our care, we have seen what happens when a child is loved consistently: grades rise, confidence returns, and a young person who once only survived begins to lead. Sponsor a child through DREAM, and you become part of that story \u2014 one name, one future, one dream at a time.",
+    ],
+    images: [
+      { img: "/images/welcome-clear.svg", alt: "Children waving and smiling in welcome", caption: "Karibu \u2014 welcome home. Every DREAM child is received into family." },
+      { img: "/images/hero.jpg", alt: "Apostle George Owino with children and donated supplies", caption: "A family at Home of Glory \u2014 care, supplies and love in East Reru." },
+    ],
+  },
 ];
 
 export const VISION = "A society where every child is loved, protected, educated, and empowered to achieve their full potential.";

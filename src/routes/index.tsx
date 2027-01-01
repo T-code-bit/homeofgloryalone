@@ -31,11 +31,13 @@ function Home() {
           {/* Photo — first on phone so the children's welcome is the first thing seen */}
           <figure className="relative order-1 min-h-[46svh] sm:min-h-[54svh] lg:order-2 lg:min-h-[calc(100svh-9rem)]">
             <img
-              src="/images/welcome-kids.svg"
-              alt="Apostle George Owino kneeling and waving with the children of Home of Glory Orphanage, all smiling in welcome"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_36%] saturate-[1.07]"
-              width={810}
-              height={810}
+              src="/images/welcome-clear.svg"
+              srcSet="/images/welcome-clear-sm.svg 640w, /images/welcome-clear.svg 1080w"
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              alt="Children of Home of Glory Orphanage waving and smiling in welcome, hands raised with joy"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_22%]"
+              width={1080}
+              height={1423}
               fetchPriority="high"
             />
             <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-36 bg-gradient-to-r from-[#06231f] to-transparent lg:block" />

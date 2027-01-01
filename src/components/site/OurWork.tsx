@@ -26,17 +26,29 @@ export function OurWorkGrid() {
 
 export function OurWorkSections() {
   return (
-    <div className="flex flex-col gap-14 md:gap-20">
+    <div className="flex flex-col gap-16 md:gap-24">
       {OUR_WORK.map((area, i) => (
         <section key={area.id} id={area.id} className="scroll-mt-36 md:scroll-mt-44">
-          <div className={`grid items-center gap-8 md:grid-cols-2 md:gap-14 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-            <div className="overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-hairline">
-              <img src={area.img} alt={area.alt} className="aspect-[4/3] w-full object-cover object-[50%_25%]" loading="lazy" decoding="async" />
+          <div className={`grid items-start gap-8 md:grid-cols-2 md:gap-14 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+            <div className="flex flex-col gap-4 sm:gap-5">
+              {area.images.map((im) => (
+                <figure key={im.img} className="group overflow-hidden rounded-[1.5rem] bg-white shadow-lg ring-1 ring-hairline">
+                  <div className="overflow-hidden">
+                    <img src={im.img} alt={im.alt} loading="lazy" decoding="async"
+                      className="aspect-[16/10] w-full object-cover object-[50%_25%] transition duration-700 group-hover:scale-[1.04]" />
+                  </div>
+                  <figcaption className="px-4 py-3 text-[13px] font-medium leading-snug text-ink/70">{im.caption}</figcaption>
+                </figure>
+              ))}
             </div>
             <div>
-              <p className="eyebrow mb-3">Our Work · 0{i + 1} of 09</p>
+              <p className="eyebrow mb-3">Our Work · {String(i + 1).padStart(2, "0")} of 09</p>
               <h2 className="font-display text-4xl md:text-5xl text-balance">{area.title}</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{area.text}</p>
+              <div className="mt-5 space-y-4">
+                {area.prose.map((para, pi) => (
+                  <p key={pi} className={`leading-relaxed text-muted-foreground ${pi === 0 ? "text-lg text-ink/80" : ""}`}>{para}</p>
+                ))}
+              </div>
               <Link to="/support" className="mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition hover:bg-royal">
                 Partner With Us <ArrowUpRight className="h-4 w-4" />
               </Link>

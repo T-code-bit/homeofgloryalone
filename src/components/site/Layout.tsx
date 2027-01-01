@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Mail, Phone, MapPin, Heart, ChevronDown, X } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin, Heart, ChevronDown } from "lucide-react";
 import { WHATSAPP, OUR_WORK } from "@/lib/hoga";
 import SocialLinks, { BrandIcon } from "@/components/site/SocialLinks";
 
@@ -42,7 +42,7 @@ function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-paper/95 backdrop-blur-xl border-b border-hairline text-ink`}>
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:gap-4 h-28 md:h-36">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Home of Glory Orphanage home">
-          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[76vw] sm:max-w-[70vw] lg:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500`} width={820} height={204} />
+          <img src="/images/logo.png" alt="Home of Glory Alone (HOGA) logo" className={`h-24 sm:h-28 md:h-28 max-w-[56vw] sm:max-w-[62vw] lg:max-w-[34rem] w-auto shrink-0 object-contain transition-[filter] duration-500`} width={820} height={204} />
           <span className="min-w-0 leading-tight hidden 2xl:block">
             <span className={`block font-mono text-[9px] md:text-[10px] tracking-[0.28em] uppercase text-muted-foreground`}>Registered CBO · Kisumu County</span>
             <span className="block font-serif text-lg md:text-2xl tracking-tight truncate">Home of Glory <span className="italic">Orphanage</span></span>
@@ -54,12 +54,19 @@ function Header() {
               <Link to="/our-work" className="inline-flex items-center gap-1 whitespace-nowrap py-3 text-sm hover:opacity-70 transition" activeProps={{ className: "inline-flex items-center gap-1 whitespace-nowrap py-3 text-sm underline underline-offset-8 decoration-1" }}>
                 Our Work <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />
               </Link>
-              <div className="invisible absolute left-1/2 top-full z-50 w-[34rem] -translate-x-1/2 translate-y-2 pt-2 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                <div className="overflow-hidden rounded-2xl bg-white text-ink shadow-2xl ring-1 ring-hairline">
-                  <Link to="/our-work" className="block bg-[#0b84d6] px-6 py-3.5 font-semibold text-white">Our Work — all nine areas</Link>
-                  <div className="grid grid-cols-2 gap-x-2 p-3">
-                    {OUR_WORK.map((area) => (
-                      <Link key={area.id} to="/our-work" hash={area.id} className="rounded-xl px-3 py-2.5 text-sm font-semibold leading-snug transition hover:bg-paper-2 hover:text-royal">{area.title}</Link>
+              <div className="invisible absolute left-1/2 top-full z-50 w-[36rem] -translate-x-1/2 translate-y-3 scale-[0.98] pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
+                <div className="overflow-hidden rounded-[1.75rem] bg-white/95 text-ink shadow-[0_35px_80px_-20px_rgba(4,26,22,0.45)] ring-1 ring-black/5 backdrop-blur-xl">
+                  <Link to="/our-work" className="flex items-center justify-between bg-[linear-gradient(120deg,#06231f,#0e5a47)] px-7 py-5 text-white">
+                    <span><span className="block font-mono text-[9px] tracking-[0.3em] uppercase text-gold">Nine areas of care</span><span className="mt-1 block font-serif text-2xl leading-none">Our Work</span></span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25"><ArrowUpRight className="h-4 w-4" /></span>
+                  </Link>
+                  <div className="grid grid-cols-2 gap-1 p-3">
+                    {OUR_WORK.map((area, ai) => (
+                      <Link key={area.id} to="/our-work" hash={area.id} className="group/item flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-semibold leading-snug transition hover:bg-paper-2 hover:text-royal">
+                        <span className="font-mono text-[10px] tracking-widest text-gold">{String(ai + 1).padStart(2, "0")}</span>
+                        <span className="flex-1">{area.title}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover/item:opacity-100" />
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -72,43 +79,52 @@ function Header() {
             Donate <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition" />
           </Link>
         </nav>
-        <button className={`lg:hidden relative z-[70] flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-[5px] rounded-full shadow-lg ring-1 transition-all duration-500 ${open ? "bg-gold text-ink ring-gold/60 rotate-90" : "bg-ink text-paper ring-ink/20 hover:bg-royal"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
-          <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-500 ${open ? "w-6 translate-y-[7.5px] rotate-45" : "w-6"}`} />
-          <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-300 ${open ? "w-0 opacity-0" : "w-4 self-center translate-x-[4px]"}`} />
-          <span className={`block h-[2.5px] rounded-full bg-current transition-all duration-500 ${open ? "w-6 -translate-y-[7.5px] -rotate-45" : "w-6"}`} />
+        <button className={`lg:hidden relative z-[70] flex h-12 shrink-0 items-center gap-2.5 rounded-full pl-5 pr-4 shadow-[0_14px_30px_-12px_rgba(4,26,22,0.55)] ring-1 transition-all duration-500 ${open ? "bg-gold text-ink ring-gold/60" : "bg-ink text-paper ring-ink/20 hover:bg-royal"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu">
+          <span className="text-[11px] font-bold tracking-[0.22em] uppercase">{open ? "Close" : "Menu"}</span>
+          <span className="flex flex-col items-end justify-center gap-[5px]">
+            <span className={`block h-[2px] rounded-full bg-current transition-all duration-500 ${open ? "w-5 translate-y-[7px] rotate-45" : "w-5"}`} />
+            <span className={`block h-[2px] rounded-full bg-current transition-all duration-300 ${open ? "w-0 opacity-0" : "w-3.5"}`} />
+            <span className={`block h-[2px] rounded-full bg-current transition-all duration-500 ${open ? "w-5 -translate-y-[7px] -rotate-45" : "w-5"}`} />
+          </span>
         </button>
       </div>
     </header>
+      {/* Premium dropdown menu — floating panel dropping from under the header */}
       <div aria-hidden={!open} className={`lg:hidden fixed inset-0 z-[45] transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}>
-        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/50 backdrop-blur-sm transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
-        <nav aria-label="Site menu" className={`absolute inset-y-0 right-0 flex w-[88vw] max-w-sm flex-col overflow-y-auto bg-[linear-gradient(165deg,#06231f_0%,#0a3d34_45%,#0e6b57_100%)] text-paper shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-300/20 blur-3xl" />
-          <div className="relative px-7 pt-[7.75rem] pb-2">
-            <p className="font-mono text-[9px] tracking-[0.26em] uppercase text-gold">A home of hope, love &amp; a brighter future</p>
+        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-[#041a16]/45 backdrop-blur-[3px] transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
+        <nav id="site-menu" aria-label="Site menu"
+          className={`absolute inset-x-3 top-[7.5rem] sm:inset-x-auto sm:right-5 sm:w-[26rem] max-h-[calc(100svh-8.5rem)] overflow-y-auto origin-top rounded-[1.75rem] bg-white/[0.97] text-ink shadow-[0_40px_90px_-25px_rgba(4,26,22,0.65)] ring-1 ring-black/5 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-y-0 scale-100 opacity-100" : "-translate-y-4 scale-[0.97] opacity-0 pointer-events-none"}`}>
+          <div className="bg-[linear-gradient(120deg,#06231f,#0e5a47)] px-6 py-5 text-paper">
+            <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-gold">Home of Glory Orphanage</p>
+            <p className="mt-1.5 font-serif text-[1.35rem] italic leading-snug">A home of hope, love &amp; a brighter future</p>
           </div>
-          <div className="relative flex flex-col px-4">
+          <div className="px-3 py-3">
             {nav.map((l, i) => l.to === "/our-work" ? (
-              <div key={l.to} style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
-                className={`transition-all duration-500 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}>
+              <div key={l.to} style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                className={`transition-all duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
                 <button type="button" onClick={() => setWorkOpen(!workOpen)} tabIndex={open ? 0 : -1}
                   aria-expanded={workOpen} aria-controls="our-work-submenu"
-                  className={`flex w-full items-center gap-4 px-4 py-3 text-left transition ${workOpen ? "rounded-t-2xl bg-[#0b84d6] text-white" : "rounded-2xl hover:bg-white/10"}`}>
-                  <span className={`font-mono text-[10px] tracking-widest ${workOpen ? "text-white/80" : "text-gold"}`}>0{i + 1}</span>
-                  <span className="flex-1 font-serif text-2xl leading-none">Our Work</span>
-                  {workOpen ? <X className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                  className={`flex w-full items-center gap-4 rounded-2xl px-4 py-3.5 text-left transition ${workOpen ? "bg-paper-2" : "hover:bg-paper-2"}`}>
+                  <span className="font-mono text-[10px] tracking-widest text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="flex-1 font-serif text-[1.45rem] leading-none">Our Work</span>
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-full ring-1 transition-all duration-500 ${workOpen ? "rotate-180 bg-ink text-paper ring-ink" : "bg-white ring-hairline"}`}>
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
                 </button>
-                <div id="our-work-submenu" className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ${workOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                <div id="our-work-submenu" className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${workOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div className="min-h-0">
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-b-2xl bg-white p-4 text-ink">
-                      {OUR_WORK.map((area) => (
+                    <div className="ml-9 mr-2 border-l border-hairline py-1 pl-2">
+                      {OUR_WORK.map((area, ai) => (
                         <Link key={area.id} to="/our-work" hash={area.id} onClick={() => setOpen(false)} tabIndex={open && workOpen ? 0 : -1}
-                          className="flex min-h-[44px] items-center rounded-lg px-2 py-2 text-[13px] font-bold leading-snug transition hover:bg-paper-2 hover:text-royal">
-                          {area.title}
+                          style={{ transitionDelay: workOpen ? `${ai * 35}ms` : "0ms" }}
+                          className={`group flex min-h-[42px] items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-semibold leading-snug transition-all duration-300 hover:bg-paper-2 hover:text-royal ${workOpen ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}>
+                          <span className="font-mono text-[9px] tracking-widest text-gold">{String(ai + 1).padStart(2, "0")}</span>
+                          <span className="flex-1">{area.title}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
                         </Link>
                       ))}
                       <Link to="/our-work" onClick={() => setOpen(false)} tabIndex={open && workOpen ? 0 : -1}
-                        className="col-span-2 mt-1 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper">
+                        className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-royal">
                         View all Our Work <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -117,22 +133,22 @@ function Header() {
               </div>
             ) : (
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}
-                style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
-                className={`group flex items-center gap-4 rounded-2xl px-4 py-2.5 transition-all duration-500 hover:bg-white/10 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
-                activeProps={{ className: "group flex items-center gap-4 rounded-2xl px-4 py-3.5 bg-white/10 ring-1 ring-gold/50" }} activeOptions={{ exact: l.to === "/" }}>
-                <span className="font-mono text-[10px] tracking-widest text-gold">0{i + 1}</span>
-                <span className="flex-1 font-serif text-2xl leading-none">{l.label}</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition group-hover:bg-gold group-hover:text-ink"><ArrowUpRight className="h-4 w-4" /></span>
+                style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                className={`group flex items-center gap-4 rounded-2xl px-4 py-3 transition-all duration-500 hover:bg-paper-2 ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                activeProps={{ className: "group flex items-center gap-4 rounded-2xl px-4 py-3 bg-paper-2 ring-1 ring-gold/40" }} activeOptions={{ exact: l.to === "/" }}>
+                <span className="font-mono text-[10px] tracking-widest text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex-1 font-serif text-[1.45rem] leading-none">{l.label}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white ring-1 ring-hairline transition group-hover:bg-gold group-hover:ring-gold"><ArrowUpRight className="h-4 w-4" /></span>
               </Link>
             ))}
           </div>
-          <div className={`relative px-7 pt-4 pb-8 transition-all delay-500 duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
-            <a href="/support#donate" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="mb-5 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gold px-5 py-3.5 font-semibold text-ink shadow-lg">
+          <div className={`border-t border-hairline px-6 py-5 transition-all delay-300 duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
+            <a href="/support#donate" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="mb-5 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#e85d2a] px-5 py-3.5 font-semibold text-white shadow-[0_16px_32px_-14px_rgba(232,93,42,0.9)] transition hover:bg-ink">
               <Heart className="h-5 w-5 fill-current" /> Donate to HOGA
             </a>
-            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-paper/60 mb-4">Follow Home of Glory</p>
+            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-ink/50 mb-3">Follow Home of Glory</p>
             <SocialLinks />
-            <p className="mt-6 text-xs leading-relaxed text-paper/60">{ORG.motto}</p>
+            <p className="mt-5 text-xs leading-relaxed text-ink/55">{ORG.motto}</p>
           </div>
         </nav>
       </div>
