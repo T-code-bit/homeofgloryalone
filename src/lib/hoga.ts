@@ -49,3 +49,36 @@ export const VIDEOS = [
   { id: "AD1W11DwuYw", title: "Welcoming Our Visitors", note: "The children welcome friends of HOGA." },
   { id: "xhGKidnHT4U", title: "Home of Glory Orphanage Farmers", note: "Farming and livelihood skills at HOGA." },
 ];
+
+export const HISTORY = {
+  founded: "2012",
+  registered: "28 July 2021",
+  text: "Home of Glory Alone began in 2012 to improve access to health, education and life-saving services for vulnerable children and families in Seme, East Reru and beyond. It was registered in 2021 under Kenya's Ministry of Labour and Social Protection, Department of Social Development.",
+  who: "We serve orphaned and vulnerable children, vulnerable youths, persons with disabilities, and people affected by HIV/AIDS — fostering a dignified, protected life for children facing destitution and solitude.",
+  currently: "The home currently cares for 65 orphaned children, within a wider reach of 150 children rescued and supported and 100 vulnerable youths empowered.",
+};
+export const CORE_VALUES = [
+  { title: "Love & Compassion", text: "Every child treated with kindness, dignity and understanding." },
+  { title: "Integrity & Accountability", text: "Honesty, transparency and responsible stewardship of every gift." },
+  { title: "Faith & Hope", text: "Trusting in God while transforming children's lives." },
+  { title: "Equality & Inclusion", text: "Every child given an opportunity to grow and succeed, without discrimination." },
+  { title: "Child Protection", text: "Safety, rights and well-being of every child, always first." },
+  { title: "Empowerment", text: "Skills, confidence and independence for a self-reliant future." },
+  { title: "Community Participation", text: "Working with the community, respecting its institutions, faith and culture." },
+  { title: "Excellence", text: "Commitment to quality work in everything we do." },
+];
+export const OBJECTIVES = [
+  "Provide nutritious food, clothing, shelter and essential needs for orphaned and vulnerable children.",
+  "Support access to education, school supplies, uniforms and school fees.",
+  "Promote good health through medical care, hygiene and essential healthcare services.",
+  "Provide emotional, psychological and spiritual guidance.",
+  "Protect children from abuse, neglect, exploitation and discrimination.",
+  "Equip children and youths with life skills, talents and practical knowledge for independent living.",
+  "Collaborate with donors, churches, community organisations and partners to improve children's well-being.",
+];
+export const WHY_PARTNER = [
+  { title: "Transforming Lives", text: "Your support directly improves the well-being, education and future of children who have lost their families — every contribution helps create a loving home where they can thrive." },
+  { title: "Holistic Child Development", text: "More than shelter: education, healthcare, emotional support and skill-building that prepare children for self-reliance and a successful future." },
+  { title: "Community-Centered", text: "We work closely with the local community in East Reru, West Seme to create sustainable solutions for children and families." },
+];
+export const SUPPORT_ITEMS = ["Food","Clothing","Books","School uniforms","Shoes","Bedding","Mosquito nets","Medical support","Educational assistance","Financial donations"];

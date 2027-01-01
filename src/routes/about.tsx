@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Calendar, MapPin, ShieldCheck, Users } from "lucide-react";
 import Layout, { ORG } from "@/components/site/Layout";
-import { IMPACT, VISION, MISSION } from "@/lib/hoga";
+import { IMPACT, VISION, MISSION, HISTORY, CORE_VALUES, OBJECTIVES, WHY_PARTNER } from "@/lib/hoga";
 import Team from "@/components/site/Team";
 import Videos from "@/components/site/Videos";
 export const Route = createFileRoute("/about")({
@@ -38,6 +38,29 @@ function About() {
         </ul>
         <blockquote className="mt-8 font-serif text-2xl leading-snug">“Together, we can change lives and build a generation filled with hope.”</blockquote>
         <Link to="/support" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3.5 text-sm hover:bg-royal transition">Support Our Work <ArrowUpRight className="h-4 w-4" /></Link>
+      </div>
+    </div></section>
+    <section className="container-page py-16 md:py-24">
+      <p className="eyebrow mb-4">Our story since {HISTORY.founded}</p>
+      <h2 className="font-display text-4xl md:text-5xl text-balance max-w-3xl">Giving hope, <span className="text-royal">building brighter futures.</span></h2>
+      <div className="mt-8 grid gap-6 md:grid-cols-2 text-lg text-muted-foreground leading-relaxed">
+        <p>{HISTORY.text}</p>
+        <div><p>{HISTORY.who}</p><p className="mt-4 font-medium text-ink">{HISTORY.currently}</p></div>
+      </div>
+      <h3 className="font-display text-3xl md:text-4xl mt-16 mb-8">Our core values</h3>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {CORE_VALUES.map((v)=>(<article key={v.title} className="rounded-3xl bg-gradient-to-br from-[#fff3d6] via-white to-[#e6fff2] p-6 ring-1 ring-hairline shadow-sm"><h4 className="font-serif text-xl text-royal">{v.title}</h4><p className="mt-2 text-muted-foreground leading-relaxed">{v.text}</p></article>))}
+      </div>
+      <h3 className="font-display text-3xl md:text-4xl mt-16 mb-8">Our main objectives</h3>
+      <ol className="grid gap-4 md:grid-cols-2">
+        {OBJECTIVES.map((o,i)=>(<li key={o} className="flex gap-4 rounded-2xl bg-paper-2 p-5 text-muted-foreground leading-relaxed"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-royal text-white font-semibold">{i+1}</span><span>{o}</span></li>))}
+      </ol>
+    </section>
+    <section className="bg-gradient-to-r from-royal via-cobalt to-gold text-white"><div className="container-page py-16 md:py-20">
+      <p className="font-mono text-[11px] tracking-[0.3em] uppercase mb-4">Why partner with HOGA</p>
+      <h2 className="font-display text-4xl md:text-5xl text-balance">Partnering with us transforms lives.</h2>
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {WHY_PARTNER.map((w)=>(<article key={w.title} className="rounded-3xl bg-white/95 text-ink p-7 shadow-xl"><h3 className="font-serif text-2xl text-royal">{w.title}</h3><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></article>))}
       </div>
     </div></section>
     <Videos />

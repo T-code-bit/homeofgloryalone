@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Heart, GraduationCap, ShieldCheck, Sparkles, Users, HandHeart } from "lucide-react";
 import Layout, { ORG } from "@/components/site/Layout";
-import { IMPACT, PROGRAMMES, VISION, MISSION } from "@/lib/hoga";
+import { IMPACT, PROGRAMMES, VISION, MISSION, WHY_PARTNER, HISTORY } from "@/lib/hoga";
 import Team from "@/components/site/Team";
 import Donation from "@/components/site/Donation";
 import Videos from "@/components/site/Videos";
@@ -76,7 +76,15 @@ function Home() {
           <Link to="/support" className="mt-8 inline-flex items-center gap-2 rounded-full bg-royal text-paper px-6 py-3.5 text-sm hover:bg-ink transition">Partner With Us <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
       </section>
-      <section className="container-page pb-20 md:pb-28"><Donation /></section>
+      <section className="bg-gradient-to-br from-[#fff3d6] via-[#e6fff2] to-[#ffe9dd]"><div className="container-page py-20 md:py-28">
+        <p className="eyebrow mb-4">Why partner with HOGA · Since {HISTORY.founded}</p>
+        <h2 className="font-display text-4xl md:text-5xl max-w-3xl text-balance">Giving hope, building brighter futures in East Reru.</h2>
+        <p className="mt-6 max-w-3xl text-lg text-muted-foreground leading-relaxed">{HISTORY.currently} We welcome partnerships with individuals, churches, organisations, well-wishers and donors who share our passion for transforming children's lives.</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {WHY_PARTNER.map((w)=>(<article key={w.title} className="rounded-3xl bg-white p-7 shadow-lg ring-1 ring-hairline"><h3 className="font-serif text-2xl text-royal">{w.title}</h3><p className="mt-3 text-muted-foreground leading-relaxed">{w.text}</p></article>))}
+        </div>
+      </div></section>
+      <section className="container-page py-20 md:py-28"><Donation /></section>
     </Layout>
   );
 }
